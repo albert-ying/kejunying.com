@@ -50,6 +50,10 @@ Comparing a zero-shot model only with the winning leaderboard entry hides how sc
 
 **Taking the best of the seven models on each benchmark, it equals or beats every published specialist on 14 of 48, at least half of them on 20, and at least one on 34.** On the remaining 14 it beats none. Across all 48 lists it equals or beats **903 of the 1,667 published specialist scores**. One model at a time, **Claude Fable 5.2 alone beats every specialist on 12 benchmarks, at least half on 19 and at least one on 33**. Gemini 4 Neon does so on 10, 14 and 26 of its 41 text benchmarks, and the small Gemini 3.8 Flash still beats at least one specialist on 21 of 41.
 
+![RawSci-Bench leaderboard of the seven language models: median skill, median position among published specialists, standing against the specialists on 48 benchmarks, and benchmarks above the trivial baseline](/blog/general-models-raw-scientific-data/site-leaderboard.png)
+
+*The leaderboard from the explorer. Skill rescales each benchmark's own metric so that 0 is the trivial baseline and 1 the metric ceiling; position puts 1 at the strongest published specialist. Each bar splits a model's benchmarks by how many published specialists it equals or beats. The three Gemini models ran through a text-only client, so they have no result on the nine image benchmarks.*
+
 ![Published specialist range on each of the 48 benchmarks with the best of seven language models, grouped by the share of specialists it equals or beats](/blog/general-models-raw-scientific-data/site-specialist-range.png)
 
 *The 48 benchmarks with a published list, from the explorer. Each grey bar spans the published specialists of one benchmark, weakest to strongest, and the dot is the best of the seven language models. Benchmarks are grouped by the share of specialists that model equals or beats.*
