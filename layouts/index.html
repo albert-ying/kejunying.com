@@ -21,15 +21,18 @@
 </nav>
 
 <!-- Hero Section -->
-<div class="hero-section">
-    <a href="/about/" class="avatar-container" aria-label="Learn more about me">
-        <img src="{{ "images/avatar-280.jpg" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="high" decoding="async" width="140" height="140">
-    </a>
-
-    <div class="hero-title-row">
+<div class="hero-section has-portal">
+    <div class="hero-id">
+        <a href="/about/" class="avatar-container" aria-label="Learn more about me">
+            <img src="{{ "images/avatar-280.jpg" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="high" decoding="async" width="140" height="140">
+        </a>
         <h1 class="title">{{ .Title | markdownify }}</h1>
-        <a class="room-link" href="/room/">Enter the room</a>
     </div>
+
+    <a class="room-portal" href="/room/" data-frames="/images/room-portal-01.webp /images/room-portal-02.webp /images/room-portal-03.webp /images/room-portal-04.webp /images/room-portal-05.webp">
+        <img class="portal-view" src="/images/room-portal-01.webp" alt="" width="880" height="1056" decoding="async">
+        <span class="portal-label">Enter the room</span>
+    </a>
 </div>
 
 <!-- Lab Launch Banner -->
@@ -279,4 +282,5 @@
         {{ end }}
     {{ end }}
 </div>
+<script defer src="/room-portal.js"></script>
 {{ end }}

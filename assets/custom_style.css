@@ -3104,3 +3104,205 @@ p.standfirst {
   max-width: 46rem;
 }
 h2.article-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
+
+/* ==================== ROOM PORTAL (home) ==================== */
+/* A doorway cut into the page beside the name; the room is behind it. */
+.hero-section.has-portal {
+  --arch-w: 220px;
+  --arch-h: 264px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2.5rem;
+  align-items: stretch;
+}
+
+.hero-section.has-portal .hero-id {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: var(--arch-h);
+}
+
+.hero-section.has-portal .avatar-container {
+  margin-bottom: 1.25rem;
+}
+
+.hero-section.has-portal .hero-id .title {
+  margin-bottom: 0;
+}
+
+.room-portal {
+  --lit: 1;
+  position: relative;
+  display: block;
+  align-self: start;
+  width: var(--arch-w);
+  height: var(--arch-h);
+  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #10151c;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 169, 89, 0.55),
+    0 0 0 5px #faf8f5,
+    0 0 0 6px rgba(201, 169, 89, 0.4),
+    0 22px 44px -16px rgba(236, 186, 110, calc(0.2 + 0.35 * var(--lit))),
+    0 0 80px -12px rgba(244, 206, 140, calc(0.12 + 0.4 * var(--lit)));
+  transition: box-shadow 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.room-portal:after {
+  content: none !important;
+}
+
+/* The theme dims links to 80% and squares them on hover; the doorway keeps its shape and full light. */
+.room-portal,
+.room-portal:hover,
+.room-portal:focus-visible {
+  opacity: 1;
+  padding: 0;
+  background: #10151c;
+  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  transition: box-shadow 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.room-portal[hidden] {
+  display: none;
+}
+
+.portal-view {
+  z-index: 0;
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(var(--zoom, 1));
+  filter: brightness(calc(0.42 + 0.58 * var(--lit))) saturate(calc(0.5 + 0.5 * var(--lit)));
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 1.6s ease;
+  will-change: transform;
+}
+
+/* Further frames of the projector's show, cross-faded over the first */
+.portal-view.portal-frame {
+  opacity: 0;
+  transition: opacity 1.8s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 1.6s ease;
+}
+
+.portal-view.portal-frame.is-shown {
+  opacity: 1;
+}
+
+/* Depth at the opening's rim and a dark floor under the words */
+.room-portal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 75% at 50% 8%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.32) 100%),
+    linear-gradient(to bottom, rgba(8, 9, 12, 0) 62%, rgba(8, 9, 12, 0.78) 100%);
+}
+
+.portal-label {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0.95rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f1dfb4;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  transition: color 0.3s ease, letter-spacing 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.room-portal:hover,
+.room-portal:focus-visible {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 169, 89, 0.85),
+    0 0 0 5px #faf8f5,
+    0 0 0 6px rgba(201, 169, 89, 0.7),
+    0 28px 54px -14px rgba(236, 186, 110, 0.65),
+    0 0 100px -6px rgba(244, 206, 140, 0.6);
+}
+
+.room-portal:hover .portal-view,
+.room-portal:focus-visible .portal-view {
+  --zoom: 1.06;
+}
+
+.room-portal:hover .portal-label,
+.room-portal:focus-visible .portal-label {
+  color: #fff3d6;
+  letter-spacing: 0.16em;
+}
+
+.room-portal:focus-visible {
+  outline: 2px solid var(--link-bronze);
+  outline-offset: 10px;
+}
+
+body.dark-mode .room-portal:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+body.dark-mode .room-portal,
+body.dark-mode .room-portal:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 169, 89, 0.6),
+    0 0 0 5px #141414,
+    0 0 0 6px rgba(201, 169, 89, 0.4),
+    0 0 90px -8px rgba(244, 206, 140, calc(0.1 + 0.3 * var(--lit)));
+}
+
+@media (max-width: 760px) {
+  .hero-section.has-portal {
+    --arch-w: 100%;
+    --arch-h: 200px;
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+  }
+  .hero-section.has-portal .hero-id {
+    min-height: 0;
+  }
+  .portal-view {
+    object-position: 50% 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-portal,
+  .room-portal:hover,
+  .portal-view,
+  .portal-label {
+    transition: none;
+  }
+  .room-portal:hover,
+  .room-portal:focus-visible {
+    transform: none;
+  }
+  .room-portal:hover .portal-view,
+  .room-portal:focus-visible .portal-view {
+    --zoom: 1;
+  }
+}
+
+.portal-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #0b0d10;
+  pointer-events: none;
+}
