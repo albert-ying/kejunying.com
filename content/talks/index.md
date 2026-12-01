@@ -32,7 +32,7 @@ ul li a {
 October
 {{</sidenote>}}
 
-- **13th Aging Research and Drug Discovery Meeting (ARDD2026)**
+- **13th Aging Research and Drug Discovery Meeting (ARDD2026)** - Boston, MA
   - *An open world model for human health and mortality*
 
 - <iframe width="100%" height=300 src="https://www.youtube.com/embed/saqdwtsRuu4" title="Talk: An open world model for human health and mortality - ARDD 2026" loading="lazy"> </iframe>
