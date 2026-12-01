@@ -23,7 +23,7 @@
 .card30.paper-a h1 mark{background:linear-gradient(transparent 60%,var(--mark) 60% 92%,transparent 92%); color:inherit; padding:0 8px; margin:0 -8px}
 .card30.paper-a .title{margin:20px 0 0; max-width:880px; font:italic 400 40px/1.12 'Times New Roman',serif; text-wrap:balance}
 .card30.paper-a .authors{margin:20px 0 0; max-width:900px; font:400 25px/1.3 'Courier New',monospace; color:var(--dim)}
-.card30.paper-b{display:grid; grid-template-columns:520px 1fr}
+.card30.paper-b{display:grid; grid-template-columns:520px minmax(0,1fr)}
 .card30.paper-b figure{margin:0; position:relative; overflow:hidden; background:#fff; border-right:1px solid var(--rule)}
 .card30.paper-b figure img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0; transform:scale(var(--push,1.03)); transform-origin:50% 22%}
 .card30.paper-b .words{padding:44px 40px 0 38px}
@@ -48,7 +48,7 @@
 .card30.news::before{content:''; position:absolute; left:64px; right:64px; top:54px; border-top:2px solid var(--ink)}
 
 .card30.paper-b .words.preprint{padding:38px 36px 0 34px}
-.card30.paper-b .preprint .kind{font-size:19px;letter-spacing:.045em;white-space:nowrap;text-transform:none}
+.card30.paper-b .preprint .kind{font-size:19px;letter-spacing:.045em;white-space:normal;text-transform:none}
 .card30.paper-b .preprint h2{font-size:36px; padding-bottom:12px}
 .card30.paper-b .preprint .authors{margin:14px 0 0; font:400 18px/1.18 'Courier New',monospace; color:var(--dim)}
 .card30.paper-b .preprint .intro{margin:16px 0 0; font:400 25px/1.15 'Times New Roman',serif}

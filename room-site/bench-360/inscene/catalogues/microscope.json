@@ -68,5 +68,15 @@
     "title": "MethylGPT: A Foundation Model for the DNA Methylome",
     "year": 2024,
     "shortTitle": "MethylGPT"
+  },
+  "organelle-aging": {
+    "title": "Organelle Aging Predicts Human Disease",
+    "year": 2026,
+    "shortTitle": "Organelle aging"
+  },
+  "defining-aging": {
+    "title": "Defining Aging Across Living and Non-Living Systems",
+    "year": 2026,
+    "shortTitle": "Defining aging"
   }
 }
