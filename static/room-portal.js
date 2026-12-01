@@ -158,7 +158,6 @@
   const frames = (portal.dataset.frames || '').split(/\s+/).filter(Boolean);
   let layers = [view];
   let shown = 0;
-  let stack = 1;
   let inView = true;
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
@@ -168,7 +167,7 @@
   const loadFrames = () => {
     if (frames.length < 2 || reduce.matches || slowNet) return;
     view.classList.add('portal-frame', 'is-shown');
-    view.style.zIndex = '0';
+    view.style.zIndex = '1';
     let before = view;
     layers = [view].concat(frames.slice(1).map((src) => {
       const img = view.cloneNode();
@@ -186,17 +185,19 @@
       const incoming = layers[next];
       const outgoing = layers[shown];
       if (!incoming.complete || !incoming.naturalWidth) return;
-      // The incoming frame fades in above the outgoing one; once it is opaque, the
-      // outgoing frame is taken away underneath it without a transition.
-      incoming.style.zIndex = String(++stack);
+      // The incoming frame fades in above the outgoing one (z-index 2 over 1; the arch's
+      // shading and words sit at 3 and 4); once it is opaque, the outgoing frame is taken
+      // away underneath it without a transition and the incoming one settles at 1.
+      incoming.style.zIndex = '2';
       incoming.classList.add('is-shown');
       shown = next;
       setTimeout(() => {
-        if (layers[shown] === outgoing) return;
         outgoing.style.transition = 'none';
         outgoing.classList.remove('is-shown');
+        outgoing.style.zIndex = '0';
         void outgoing.offsetWidth;
         outgoing.style.transition = '';
+        incoming.style.zIndex = '1';
       }, 1900);
     }, 7000);
   };
@@ -247,7 +248,9 @@
     const words = label ? label.cloneNode(true) : null;
     if (words) {
       const lr = label.getBoundingClientRect();
-      words.style.cssText = `position:absolute;left:${lr.left}px;top:${lr.top}px;width:${lr.width}px;right:auto;bottom:auto`;
+      const ls = getComputedStyle(label);
+      // Keep the words exactly as they look under the pointer while they fade.
+      words.style.cssText = `position:absolute;left:${lr.left}px;top:${lr.top}px;width:${lr.width}px;right:auto;bottom:auto;color:${ls.color};letter-spacing:${ls.letterSpacing};transition:none`;
     }
     veil.append(img, floor);
     if (words) veil.append(words);
@@ -281,11 +284,11 @@
     ], timing).finished.then(go, go);
     setTimeout(go, 950);
   });
-  // Back from the room restores this page from the cache: take the veil down.
-  addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    document.querySelectorAll('.portal-veil').forEach((n) => n.remove());
-  });
+  // The page may be kept for Back: take the veil down as it is put away, and again
+  // when it comes back.
+  const dropVeil = () => document.querySelectorAll('.portal-veil').forEach((n) => n.remove());
+  addEventListener('pagehide', (e) => { if (e.persisted) dropVeil(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) dropVeil(); });
 
   // ---- Start ----
   const begin = () => {
