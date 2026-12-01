@@ -1,9 +1,11 @@
-# Publishes the room homepage to GitHub Pages.
-# Since 24 November 2026 kejunying.com serves the prebuilt room site in room-site/
-# (built in /Users/A.Y/Desktop/Projects/website/kejunying-room, tools/dist-r34/build-dist.py).
-# The Hugo source stays in this repository; to publish it again, restore this
-# workflow from the commit before the room release.
-name: Deploy the room site to Pages
+# Builds and deploys kejunying.com to GitHub Pages.
+# The site has two parts, assembled into one artifact by scripts/assemble-site.sh:
+#   - the Hugo text site (config.toml, content/, layouts/, static/, themes/), served at /;
+#   - room-site/, the prebuilt 3D room (served at /room/) and the room's text pages
+#     that Hugo does not build (papers/, recent/, news/ and others). It is built in the
+#     separate kejunying-room project and staged here by its tools/dist-r34/release.sh.
+# room-site/ is copied first and the Hugo build over it, so Hugo wins every collision.
+name: Deploy kejunying.com to Pages
 
 on:
   push:
@@ -16,22 +18,59 @@ permissions:
   pages: write
   id-token: write
 
+# One deployment at a time; queued runs wait and in-progress runs are not cancelled.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Same version as local previews.
+      HUGO_VERSION: 0.161.1
+      HUGO_SHA256: 9b82cf3211b2321f189a005dd157e6f4bd5c65f2bf5e9eefd2f5e0803c12103c
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install Hugo extended
+        run: |
+          tarball="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$tarball"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/hugo-bin"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP/hugo-bin" hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+          version=$("$RUNNER_TEMP/hugo-bin/hugo" version)
+          echo "$version"
+          echo "$version" | grep -q -E "v${HUGO_VERSION//./\\.}(-[0-9a-f]+)?\+extended"
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v4
-      - name: Upload the room site
+      - name: Build the Hugo site
+        env:
+          HUGO_ENVIRONMENT: production
+          HUGO_ENV: production
+          # The room pages in room-site/ use https://kejunying.com/ as their canonical URL,
+          # so Hugo is built for the same address. configure-pages reports the custom
+          # domain as base_url (https://kejunying.com, no trailing slash).
+          SITE_URL: https://kejunying.com
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if [ "$PAGES_BASE_URL" != "$SITE_URL" ]; then
+            echo "::warning::GitHub Pages reports base_url '$PAGES_BASE_URL', but the site is built for $SITE_URL/"
+          fi
+          hugo --gc --minify --baseURL "$SITE_URL/" -d "$RUNNER_TEMP/hugo"
+      - name: Assemble the site
+        run: bash scripts/assemble-site.sh "$RUNNER_TEMP/hugo" room-site _site
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./room-site
+          path: ./_site
 
   deploy:
     environment:
