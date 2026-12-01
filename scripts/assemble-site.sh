@@ -94,6 +94,49 @@ grep -q -i 'Enter the room' "$OUT_ABS/index.html" || fail "index.html has no \"E
 grep -q -E "$room_shell" "$OUT_ABS/room/index.html" || fail "room/index.html is not a room shell"
 grep -q -i 'http-equiv="\{0,1\}refresh' "$OUT_ABS/phone/index.html" || fail "phone/index.html is not a redirect page (expected Hugo alias from content/_index.md)"
 grep -q '<main' "$OUT_ABS/text/index.html" || fail "text/index.html must stay the room's Contents page (the in-room browser loads it)"
+# Warnings only: a stale warm list wastes visitors' bytes but does not break the room.
+# room/warm.json (written by the room build, build_warm_manifest.mjs) lists the files
+# the home page fetches ahead of a visit to /room/. Warn when it is missing, when it
+# is not valid JSON, when a listed URL has no file in the artifact, or when a file's
+# size differs from the listed size (the list is from an older room release).
+if [ -f "$OUT_ABS/room/warm.json" ]; then
+  python3 - "$OUT_ABS" <<'PY'
+import json, os, sys
+from urllib.parse import unquote, urlsplit
+site = sys.argv[1]
+warn = lambda msg: print(f"::warning title=room/warm.json::{msg}")
+try:
+    plan = json.load(open(os.path.join(site, "room/warm.json"), encoding="utf-8"))
+    tiers = plan["tiers"]
+except (ValueError, KeyError, TypeError) as exc:
+    warn(f"cannot read the warm list ({exc}); the home page will not warm the room")
+    sys.exit(0)
+missing, resized, count = [], [], 0
+for tier in tiers:
+    for entry in tier.get("files", []):
+        url, size = entry[0], entry[1]
+        count += 1
+        path = unquote(urlsplit(url).path).lstrip("/")
+        if path == "" or path.endswith("/"):
+            path += "index.html"
+        full = os.path.join(site, path)
+        if not os.path.isfile(full):
+            missing.append(f"{tier.get('name')}: {url}")
+        elif os.path.getsize(full) != size:
+            resized.append(f"{url} ({size} listed, {os.path.getsize(full)} in the artifact)")
+for line in missing[:20]:
+    warn(f"listed URL missing from the artifact: {line}")
+for line in resized[:20]:
+    warn(f"listed size differs: {line}")
+if missing or resized:
+    warn(f"{len(missing)} of {count} warm URLs missing and {len(resized)} with another size; "
+         "rebuild the list with build_warm_manifest.mjs in the room stage")
+else:
+    print(f"assemble-site: room/warm.json lists {count} files, all present with their listed sizes")
+PY
+else
+  echo "::warning title=room/warm.json::missing; the home page will not warm the room"
+fi
 python3 - "$OUT_ABS" <<'PY'
 import sys, xml.etree.ElementTree as ET
 site = sys.argv[1]
