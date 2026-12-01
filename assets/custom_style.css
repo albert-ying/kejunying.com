@@ -3110,71 +3110,63 @@ h2.article-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
 .hero-section.has-portal {
   --arch-w: 220px;
   --arch-h: 264px;
+  --arch-ry: 32%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 2.5rem;
-  align-items: stretch;
-}
-
-.hero-section.has-portal .hero-id {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: var(--arch-h);
+  align-items: end;
+  text-align: left;
 }
 
 .hero-section.has-portal .avatar-container {
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.5rem 0;
 }
 
 .hero-section.has-portal .hero-id .title {
   margin-bottom: 0;
 }
 
-.room-portal {
-  --lit: 1;
-  position: relative;
-  display: block;
-  align-self: start;
-  width: var(--arch-w);
-  height: var(--arch-h);
-  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
-  overflow: hidden;
-  isolation: isolate;
-  background: #10151c;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  box-shadow:
-    inset 0 0 0 1px rgba(201, 169, 89, 0.55),
-    0 0 0 5px #faf8f5,
-    0 0 0 6px rgba(201, 169, 89, 0.4),
-    0 22px 44px -16px rgba(236, 186, 110, calc(0.2 + 0.35 * var(--lit))),
-    0 0 80px -12px rgba(244, 206, 140, calc(0.12 + 0.4 * var(--lit)));
-  transition: box-shadow 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.room-portal:after {
-  content: none !important;
-}
-
 /* The theme dims links to 80% and squares them on hover; the doorway keeps its shape and full light. */
 .room-portal,
 .room-portal:hover,
 .room-portal:focus-visible {
-  opacity: 1;
+  position: relative;
+  display: block;
+  width: var(--arch-w);
+  height: var(--arch-h);
+  /* the 6 px ring drawn by box-shadow ends flush with the banner below */
+  margin-right: 6px;
   padding: 0;
+  opacity: 1;
+  overflow: hidden;
+  isolation: isolate;
   background: #10151c;
-  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  border-radius: 50% 50% 6px 6px / var(--arch-ry) var(--arch-ry) 6px 6px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: box-shadow 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.room-portal {
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 169, 89, 0.55),
+    0 0 0 5px #faf8f5,
+    0 0 0 6px rgba(201, 169, 89, 0.4),
+    0 22px 44px -16px rgba(236, 186, 110, 0.55),
+    0 0 80px -12px rgba(244, 206, 140, 0.5);
 }
 
 .room-portal[hidden] {
   display: none;
 }
 
+.room-portal:after {
+  content: none !important;
+}
+
 .portal-view {
-  z-index: 0;
   position: absolute;
+  z-index: 0;
   inset: -3%;
   width: 106%;
   height: 106%;
@@ -3182,23 +3174,23 @@ h2.article-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
   object-fit: cover;
   object-position: 50% 50%;
   transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(var(--zoom, 1));
-  filter: brightness(calc(0.42 + 0.58 * var(--lit))) saturate(calc(0.5 + 0.5 * var(--lit)));
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 1.6s ease;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   will-change: transform;
 }
 
-/* Further frames of the projector's show, cross-faded over the first */
+/* Frames of the projector's show: the incoming frame fades in above the one it replaces. */
 .portal-view.portal-frame {
   opacity: 0;
-  transition: opacity 1.8s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1), filter 1.6s ease;
 }
 
 .portal-view.portal-frame.is-shown {
   opacity: 1;
+  transition: opacity 1.8s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* Depth at the opening's rim and a dark floor under the words */
-.room-portal::before {
+.room-portal::before,
+.portal-veil-floor {
   content: "";
   position: absolute;
   inset: 0;
@@ -3254,31 +3246,56 @@ h2.article-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
   outline-offset: 10px;
 }
 
-body.dark-mode .room-portal:focus-visible {
-  outline-color: var(--color-gold);
-}
-
-body.dark-mode .room-portal,
-body.dark-mode .room-portal:hover {
+body.dark-mode .room-portal {
   box-shadow:
     inset 0 0 0 1px rgba(201, 169, 89, 0.6),
     0 0 0 5px #141414,
     0 0 0 6px rgba(201, 169, 89, 0.4),
-    0 0 90px -8px rgba(244, 206, 140, calc(0.1 + 0.3 * var(--lit)));
+    0 0 90px -8px rgba(244, 206, 140, 0.35);
+}
+
+body.dark-mode .room-portal:hover,
+body.dark-mode .room-portal:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 169, 89, 0.85),
+    0 0 0 5px #141414,
+    0 0 0 6px rgba(201, 169, 89, 0.7),
+    0 0 110px -4px rgba(244, 206, 140, 0.5);
+}
+
+body.dark-mode .room-portal:focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Narrower than the name plus the arch: the arch goes under the name as a wide, low doorway. */
+@media (max-width: 1000px) {
+  .hero-section.has-portal {
+    --arch-w: min(100%, 640px);
+    --arch-h: 190px;
+    --arch-ry: 22%;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+    text-align: center;
+  }
+  .hero-section.has-portal .avatar-container {
+    margin: 0 auto 1.25rem auto;
+  }
+  .room-portal,
+  .room-portal:hover,
+  .room-portal:focus-visible {
+    justify-self: center;
+    margin: 0 6px;
+  }
+  .portal-view {
+    object-position: 50% 24%;
+  }
 }
 
 @media (max-width: 760px) {
   .hero-section.has-portal {
-    --arch-w: 100%;
-    --arch-h: 200px;
-    grid-template-columns: 1fr;
-    row-gap: 1.75rem;
-  }
-  .hero-section.has-portal .hero-id {
-    min-height: 0;
-  }
-  .portal-view {
-    object-position: 50% 30%;
+    --arch-w: calc(100% - 12px);
+    --arch-h: 168px;
+    --arch-ry: 20%;
   }
 }
 

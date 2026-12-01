@@ -33,6 +33,32 @@
         <img class="portal-view" src="/images/room-portal-01.webp" alt="" width="880" height="1056" decoding="async">
         <span class="portal-label">Enter the room</span>
     </a>
+    <script>
+    /* Before the first paint: hide the arch on devices the room would send straight back here
+       (the same gates as room/index.html: no WebGL2; phones with save-data, under 4 GB or a crash marker). */
+    (function () {
+      var portal = document.currentScript.previousElementSibling;
+      try {
+        var coarse = matchMedia('(pointer: coarse)').matches;
+        var side = Math.min(screen.width || innerWidth, screen.height || innerHeight);
+        var phone = coarse && side < 820;
+        var conn = navigator.connection || {};
+        var low = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 4;
+        var marker = false;
+        try { marker = /^(started|fallback)$/.test(sessionStorage.getItem('room.phoneBoot35') || ''); } catch (e) {}
+        var gl = null;
+        try {
+          gl = document.createElement('canvas').getContext('webgl2');
+          var lose = gl && gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+        } catch (e) {}
+        if (!gl || (phone && (conn.saveData || low || marker))) {
+          portal.hidden = true;
+          portal.parentNode.classList.remove('has-portal');
+        }
+      } catch (e) {}
+    })();
+    </script>
 </div>
 
 <!-- Lab Launch Banner -->
