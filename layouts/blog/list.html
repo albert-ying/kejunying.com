@@ -9,7 +9,7 @@
             {{ end }}
             <span class="blog-list-readtime">{{ math.Round (div (countwords .Content) 200.0) }} min</span>
         </div>
-        <h3 class="blog-list-title"><a class="title" href="{{ .Permalink }}">{{ .Title | lower | markdownify }}</a></h3>
+        <h3 class="blog-list-title"><a class="title" href="{{ .Permalink }}">{{ .Title | markdownify }}</a></h3>
         {{ with .Params.description }}
             <p class="blog-list-description">{{ . }}</p>
         {{ end }}

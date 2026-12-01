@@ -10,14 +10,113 @@ Selection of publications. For a full list see my [Google Scholar profile](https
 
 # **Software**
 
+#### [AgingAgentBench](https://albert-ying.github.io/AgingAgentBench/)
+A benchmark that tests whether an analysis system, agent, pipeline or language model recovers aging-clock effects reported in published studies of public GEO data.
+
 #### [Autonomous Lab](https://autolab.kejunying.com)
 An MCP server that turns any senior-junior workflow into an autonomous AI loop. AI agents assume the working roles while the human moves into the editorial position. Works across research, software, consulting, and more. [GitHub](https://github.com/albert-ying/autonomous-lab) | [PyPI](https://pypi.org/project/autonomous-lab/)
+
+#### [ClockBase Agent](https://www.clockbase.org/)
+An AI agent system that autonomously discovers aging-modifying interventions from millions of human and mouse molecular profiles.
+
+#### [MethylGPT](https://github.com/albert-ying/MethylGPT)
+A foundation model for the DNA methylome.
 
 #### [Biolearn](https://bio-learn.github.io/)
 An open-source library for biomarkers of aging. [GitHub](https://github.com/bio-learn/biolearn)
 
 #### [ClockBase](https://clockbase.org)
-A comprehensive database of biological age measurements across public molecular datasets. [GitHub](https://github.com/albert-ying/clockbase)
+A comprehensive database of biological age measurements across public molecular datasets. [GitHub](https://github.com/Gladyshev-Lab/clockbase)
+
+<br/>
+
+# **2026**
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.64898/2026.09.19.26363460' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [A World Model Simulates the Latent Dynamics of Human Health](https://doi.org/10.64898/2026.09.19.26363460)
+
+##### Z Wang, O Zhang, J Wang, Y Jiang, ZC Ma, ..., VN Gladyshev, T Wyss-Coray, <ins>**K Ying**</ins>
+
+***medRxiv***
+
+`tldr`: HealthFlux is a world model of human health built from 502,166 UK Biobank participants. In held-out participants it predicts 1,256 diseases and death over twenty years.
+
+<br/>
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.64898/2026.11.01.763400' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [Organelle Aging Predicts Human Disease](https://doi.org/10.64898/2026.11.01.763400)
+
+##### <ins>**K Ying**</ins>, KK Roh, KL Chen, ..., T Wyss-Coray
+
+***bioRxiv***
+
+`tldr`: We integrated organelle-enriched proteins in plasma and cerebrospinal fluid proteomes from 61,931 individuals to model aging of 10 organelles across the human lifespan.
+
+<br/>
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.20944/preprints202611.1806.v2' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [Defining Aging Across Living and Non-Living Systems](https://doi.org/10.20944/preprints202611.1806.v2)
+
+##### <ins>**K Ying**</ins>
+
+***Preprints.org***
+
+<br/>
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s43587-026-01139-6' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [An Open Competition for Biomarkers of Aging](https://doi.org/10.1038/s43587-026-01139-6)
+
+##### <ins>**K Ying**</ins>, S Paulson, J Reinhard, ..., VN Gladyshev
+
+***Nature Aging***
+
+<br/>
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41467-025-67369-1' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [Integrative Epigenetics and Transcriptomics Identify Aging Genes in Human Blood](https://doi.org/10.1038/s41467-025-67369-1)
+
+##### M Moqri, <ins>**K Ying**</ins>, JR Poganik, C Herzog, ..., RE Marioni, JA Lasky-Su, MP Snyder, VN Gladyshev
+
+***Nature Communications***
+
+<br/>
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41586-026-10542-3' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [Universal Transcriptomic Hallmarks of Mammalian Ageing and Mortality](https://doi.org/10.1038/s41586-026-10542-3)
+
+##### A Tyshkovskiy, D Kholdina, M Davitadze, ..., <ins>**K Ying**</ins>, ..., VN Gladyshev
+
+***Nature***
+
+<br/>
+
+{{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-arxiv-id='2605.02937' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [Proteo-R1: Reasoning Foundation Models for De Novo Protein Design](https://arxiv.org/abs/2605.02937)
+
+##### F Wu, W Xuan, H Qi, ..., <ins>**K Ying**</ins>, ..., Y Choi
+
+***ICML 2026 Workshop on Generative and Agentic AI for Biology***
 
 <br/>
 
@@ -50,6 +149,18 @@ A comprehensive database of biological age measurements across public molecular 
 <br/>
 
 {{<sidenote >}}
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1016/j.cmet.2024.10.005' data-hide-less-than=10 data-badge-type="donut"></div>
+{{</sidenote >}}
+
+#### [Plasma Protein-based Organ-specific Aging and Mortality Models Unveil Diseases as Accelerated Aging of Organismal Systems](https://doi.org/10.1016/j.cmet.2024.10.005)
+
+##### LJE Goeminne, A Vladimirova, A Eames, A Tyshkovskiy, MA Argentieri, <ins>**K Ying**</ins>, M Moqri, VN Gladyshev
+
+***Cell Metabolism***
+
+<br/>
+
+{{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2023.02.28.530532' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
 
@@ -78,10 +189,10 @@ A comprehensive database of biological age measurements across public molecular 
 <br/>
 
 {{<sidenote >}}
-<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41467-024-50098-2' data-hide-less-than=10 data-badge-type="donut"></div>
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41467-024-52967-2' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
 
-#### [Depletion of Loss-of-function Germline Mutations in Centenarians Reveals Longevity Genes](https://doi.org/10.1038/s41467-024-50098-2)
+#### [Depletion of Loss-of-function Germline Mutations in Centenarians Reveals Longevity Genes](https://doi.org/10.1038/s41467-024-52967-2)
 
 ##### <ins>**K Ying**</ins>, JP Castro, AV Shindyapina, A Tyshkovskiy, M Moqri, LJE Goeminne, ..., VN Gladyshev
 
@@ -96,18 +207,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### [MethylGPT: A Foundation Model for the DNA Methylome](https://doi.org/10.1101/2024.10.30.621013)
 
 ##### <ins>**K Ying**</ins>, J Song, H Cui, Y Zhang, S Li, X Chen, ..., VN Gladyshev
-
-***bioRxiv***
-
-<br/>
-
-{{<sidenote >}}
-<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2024.10.29.620782' data-hide-less-than=10 data-badge-type="donut"></div>
-{{</sidenote >}}
-
-#### [An Open Competition for Biomarkers of Aging](https://doi.org/10.1101/2024.10.29.620782)
-
-##### <ins>**K Ying**</ins>, S Paulson, J Reinhard, LPL Camillo, J Trauble, S Jokiel, ..., VN Gladyshev
 
 ***bioRxiv***
 
@@ -142,14 +241,16 @@ A comprehensive database of biological age measurements across public molecular 
 <br/>
 
 {{<sidenote >}}
-<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2024.04.08.24305469' data-hide-less-than=10 data-badge-type="donut"></div>
+
+<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s43587-024-00616-0' data-hide-less-than=10 data-badge-type="donut"></div>
+
 {{</sidenote >}}
 
-#### [Plasma-based Organ-specific Aging and Mortality Models Unveil Diseases as Accelerated Aging of Organismal Systems](https://doi.org/10.1101/2024.04.08.24305469)
+#### [Nature of Epigenetic Aging from a Single-Cell Perspective](https://doi.org/10.1038/s43587-024-00616-0)
 
-##### LJE Goeminne, A Eames, A Tyshkovskiy, MA Argentieri, <ins>**K Ying**</ins>, M Moqri, ..., VN Gladyshev
+##### AE Tarkhov, T Lindstrom-Vautrin, S Zhang, <ins>**K Ying**</ins>, M Moqri, ..., VN Gladyshev
 
-***medRxiv***
+***Nature Aging***
 
 {{<sidenote >}}
 
@@ -203,20 +304,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 ***Nature Metabolism***
 
-{{<sidenote >}}
-
-<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2023.12.02.569722' data-hide-less-than=10 data-badge-type="donut"></div>
-
-{{</sidenote >}}
-
-#### [Biolearn, an Open-Source Library for Biomarkers of Aging](https://doi.org/10.1101/2023.12.02.569722)
-
-##### <ins>**K Ying**</ins>, S Paulson, M Perez-Guevara, M Emamifar, M Casas Martinez, D Kwon, JR Poganik, M Moqri, VN Gladyshev  
-
-***bioRxiv***
-
-`tldr:` By furnishing a community-driven platform, Biolearn significantly augments the development, assessment, and validation trajectories of aging biomarkers, paving the way toward more rigorous clinical validation and, ultimately, application in clinical trials targeting healthy longevity.
-
 # **2022**
 
 {{<sidenote >}}
@@ -240,18 +327,6 @@ A comprehensive database of biological age measurements across public molecular 
 ##### B Zhang, AE Tarkhov, W Ratzan, <ins>**K Ying**</ins>, M Moqri, JR Poganik, ..., VN Gladyshev
 
 ***bioRxiv***
-
-{{<sidenote >}}
-
-<div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2022.09.26.509592' data-hide-less-than=10 data-badge-type="donut"></div>
-
-{{</sidenote >}}
-
-#### [Nature of Epigenetic Aging from a Single-Cell Perspective](https://doi.org/10.1101/2022.09.26.509592)
-
-##### AE Tarkhov, T Lindstrom-Vautrin, S Zhang, <ins>**K Ying**</ins>, M Moqri, B Zhang, VN Gladyshev
-
-***bioRxiv*** 
 
 # **2021**
 

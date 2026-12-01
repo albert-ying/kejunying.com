@@ -26,6 +26,30 @@ ul li a {
 }
 </style>
 
+# **2026**
+
+{{<sidenote>}}
+October
+{{</sidenote>}}
+
+- **13th Aging Research and Drug Discovery Meeting (ARDD2026)**
+  - *An open world model for human health and mortality*
+
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/saqdwtsRuu4" title="Talk: An open world model for human health and mortality - ARDD 2026" loading="lazy"> </iframe>
+
+-
+
+{{<sidenote>}}
+February
+{{</sidenote>}}
+
+- **Galaxy Balance**, interview with Cory Smith
+  - *Autonomous AI Agents, Decoding Aging*
+
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/qilyYAOwLPo" title="Interview: Autonomous AI Agents, Decoding Aging - Galaxy Balance" loading="lazy"> </iframe>
+
+-
+
 # **2025**
 
 {{<sidenote>}}
@@ -53,7 +77,7 @@ June
 - **6th TimePie Longevity Forum** - Shanghai, China
   - *Massive AI agent mining of aging-modifying interventions from millions of molecular profiles*
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/B5QsunlbPP8" title="Talk: Massive AI Agent Mining of Aging-Modifying Interventions - TimePie Longevity Forum 2025"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/B5QsunlbPP8" title="Talk: Massive AI Agent Mining of Aging-Modifying Interventions - TimePie Longevity Forum 2025" loading="lazy"> </iframe>
 
 -
 
@@ -73,7 +97,12 @@ March
 - **Keystone Symposia: Aging: New Frontiers in Rejuvenation and Gerotherapeutics** - Breckenridge, CO
   - *MethylGPT: A Foundation Model for the DNA Methylome*
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/Tm7AtwLywEg?si=eN44fzVqaKqEgEbx" title="Talk: MethylGPT - A Foundation Model for the DNA Methylome - Keystone Symposia 2025"> </iframe>
+- **Harvard Ph.D. defense seminar**, Gladyshev lab
+  - *On the Quantification of Aging*
+
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/Tm7AtwLywEg" title="Ph.D. defense seminar: On the Quantification of Aging" loading="lazy"> </iframe>
+
+-
 
 # **2024**
 
@@ -91,7 +120,7 @@ November
 
 - **Biomarkers of Aging Symposium** - Boston, MA
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/-NGMSeC6kAY?si=6d9UAXzOX924Bsp0" title="Talk: Biomarkers of Aging Symposium 2024"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/-NGMSeC6kAY?si=6d9UAXzOX924Bsp0" title="Talk: Biomarkers of Aging Symposium 2024" loading="lazy"> </iframe>
 
 
 {{<sidenote>}}
@@ -110,7 +139,7 @@ March
 
 - **Biomarkers of Aging Challenge: Update Webinar with Foresight**, Foresight Institute - Online Webinar
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/KbjjwwgoaLA" title="Talk: Biomarkers of Aging Challenge Update Webinar - Foresight Institute"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/KbjjwwgoaLA" title="Talk: Biomarkers of Aging Challenge Update Webinar - Foresight Institute" loading="lazy"> </iframe>
 
 - **MRC Integrative Epidemiology Unit Seminar** - Bristol, UK
 
@@ -120,7 +149,7 @@ February
 
 - **Everything Epigenetics**, podcast hosted by Hannah Went - Online Podcast
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/Rx5KCm1zEwI" title="Podcast: Everything Epigenetics with Hannah Went"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/Rx5KCm1zEwI" title="Podcast: Everything Epigenetics with Hannah Went" loading="lazy"> </iframe>
 
 -
 
@@ -141,7 +170,7 @@ December
 
 - **4th TimePie Longevity Forum** - Shanghai, China
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/egB-YbKWmeE" title="Talk: 4th TimePie Longevity Forum 2023"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/egB-YbKWmeE" title="Talk: 4th TimePie Longevity Forum 2023" loading="lazy"> </iframe>
 
 -
 
@@ -160,7 +189,7 @@ August
 
 - **10th Aging Research and Drug Discovery conference (ARDD2023)** - Copenhagen, Denmark
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/5Fnojh4H4SE" title="Talk: 10th Aging Research and Drug Discovery Conference (ARDD2023)"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/5Fnojh4H4SE" title="Talk: 10th Aging Research and Drug Discovery Conference (ARDD2023)" loading="lazy"> </iframe>
 
 - **Peking University**, hosted by Dr. Jingdong Han - Beijing, China
 
@@ -200,7 +229,7 @@ October
 
 - **Targeting Metabesity 2022**, 'Honorable Mention' - Virtual Conference
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/JykxlJr1UNc?si=6d9UAXzOX924Bsp0" title="Talk: Targeting Metabesity 2022"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/JykxlJr1UNc?si=6d9UAXzOX924Bsp0" title="Talk: Targeting Metabesity 2022" loading="lazy"> </iframe>
 
 -
 
@@ -222,6 +251,6 @@ August
 
 - **Foresight Institute**, hosted by Allison Duettmann - Online Seminar
 
-- <iframe width="100%" height=300 src="https://www.youtube.com/embed/L0OqBrcetRA?si=L6cFoK-7W1cmqnao" title="Talk: Foresight Institute Seminar 2020"> </iframe>
+- <iframe width="100%" height=300 src="https://www.youtube.com/embed/L0OqBrcetRA?si=L6cFoK-7W1cmqnao" title="Talk: Foresight Institute Seminar 2020" loading="lazy"> </iframe>
 
 -

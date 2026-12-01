@@ -11,7 +11,7 @@ draft: false
 
 The take-home message is simple. An AI agent that shares your actual memory, writes in your actual voice, and learns from every correction you give it is a different thing from a chatbot with RAG bolted on. It is closer to a second self.
 
-I built this over the past month with [Agentic Cortex](https://github.com/Albert-Ying/agentic-cortex), an open-source personal AI operating system built for [OpenClaw](https://github.com/nicobailon/openclaw) / Claude Code. Last week it drafted 12 emails, ran morning briefings that surfaced stale follow-ups and project momentum, caught a promise I had forgotten three weeks prior, and prepared meeting context before I asked. Nobody on the receiving end flagged anything. The emails sounded like me because the agent had the same memory, the same taste, and the same voice.
+I built this over the past month with [Agentic Cortex](https://github.com/Albert-Ying/agentic-cortex), an open-source personal AI operating system built for [OpenClaw](https://github.com/openclaw/openclaw) / Claude Code. Last week it drafted 12 emails, ran morning briefings that surfaced stale follow-ups and project momentum, caught a promise I had forgotten three weeks prior, and prepared meeting context before I asked. Nobody on the receiving end flagged anything. The emails sounded like me because the agent had the same memory, the same taste, and the same voice.
 
 This post explains the three technical ideas that make it work. A feedback loop that functions like RLHF without training. Voice profile extraction from real communication history. And ambient context capture via Screenpipe.
 

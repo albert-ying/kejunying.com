@@ -21,6 +21,7 @@
   .theme-toggle-wrapper {
     display: flex;
     justify-content: center;
+    flex: 0 0 auto;
   }
 
   .theme-toggle {
@@ -89,47 +90,33 @@
   (function() {
     var body = document.body;
     var toggle = document.querySelector('.theme-toggle');
-    
-    // Check for saved preference; default to light mode
-    var savedTheme = localStorage.getItem('darkMode');
-    
-    if (savedTheme === 'true') {
-      body.classList.add('dark-mode');
-    }
-    
-    // Listen for system preference changes (only if user hasn't chosen)
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-      if (localStorage.getItem('darkMode') !== null) return;
-      // Default is light, don't auto-switch
-    });
+    if (!toggle) return;
 
-    // Create aria-live region for screen reader announcements
+    // The saved preference is applied at the top of <body> (baseof.html); default is light mode.
+    function save(isDark) {
+      try { localStorage.setItem('darkMode', isDark ? 'true' : 'false'); } catch (e) {}
+    }
+
+    // aria-live region for screen reader announcements
     var srAnnounce = document.createElement('div');
     srAnnounce.setAttribute('aria-live', 'polite');
     srAnnounce.setAttribute('aria-atomic', 'true');
     srAnnounce.className = 'sr-only';
     srAnnounce.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;';
-    document.body.appendChild(srAnnounce);
-    
+    body.appendChild(srAnnounce);
+
     function announceThemeChange(isDark) {
       srAnnounce.textContent = isDark ? 'Dark mode enabled' : 'Light mode enabled';
       setTimeout(function() { srAnnounce.textContent = ''; }, 1000);
     }
 
-    // Toggle dark mode on click
     toggle.addEventListener('click', function() {
       body.classList.toggle('dark-mode');
       var isDark = body.classList.contains('dark-mode');
-      
-      if (isDark) {
-        localStorage.setItem('darkMode', 'true');
-      } else {
-        localStorage.setItem('darkMode', 'false');
-      }
-      
+      save(isDark);
       announceThemeChange(isDark);
     });
-    
+
     // Keyboard shortcut: Ctrl/Cmd + Shift + D
     document.addEventListener('keydown', function(e) {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'D') {

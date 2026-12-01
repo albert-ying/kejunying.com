@@ -1,31 +1,35 @@
 {{ define "main" }}
 
 <!-- Navigation Menu -->
-<div class="sidenote" style="margin-top: 0.4rem;">pages</div>
+<div class="sidenote home-menu-label">pages</div>
 
-<div class="menu-container">
+<nav class="menu-container home-menu" aria-label="Main">
     {{ range .Site.Menus.main }}
     {{- if ne .Name "Home" -}}
     <a class="menu-item" href="{{ .URL }}">
         {{ if eq .Name "Talks" }}<img src="/images/icon-talks.svg" class="menu-icon" alt="">{{ end }}
         {{ if eq .Name "Blog" }}<img src="/images/icon-blog.svg" class="menu-icon" alt="">{{ end }}
         {{ if eq .Name "Research" }}<img src="/images/icon-research.svg" class="menu-icon" alt="">{{ end }}
-        {{ if eq .Name "Cv" }}<img src="/images/icon-cv.svg" class="menu-icon" alt="">{{ end }}
-        {{ if eq .Name "Contact" }}<img src="/images/icon-contact.svg" class="menu-icon" alt="">{{ end }}
+        {{ if eq .Name "CV" }}<img src="/images/icon-cv.svg" class="menu-icon" alt="">{{ end }}
+        {{ if or (eq .Name "Contact") (eq .Name "About") }}<img src="/images/icon-contact.svg" class="menu-icon" alt="">{{ end }}
         {{ if eq .Name "Poetry" }}<img src="/images/icon-poetry.svg" class="menu-icon" alt="">{{ end }}
         <span>{{ .Name | markdownify }}</span>
     </a>
     {{ end }}
     {{ end }}
-</div>
+    {{ partial "toggle.html" . }}
+</nav>
 
 <!-- Hero Section -->
 <div class="hero-section">
     <a href="/about/" class="avatar-container" aria-label="Learn more about me">
-        <img src="{{ "about/avatar.png" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="high" decoding="async" width="140" height="140">
+        <img src="{{ "images/avatar-280.jpg" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="high" decoding="async" width="140" height="140">
     </a>
-    
-    <h1 class="title">{{ .Title | markdownify }}</h1>
+
+    <div class="hero-title-row">
+        <h1 class="title">{{ .Title | markdownify }}</h1>
+        <a class="room-link" href="/room/">Enter the room</a>
+    </div>
 </div>
 
 <!-- Lab Launch Banner -->
@@ -64,7 +68,7 @@
 <div class="clockbase-highlight">
     <div class="clockbase-badge">AI-Driven Discovery</div>
     <h3 class="clockbase-title">ClockBase Agent</h3>
-    <p class="clockbase-description">An autonomous AI system that mines large-scale molecular profiles to discover aging interventions. ClockBase Agent reanalyzed 43,602 intervention-control comparisons across multiple aging biomarkers, identifying 500+ compounds that significantly reduce biological age. Featured on <a href="https://www.mittrchina.com/news/detail/15539" target="_blank" rel="noopener">MIT Technology Review</a>.</p>
+    <p class="clockbase-description">An autonomous AI system that mines large-scale molecular profiles to discover aging interventions. ClockBase Agent reanalyzed 43,602 intervention-control comparisons across multiple aging biomarkers, identifying 500+ interventions that significantly reduce biological age. Featured on <a href="https://www.mittrchina.com/news/detail/15539" target="_blank" rel="noopener">MIT Technology Review China</a>.</p>
     <p class="clockbase-citation"><strong>Ying, K.</strong>, Tyshkovskiy, A., Moldakozhayev, A., ..., Wyss-Coray, T., &amp; Gladyshev, V. N. (2025). Autonomous AI Agents Discover Aging Interventions from Millions of Molecular Profiles. <em>bioRxiv</em>. <a href="https://doi.org/10.1101/2023.02.28.530532" target="_blank" rel="noopener">doi:10.1101/2023.02.28.530532</a></p>
     <div class="clockbase-links">
         <a href="https://clockbase.org" class="clockbase-link" target="_blank" rel="noopener">
@@ -81,9 +85,37 @@
 <!-- Featured Publications Carousel -->
 <div class="sidenote">featured work</div>
 
-<div class="pub-carousel" tabindex="0" aria-label="Featured Publications">
+<div class="pub-carousel" role="region" tabindex="0" aria-label="Featured publications">
     <div class="pub-carousel-track">
-        <!-- Publication 1: Nature Aging 2025 -->
+        <!-- HealthFlux: medRxiv 2026 -->
+        <div class="pub-card">
+            <div class="pub-card-inner">
+                <span class="pub-year">2026</span>
+                <div class="pub-figure">
+                    <img src="/images/pub-healthflux.svg" alt="HealthFlux" loading="lazy">
+                </div>
+                <span class="pub-journal">medRxiv</span>
+                <h3 class="pub-title"><a href="https://doi.org/10.64898/2026.09.19.26363460">A World Model Simulates the Latent Dynamics of Human Health</a></h3>
+                <p class="pub-authors">Z Wang, O Zhang, J Wang, Y Jiang, ZC Ma, ..., VN Gladyshev, T Wyss-Coray, <span class="highlight">K Ying</span></p>
+                <p class="pub-tldr">HealthFlux is a world model of human health built from 502,166 UK Biobank participants. In held-out participants it predicts 1,256 diseases and death over twenty years.</p>
+            </div>
+        </div>
+        
+        <!-- Open Competition for Biomarkers: Nature Aging 2026 -->
+        <div class="pub-card">
+            <div class="pub-card-inner">
+                <span class="pub-year">2026</span>
+                <div class="pub-figure">
+                    <img src="/images/pub-competition.svg" alt="Biomarker Competition" loading="lazy">
+                </div>
+                <span class="pub-journal">Nature Aging</span>
+                <h3 class="pub-title"><a href="https://doi.org/10.1038/s43587-026-01139-6">An Open Competition for Biomarkers of Aging</a></h3>
+                <p class="pub-authors"><span class="highlight">K Ying</span>, S Paulson, J Reinhard, ..., VN Gladyshev</p>
+                <p class="pub-tldr">Organized a community-wide competition to benchmark aging biomarkers, establishing standardized evaluation protocols for biological age estimation methods.</p>
+            </div>
+        </div>
+        
+        <!-- Nature Aging 2025 -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2025</span>
@@ -97,21 +129,7 @@
             </div>
         </div>
         
-        <!-- Publication 2: ClockBase Agent -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2025</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-clockbase.svg" alt="ClockBase Agent" loading="lazy">
-                </div>
-                <span class="pub-journal">bioRxiv</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1101/2023.02.28.530532">Autonomous AI Agents Discover Aging Interventions from Millions of Molecular Profiles</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, A Tyshkovskiy, ..., T Wyss-Coray, VN Gladyshev</p>
-                <p class="pub-tldr">ClockBase Agent employs specialized AI agents that autonomously reanalyze 43,602 intervention-control comparisons, revealing 500+ interventions that significantly reduce biological age.</p>
-            </div>
-        </div>
-        
-        <!-- Publication 3: DamAge/AdaptAge -->
+        <!-- DamAge/AdaptAge -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2024</span>
@@ -125,7 +143,7 @@
             </div>
         </div>
         
-        <!-- Publication 4: Causal Inference -->
+        <!-- Causal Inference -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2024</span>
@@ -139,7 +157,7 @@
             </div>
         </div>
         
-        <!-- Publication 5: MethylGPT -->
+        <!-- MethylGPT -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2024</span>
@@ -153,7 +171,7 @@
             </div>
         </div>
         
-        <!-- Publication 6: Centenarian Longevity Genes -->
+        <!-- Centenarian Longevity Genes -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2024</span>
@@ -161,27 +179,13 @@
                     <img src="/images/pub-centenarian.svg" alt="Centenarian Longevity Genes" loading="lazy">
                 </div>
                 <span class="pub-journal">Nature Communications</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s41467-024-50098-2">Depletion of Loss-of-function Germline Mutations in Centenarians Reveals Longevity Genes</a></h3>
+                <h3 class="pub-title"><a href="https://doi.org/10.1038/s41467-024-52967-2">Depletion of Loss-of-function Germline Mutations in Centenarians Reveals Longevity Genes</a></h3>
                 <p class="pub-authors"><span class="highlight">K Ying</span>, JP Castro, AV Shindyapina, A Tyshkovskiy, ..., VN Gladyshev</p>
                 <p class="pub-tldr">Analysis of centenarian genomes reveals depleted loss-of-function mutations in specific genes, identifying genetic variants that contribute to exceptional longevity.</p>
             </div>
         </div>
         
-        <!-- Publication 7: Open Competition for Biomarkers -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2024</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-competition.svg" alt="Biomarker Competition" loading="lazy">
-                </div>
-                <span class="pub-journal">bioRxiv</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1101/2024.10.29.620782">An Open Competition for Biomarkers of Aging</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, S Paulson, J Reinhard, LP Camillo, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Organized a community-wide competition to benchmark aging biomarkers, establishing standardized evaluation protocols for biological age estimation methods.</p>
-            </div>
-        </div>
-        
-        <!-- Publication 8: High-dimensional Ageome -->
+        <!-- High-dimensional Ageome -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2024</span>
@@ -195,7 +199,7 @@
             </div>
         </div>
         
-        <!-- Publication 9: COVID-19 and Aging -->
+        <!-- COVID-19 and Aging -->
         <div class="pub-card">
             <div class="pub-card-inner">
                 <span class="pub-year">2021</span>
@@ -225,7 +229,7 @@
     </div>
 </div>
 
-<p style="text-align: center; margin-top: 0.5rem;"><a href="/research/" style="font-size: 0.9rem; color: #c9a959;">View all publications →</a></p>
+<p class="pub-all"><a href="/research/">View all publications →</a></p>
 
 <div class="spacer"></div>
 
@@ -239,7 +243,7 @@
         <img class="news-icon" src="/images/icon-{{ .category }}.svg" alt="{{ .category }}" loading="lazy">
         <span class="date">{{.date}}</span>
       </div>
-      <a href="{{ .url }}">{{ .name | markdownify }}</a>
+      {{ if .url }}<a href="{{ .url }}">{{ .name | markdownify }}</a>{{ else }}<span class="news-text">{{ .name | markdownify }}</span>{{ end }}
     </div>
 {{ end }}
 </div>
@@ -253,7 +257,7 @@
         {{ with .Site.Params.social }}
             {{ range sort . "weight" }}
                 <a href="{{ .url }}" {{ .html_attributes | safeHTMLAttr }} aria-label="{{ .name }}">
-                    <img class="icon" height="28" width="28" src="https://cdn.simpleicons.org/{{ .icon }}/666666" alt="{{ .name }}"/>
+                    <img class="icon" height="28" width="28" src="{{ with .iconurl }}{{ . }}{{ else }}https://cdn.simpleicons.org/{{ .icon }}/666666{{ end }}"{{ with .iconurl }} style="filter:grayscale(1) brightness(.62)"{{ end }} alt="{{ .name }}"/>
                 </a>
             {{ end }}
         {{ end }}

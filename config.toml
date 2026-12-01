@@ -2,7 +2,7 @@ baseurl = "https://kejunying.com/"
 title = "「应可钧」Kejun Albert Ying"
 theme = "typography"
 
-ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.html", "static/blog/\\*_files/", "README.md", ".venv"]
+ignoreFiles = ["content/cv/(pdf2htmlEX|_extensions|Ying_cv_files)/", "content/cv/(texput\\.log|manifest|LICENSE(\\.md)?|apa-cv\\.csl|Ying_cv\\.(4ct|4tc|tmp|xref|log|aux))$", "\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.html", "static/blog/\\*_files/", "README.md", ".venv"]
 
 [markup]
   defaultMarkdownHandler = "goldmark"
@@ -24,7 +24,7 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
     author = "Kejun Albert Ying"
     introtag = "introduction"
 
-    intro = "Hello! I'm a postdoctoral fellow at [Stanford University](https://med.stanford.edu/) in [Tony Wyss-Coray's lab](https://wyss-coray.stanford.edu/) and [University of Washington](https://www.washington.edu/) in [David Baker's lab](https://www.bakerlab.org/), supported by an NIH/NIA F99K00 fellowship. I received the 2026 WAIC Yunfan Award. I earned my Ph.D. in Biological Sciences from [Harvard Medical School](https://hms.harvard.edu/) (2025) in [Vadim Gladyshev's lab](https://gladyshevlab.bwh.harvard.edu/) and an M.Sc. in Computational Science and Engineering from [Harvard SEAS](https://seas.harvard.edu/) (2024). My research focuses on **AI for Science**, with an emphasis on **AI for Biology** and **AI for Aging**. I develop foundation models and world models for biological data, and build agentic systems. I model biological age and discover aging interventions, study brain aging and neurodegeneration, analyze cancer and age-related diseases systematically, and design de novo proteins for aging interventions."
+    intro = "Hello! I'm a postdoctoral fellow at [Stanford University](https://med.stanford.edu/) in [Tony Wyss-Coray's lab](https://web.stanford.edu/group/twclab/cgi-bin/) and [University of Washington](https://www.washington.edu/) in [David Baker's lab](https://www.bakerlab.org/), supported by an NIH/NIA F99K00 fellowship. I received the 2026 WAIC Yunfan Award. I earned my Ph.D. in Biological Sciences from [Harvard Medical School](https://hms.harvard.edu/) (2025) in [Vadim Gladyshev's lab](https://gladyshevlab.bwh.harvard.edu/) and an M.Sc. in Computational Science and Engineering from [Harvard SEAS](https://seas.harvard.edu/) (2024). My research focuses on **AI for Science**, with an emphasis on **AI for Biology** and **AI for Aging**. I develop foundation models and world models for biological data, and build agentic systems. I model biological age and discover aging interventions, study brain aging and neurodegeneration, analyze cancer and age-related diseases systematically, and design de novo proteins for aging interventions. Our latest work is [HealthFlux](https://doi.org/10.64898/2026.09.19.26363460), a world model of human health that predicts 1,256 diseases and death over twenty years."
 
     favicon = "avatar.png"
     highlightstyle  = "foundation"
@@ -41,22 +41,56 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
     umamiid     = "ce4b7b41-6d20-47f0-81b2-e316006cc9f2"
     umamitag = "kejunying"
 
-# recent news
+# recent news (newest first)
+    [[params.news]]
+        date = "2026-11"
+        category = "publication"
+        name = "My preprint *Defining Aging Across Living and Non-Living Systems* is out on Preprints.org."
+        url = "https://doi.org/10.20944/preprints202611.1806.v2"
+    [[params.news]]
+        date = "2026-11"
+        category = "publication"
+        name = "We posted *Organelle Aging Predicts Human Disease* on bioRxiv. It models the aging of 10 organelles from the plasma and cerebrospinal fluid proteomes of 61,931 individuals."
+        url = "https://doi.org/10.64898/2026.11.01.763400"
+    [[params.news]]
+        date = "2026-10"
+        category = "talks"
+        name = "I gave an invited talk, *An open world model for human health and mortality*, at ARDD 2026."
+        url = "https://www.youtube.com/watch?v=saqdwtsRuu4"
+    [[params.news]]
+        date = "2026-09"
+        category = "publication"
+        name = "We posted HealthFlux on medRxiv. It is a world model of human health trained on 502,166 UK Biobank participants."
+        url = "https://doi.org/10.64898/2026.09.19.26363460"
     [[params.news]]
         date = "2026-07"
         category = "award"
         name = "I received the 2026 World Artificial Intelligence Conference (WAIC) Yunfan Award, recognizing 15 Chinese AI scholars under age 30!"
-        url = ""
     [[params.news]]
         date = "2026-06"
         category = "publication"
         name = "Our paper *An Open Competition for Biomarkers of Aging* is published in Nature Aging!"
         url = "https://doi.org/10.1038/s43587-026-01139-6"
     [[params.news]]
+        date = "2026-05"
+        category = "publication"
+        name = "*Universal transcriptomic hallmarks of mammalian ageing and mortality* is out in *Nature*."
+        url = "https://doi.org/10.1038/s41586-026-10542-3"
+    [[params.news]]
+        date = "2026-05"
+        category = "publication"
+        name = "We posted Proteo-R1, a reasoning model for de novo protein design, on arXiv. It was accepted at the ICML 2026 Workshop on Generative and Agentic AI for Biology."
+        url = "https://arxiv.org/abs/2605.02937"
+    [[params.news]]
         date = "2026-02"
         category = "software"
         name = "Released Autonomous Lab — an MCP server that turns any senior-junior workflow into an autonomous AI loop. You make the decisions, AI handles the execution."
         url = "https://autolab.kejunying.com"
+    [[params.news]]
+        date = "2026-01"
+        category = "publication"
+        name = "*Integrative epigenetics and transcriptomics identify aging genes in human blood* is out in *Nature Communications*."
+        url = "https://doi.org/10.1038/s41467-025-67369-1"
     [[params.news]]
         date = "2025-12"
         category = "media"
@@ -70,7 +104,7 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
     [[params.news]]
         date = "2025-11"
         category = "publication"
-        name = "ClockBase Agent preprint is out! We developed AI agents that autonomously discover aging interventions from millions of molecular profiles, identifying 500+ compounds that reduce biological age."
+        name = "ClockBase Agent preprint is out! We developed AI agents that autonomously discover aging interventions from millions of molecular profiles, identifying 500+ interventions that reduce biological age."
         url = "https://www.biorxiv.org/content/10.1101/2023.02.28.530532v4"
     [[params.news]]
         date = "2025-11"
@@ -78,10 +112,20 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
         name = "Our new paper in Nature Aging is published! With the Biomarkers of Aging Consortium, we present Biolearn, an open-source framework unifying 39 aging biomarkers across 20,000+ individuals from multiple cohorts."
         url = "https://nature.com/articles/s43587-025-00987-y"
     [[params.news]]
-        date = "2025-01"
-        category = "career"
-        name = "Excited to join Tony Wyss-Coray lab at Stanford University & Baker lab at Institute for Protein Design, University of Washington as F99K00 Postdoc fellow! Merging aging biology + protein design to tackle neurodegeneration. 🧬"
-        url = ""
+        date = "2025-11"
+        category = "talks"
+        name = "I spoke on AI agents that mine public data for aging interventions at the Biomarkers of Aging Symposium in Boston."
+        url = "/talks/"
+    [[params.news]]
+        date = "2025-10"
+        category = "talks"
+        name = "I presented *Decoding the Aging Methylome: From Causal Inference to Foundation Models* at the ASHG 2025 Annual Meeting."
+        url = "/talks/"
+    [[params.news]]
+        date = "2025-07"
+        category = "publication"
+        name = "The study of the cerebrospinal fluid and plasma protein balance in 2,171 older adults is out in *Nature Medicine*."
+        url = "https://doi.org/10.1038/s41591-025-03831-3"
     [[params.news]]
         date = "2025-03"
         category = "career"
@@ -91,7 +135,11 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
         date = "2025-03"
         category = "award"
         name = "We are featured as semifinalist of Harvard President's Innovation Challenge, Health Care and Life Sciences Track."
-        url = "https://www.harvard.edu/news/2025/03/2025-hpc-semifinalists-announced"
+        url = "https://innovationlabs.harvard.edu/articles/spring2025members-pic2025semifinalists"
+    [[params.news]]
+        date = "2025-01"
+        category = "career"
+        name = "Excited to join Tony Wyss-Coray lab at Stanford University & Baker lab at Institute for Protein Design, University of Washington as F99K00 Postdoc fellow! Merging aging biology + protein design to tackle neurodegeneration. 🧬"
     [[params.news]]
         date = "2025-01"
         category = "media"
@@ -105,12 +153,12 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
     [[params.news]]
         date = "2024-11"
         category = "publication"
-        name = "We released the one of the first foundation models for the DNA methylome -- MethylGPT."
+        name = "We released one of the first foundation models for the DNA methylome -- MethylGPT."
         url = "https://www.biorxiv.org/content/10.1101/2024.10.30.621013v2"
     [[params.news]]
         date = "2024-10"
         category = "publication"
-        name = "My perpective on causal inference in epigenetic aging is published in *Nature Reviews Genetics*!"
+        name = "My perspective on causal inference in epigenetic aging is published in *Nature Reviews Genetics*!"
         url = "https://www.nature.com/articles/s41576-024-00799-7"
     [[params.news]]
         date = "2024-10"
@@ -137,8 +185,7 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
         category = "award"
         name = "I received the best poster award on Inaugural Biomarker of Aging Symposium."
         url = "https://x.com/KejunYing/status/1732771615824638318?s=20"
-        
-    
+
     # Social links
     [[params.social]]
         name = "GitHub"
@@ -148,6 +195,9 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
     [[params.social]]
         name = "LinkedIn"
         icon = "inspire"
+        # Simple Icons no longer ships a LinkedIn logo ("inspire" draws INSPIRE-HEP).
+        # Local icon for the template to use in place of the CDN slug:
+        iconurl = "/images/icon-linkedin.svg"
         weight = 2
         url = "https://www.linkedin.com/in/kejun-albert-ying/"
     [[params.social]]
@@ -165,11 +215,6 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
         icon = "googlescholar"
         weight = 6
         url = "https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en"
-    [[params.social]]
-        name = "Mail"
-        icon = "gmail"
-        weight = 7
-        url = "mailto:kying@g.harvard.edu"
 
 # Menu links
 [menu]
@@ -190,7 +235,7 @@ ignoreFiles = ["\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "i
         url = "/research"
         weight = 4
     [[menu.main]]
-        name = "Cv"
+        name = "CV"
         url = "/cv"
         weight = 5
     [[menu.main]]

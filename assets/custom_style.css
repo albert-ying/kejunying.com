@@ -299,7 +299,6 @@ body.dark-mode .avatar-container img:hover {
 }
 
 .job-market-banner:hover {
-  transform: translateY(-3px);
   box-shadow: 0 8px 35px rgba(201, 169, 89, 0.18);
   border-color: rgba(201, 169, 89, 0.5);
 }
@@ -481,18 +480,6 @@ body.dark-mode .fancy-quote {
   background: linear-gradient(120deg, rgba(201, 169, 89, 0.15) 0%, rgba(201, 169, 89, 0.25) 100%);
   padding: 0.1rem 0.3rem;
   border-radius: 3px;
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    background: linear-gradient(120deg, rgba(201, 169, 89, 0.15) 0%, rgba(201, 169, 89, 0.25) 100%);
-    box-shadow: 0 0 0 rgba(201, 169, 89, 0);
-  }
-  50% {
-    background: linear-gradient(120deg, rgba(201, 169, 89, 0.25) 0%, rgba(201, 169, 89, 0.35) 100%);
-    box-shadow: 0 0 15px rgba(201, 169, 89, 0.3);
-  }
 }
 
 /* Dark mode styles */
@@ -1089,66 +1076,22 @@ h2.article-title {
 
 /* ==================== ANIMATIONS & TRANSITIONS ==================== */
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Typing cursor */
-.fancy-quote.typing::after {
-  content: '|';
-  animation: blink 1s steps(1) infinite;
-  margin-left: 2px;
-  font-style: normal;
-}
-
-@keyframes blink {
-  0%, 50% {
-    opacity: 1;
+/* Smooth scroll and a short fade on the home sections, only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  51%, 100% {
-    opacity: 0;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
-}
 
-/* Subtle fade-in for page load */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-section {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-.job-market-banner {
-  animation: fadeInUp 0.6s ease-out 0.1s both;
-}
-
-.wigner-quote-section {
-  animation: fadeInUp 0.6s ease-out 0.15s both;
-}
-
-.fancy-quote {
-  animation: fadeInUp 0.6s ease-out 0.2s both;
-}
-
-.intro-text {
-  animation: fadeInUp 0.6s ease-out 0.3s both;
-}
-
-.clockbase-highlight {
-  animation: fadeInUp 0.6s ease-out 0.35s both;
-}
-
-.news-container {
-  animation: fadeInUp 0.6s ease-out 0.4s both;
+  .hero-section { animation: fadeIn 0.4s ease-out both; }
+  .job-market-banner { animation: fadeIn 0.4s ease-out 0.05s both; }
+  .wigner-quote-section { animation: fadeIn 0.4s ease-out 0.1s both; }
+  .fancy-quote { animation: fadeIn 0.4s ease-out 0.15s both; }
+  .intro-text { animation: fadeIn 0.4s ease-out 0.2s both; }
 }
 
 /* Link styling refinement */
@@ -1244,40 +1187,9 @@ p a:after, .intro-text a:after {
   }
 }
 
-/* Avatar 3D tilt transition */
 .avatar-container img {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-/* Social icons magnetic effect */
-.social-icons a {
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-/* Hero section parallax support */
-.hero-section {
-  will-change: opacity, transform;
-}
-
-/* Link underline animation */
-.intro-text a, p a {
-  position: relative;
-  --underline-width: 0%;
-}
-
-.intro-text a::after, 
-p a::after {
-  content: '' !important;
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: var(--underline-width, 0%);
-  height: 1px;
-  background: currentColor;
-  transition: width 0.3s ease;
 }
 
 /* Smooth color transitions for theme toggle */
@@ -1365,19 +1277,12 @@ body.dark-mode #doc h1 {
   content: '◆';
   font-size: 0.6rem;
   color: #c9a959;
-  animation: pulse-glow-year 2s ease-in-out infinite;
-}
-
-@keyframes pulse-glow-year {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
 }
 
 #doc h1[id^="20"]:hover,
 #doc h1[id^="19"]:hover {
   background: linear-gradient(135deg, rgba(201, 169, 89, 0.18) 0%, rgba(139, 115, 85, 0.1) 100%);
   border-color: rgba(201, 169, 89, 0.4);
-  transform: translateX(6px);
   box-shadow: 0 4px 15px rgba(201, 169, 89, 0.15);
 }
 
@@ -1425,7 +1330,6 @@ body.dark-mode #doc h1[id^="19"]:hover {
 
 #doc h4:hover {
   background: rgba(201, 169, 89, 0.05);
-  transform: translateX(4px);
 }
 
 body.dark-mode #doc h4 {
@@ -1667,7 +1571,7 @@ strong, b {
   
   .theme-toggle,
   .back-to-top,
-  .reading-progress,
+  .room-link,
   .site-footer,
   .menu-container,
   .social-icons {
@@ -1700,22 +1604,6 @@ strong, b {
   }
 }
 
-/* ==================== PARTICLE BACKGROUND ==================== */
-#particle-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.5;
-}
-
-body.dark-mode #particle-canvas {
-  opacity: 0.6;
-}
-
 /* ==================== ENHANCED SIDENOTE FOR MONTHS ==================== */
 #doc .sidenote {
   font-variant-caps: normal;
@@ -1734,40 +1622,6 @@ body.dark-mode #particle-canvas {
 
 body.dark-mode .sidenote:not(:has(img)):not(:has(.altmetric-embed)) {
   color: #c9a959;
-}
-
-/* ==================== SMOOTH REVEAL ANIMATION ==================== */
-@keyframes slideReveal {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ==================== INTERACTIVE CURSOR GLOW ==================== */
-.cursor-glow {
-  position: fixed;
-  width: 300px;
-  height: 300px;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(201, 169, 89, 0.08) 0%, transparent 70%);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-  transition: opacity 0.3s ease;
-  opacity: 0;
-}
-
-body:hover .cursor-glow {
-  opacity: 1;
-}
-
-body.dark-mode .cursor-glow {
-  background: radial-gradient(circle, rgba(201, 169, 89, 0.12) 0%, transparent 70%);
 }
 
 #doc h4::after {
@@ -1905,8 +1759,6 @@ body.dark-mode * {
   right: 0;
   height: 3px;
   background: linear-gradient(90deg, #c9a959, #8b7355, #c9a959);
-  background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
 }
 
 body.dark-mode .pub-card-inner {
@@ -2219,7 +2071,6 @@ body.dark-mode .pub-year {
 
 #doc ul li:hover {
   background: linear-gradient(135deg, rgba(201, 169, 89, 0.08) 0%, rgba(139, 115, 85, 0.04) 100%);
-  transform: translateX(4px);
 }
 
 body.dark-mode #doc ul li {
@@ -2501,28 +2352,7 @@ body.dark-mode .clockbase-citation a {
   }
 }
 
-/* ==================== APPLE-STYLE POLISH ==================== */
-
-/* Reading progress indicator */
-.reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  z-index: 9999;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.reading-progress-bar {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-bronze) 100%);
-  transition: width 0.1s ease-out;
-  box-shadow: 0 0 10px rgba(201, 169, 89, 0.5);
-}
+/* ==================== BACK TO TOP, LINKS, FOCUS ==================== */
 
 /* Back to top button */
 .back-to-top {
@@ -2564,37 +2394,6 @@ body.dark-mode .clockbase-citation a {
 
 body.dark-mode .back-to-top {
   box-shadow: 0 4px 20px rgba(201, 169, 89, 0.2);
-}
-
-/* Scroll reveal animations */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.reveal-on-scroll.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Text reveal animation keyframes */
-@keyframes textRevealChar {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Hero parallax support */
-.hero-section {
-  will-change: transform;
-}
-
-.avatar-container {
-  will-change: transform, opacity;
-  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
 }
 
 /* Enhanced link hover effects */
@@ -2863,3 +2662,445 @@ body.dark-mode .blog-list-description {
 body.dark-mode .blog-list-tag {
   color: var(--color-gold);
 }
+
+/* ==================== PAGE COLUMN AND HANGING LABELS ==================== */
+/* One centred column for header, main and footer. Above 1200px the body keeps
+   9rem on each side, so the uppercase section labels hang in the left margin
+   without leaving the viewport. At 1200px and below they sit inline above
+   their section. */
+:root {
+  --col: 42rem;
+  --label-space: 9rem;
+  --gutter: 1.5rem;
+  --link-bronze: #7a6448;
+}
+
+@media all and (min-width: 1400px) { :root { --col: 52rem; } }
+@media all and (min-width: 1600px) { :root { --col: 60rem; } }
+@media all and (min-width: 1920px) { :root { --col: 70rem; } }
+
+body {
+  min-width: 0;
+  max-width: calc(var(--col) + 2 * var(--label-space));
+  padding-left: var(--label-space);
+  padding-right: var(--label-space);
+}
+
+body > * {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#content {
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  padding: 2rem 0 4rem 0;
+}
+
+#nav-border {
+  position: relative;
+}
+
+@media all and (min-width: 1201px) {
+  .sidenote {
+    position: absolute;
+    left: auto;
+    right: calc(100% + 1rem);
+    width: 7rem;
+    margin-left: 0;
+    float: none;
+    text-align: right;
+  }
+
+  .home-menu-label {
+    margin-top: 1.25rem;
+  }
+}
+
+@media all and (max-width: 1200px) {
+  body {
+    max-width: none;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+}
+
+/* ==================== HEADER ROW ==================== */
+/* Inner pages: the name links home, the theme toggle sits at the right of the same row. */
+.site-header {
+  padding-top: 1.25rem;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+a.masthead-name {
+  font-family: "source-serif-4", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-variant-caps: normal;
+  color: #1a1a1a;
+  opacity: 1;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: none;
+}
+
+a.masthead-name:hover {
+  color: var(--color-bronze);
+  background: none;
+}
+
+body.dark-mode a.masthead-name {
+  color: #f0ebe4;
+}
+
+body.dark-mode a.masthead-name:hover {
+  color: var(--color-gold);
+}
+
+.site-header .article-nav-inner {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  margin: 0;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+/* Menu items wrap inside their own group, so "Enter the room" keeps the first row */
+.site-header .nav-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.3rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Home page: the theme toggle ends the menu row. */
+.home-menu .theme-toggle-wrapper {
+  margin-left: auto;
+}
+
+/* ==================== ENTER THE ROOM ==================== */
+.room-link {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--link-bronze);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.room-link:after {
+  content: none !important;
+}
+
+.room-link:hover {
+  color: #5a4a35;
+  background: none;
+}
+
+body.dark-mode .room-link {
+  color: var(--color-gold);
+}
+
+body.dark-mode .room-link:hover {
+  color: #e0c27a;
+}
+
+.hero-title-row .room-link,
+.error-actions .room-link {
+  padding: 0 0 0.1rem 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
+}
+
+.hero-title-row .room-link:hover,
+.error-actions .room-link:hover {
+  border-bottom-color: currentColor;
+}
+
+/* Last item of the inner-page nav card, pushed to the right end */
+.menu-item.room-link {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--link-bronze);
+}
+
+.menu-item.room-link:hover {
+  color: #5a4a35;
+}
+
+body.dark-mode .menu-item.room-link {
+  color: var(--color-gold);
+}
+
+/* Home hero: the link shares the baseline of the name, right-aligned */
+.hero-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.hero-title-row .title {
+  margin-bottom: 0;
+}
+
+@media all and (max-width: 1200px) {
+  .hero-title-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-title-row .room-link {
+    margin-top: 0.25rem;
+  }
+}
+
+/* ==================== SMALL FIXES ==================== */
+/* About page: contact cards wide enough for the full address */
+.contact-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.contact-item {
+  white-space: normal;
+  min-width: 0;
+}
+
+.contact-item a {
+  overflow-wrap: anywhere;
+}
+
+#doc img.contact-icon {
+  margin: 0;
+  border-radius: 0;
+  flex: 0 0 auto;
+}
+
+/* Featured work: flat cards, no peeking neighbours, dots are buttons */
+.pub-carousel {
+  padding: 1rem 0 2rem;
+  perspective: none;
+}
+
+.pub-carousel-track,
+.pub-card,
+.pub-card-inner {
+  transform-style: flat;
+}
+
+.pub-card-inner {
+  backface-visibility: visible;
+}
+
+.pub-dot {
+  border: 0;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 768px) {
+  .pub-carousel {
+    padding: 0.5rem 0 1.5rem;
+  }
+}
+
+.pub-all {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.pub-all a {
+  font-size: 0.9rem;
+  color: var(--link-bronze);
+}
+
+body.dark-mode .pub-all a {
+  color: var(--color-gold);
+}
+
+/* News items without a link */
+.recent .news-text {
+  flex: 1;
+  color: #4a4a4a;
+  line-height: 1.55;
+}
+
+body.dark-mode .recent .news-text {
+  color: #d0cbc0;
+}
+
+/* Blog post: back link in the text flow */
+.back-link {
+  margin: 0 0 1.25rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.back-link a {
+  color: var(--link-bronze);
+  opacity: 1;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.back-link a:hover {
+  color: #5a4a35;
+  background: none;
+}
+
+body.dark-mode .back-link a {
+  color: var(--color-gold);
+}
+
+/* Poetry page (its own inline styles set the column to 100%): keep the
+   vertical poems inside the column on narrow screens */
+main#content .poetry-section {
+  min-width: 0;
+}
+
+main#content .poem-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media all and (max-width: 900px) {
+  main#content .poem-container {
+    align-self: stretch;
+    max-height: none;
+  }
+}
+
+main#content .ai-note {
+  color: var(--link-bronze);
+  font-weight: 711; /* Cooper Hewitt Bold as served by cdnfonts (faces numbered 701-714) */
+}
+
+/* No theme link marker after the Altmetric donuts */
+.sidenote .altmetric-embed a:after {
+  content: none !important;
+}
+
+/* About page avatar is a floated image: keep it out of the hanging-label offsets */
+#doc img.sidenote {
+  right: auto;
+}
+
+/* Poetry: when a vertical poem is wide, its note moves below it instead of
+   being squeezed past the right edge */
+main#content .poetry-section {
+  flex-wrap: wrap;
+}
+
+main#content .annotation {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* Wide data tables in posts scroll inside their own box on narrow screens */
+@media all and (max-width: 700px) {
+  #doc table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+body.dark-mode main#content .ai-note {
+  color: var(--color-gold);
+}
+
+/* Phone: compact nav card */
+@media all and (max-width: 600px) {
+  .site-header {
+    padding-top: 1rem;
+  }
+
+  a.masthead-name {
+    font-size: 1.05rem;
+  }
+
+  .site-header .article-nav-inner {
+    flex-wrap: wrap;
+    gap: 0.15rem 0.25rem;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .site-header .nav-items {
+    flex-basis: 100%;
+    gap: 0.15rem 0.25rem;
+  }
+
+  .site-header .article-nav-inner .menu-item {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.45rem;
+    gap: 0.25rem;
+  }
+
+  .site-header .article-nav-inner .menu-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .pub-carousel-track {
+    transition: none !important;
+  }
+
+  .menu-item:hover,
+  .recent:hover,
+  .recent:hover .news-icon,
+  .recent .date:hover,
+  .social-icons a:hover,
+  .social-icons a:hover img.icon,
+  .contact-item:hover,
+  .pub-nav-btn:hover,
+  .theme-toggle:hover,
+  .theme-toggle:active,
+  .avatar-container img:hover,
+  .wigner-portrait img:hover,
+  .pub-card-inner:hover .pub-figure img,
+  .back-to-top,
+  .back-to-top.visible,
+  .back-to-top:hover,
+  .back-to-top:active,
+  #doc .sidenote img:hover {
+    transform: none !important;
+  }
+}
+
+/* Essay standfirst: the post's description, set under the title (30 Nov 2026). */
+p.standfirst {
+  font-style: italic;
+  font-size: 1.12em;
+  line-height: 1.55;
+  color: var(--text-secondary, #5a5248);
+  margin: 0.4rem 0 1.6rem;
+  max-width: 46rem;
+}
+h2.article-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }

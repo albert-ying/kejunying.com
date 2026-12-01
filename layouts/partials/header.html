@@ -1,34 +1,42 @@
-<div id="nav-border" class="container">
-    {{ if not .IsHome }}
-    <div class="nav-outer" style="position: relative;">
-        <div class="article-nav-inner menu-container" style="position: relative; width: auto; left: auto; right: auto; border-top: none;">
-            {{ with .Site.Menus.main }}
-                {{ range sort . "Weight" }}
-                    {{ if ne .Identifier "hide-from-nav" }}
-                        <a class="menu-item" href="{{ .URL }}">
+{{- /* Inner pages: the name (linking home) and the theme toggle on one row, then the nav card.
+       The home page draws its own menu row and title in layouts/index.html. */ -}}
+{{ if not .IsHome }}
+<header id="nav-border" class="container site-header">
+    <div class="masthead">
+        <a class="masthead-name" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+        {{ partial "toggle.html" . }}
+    </div>
+    <nav class="nav-outer" aria-label="Main">
+        <div class="article-nav-inner menu-container">
+            <div class="nav-items">
+            {{- $page := . }}
+            {{- with .Site.Menus.main }}
+                {{- range sort . "Weight" }}
+                    {{- if ne .Identifier "hide-from-nav" }}
+                    {{- $u := strings.TrimSuffix "/" .URL }}
+                    {{- $current := false }}
+                    {{- if eq $u "" }}{{ $current = $page.IsHome }}{{ else }}{{ $current = hasPrefix $page.RelPermalink (print $u "/") }}{{ end }}
+                        <a class="menu-item" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>
                             {{ if eq .Name "Talks" }}<img src="/images/icon-talks.svg" class="menu-icon" alt="">{{ end }}
                             {{ if eq .Name "Blog" }}<img src="/images/icon-blog.svg" class="menu-icon" alt="">{{ end }}
                             {{ if eq .Name "Research" }}<img src="/images/icon-research.svg" class="menu-icon" alt="">{{ end }}
-                            {{ if eq .Name "Cv" }}<img src="/images/icon-cv.svg" class="menu-icon" alt="">{{ end }}
+                            {{ if eq .Name "CV" }}<img src="/images/icon-cv.svg" class="menu-icon" alt="">{{ end }}
                             {{ if eq .Name "Contact" }}<img src="/images/icon-contact.svg" class="menu-icon" alt="">{{ end }}
+                            {{ if eq .Name "About" }}<img src="/images/icon-contact.svg" class="menu-icon" alt="">{{ end }}
                             {{ if eq .Name "Poetry" }}<img src="/images/icon-poetry.svg" class="menu-icon" alt="">{{ end }}
                             <span>{{ .Name | safeHTML }}</span>
                         </a>
-                    {{ end }}
-                {{ end }}
-            {{ end }}
+                    {{- end }}
+                {{- end }}
+            {{- end }}
+            </div>
+            <a class="menu-item room-link" href="/room/">Enter the room</a>
         </div>
-    </div>
-    {{ else }}
-    <div class="article-nav-outer">
-        <div class="nav-inner"></div>
-    </div>
-    {{ end }}
-</div>
+    </nav>
+</header>
+{{ end }}
 
 {{ range .Site.Params.customjs }}
     {{ $script := resources.Get . | minify }}
     <script src="{{ $script.Permalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}
-
-<div class="sidenote" style="margin-top: 3rem;">{{ partial "toggle.html" . }}</div>

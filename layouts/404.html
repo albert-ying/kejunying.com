@@ -3,14 +3,17 @@
     <div class="error-content">
         <div class="error-number">404</div>
         <h1 class="error-title">Page Not Found</h1>
-        <p class="error-message">The page you're looking for seems to have wandered off into the aging process.</p>
-        <a href="{{ "" | relURL }}" class="error-button">
-            <span>Return Home</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-        </a>
+        <p class="error-message">The page you are looking for does not exist or has moved.</p>
+        <div class="error-actions">
+            <a href="{{ "" | relURL }}" class="error-button">
+                <span>Return Home</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+            <a href="/room/" class="room-link">Enter the room</a>
+        </div>
     </div>
 </div>
 
@@ -31,7 +34,7 @@
 .error-number {
     font-family: 'Cooper Hewitt', sans-serif;
     font-size: 8rem;
-    font-weight: 700;
+    font-weight: 711; /* Bold: cdnfonts numbers the Cooper Hewitt faces 701-714 */
     line-height: 1;
     background: linear-gradient(135deg, #c9a959, #8b7355);
     -webkit-background-clip: text;
@@ -75,7 +78,7 @@ body.dark-mode .error-message {
     border-radius: 8px;
     font-family: 'Cooper Hewitt', sans-serif;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 709; /* Semibold */
     letter-spacing: 0.05em;
     text-transform: uppercase;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -90,6 +93,14 @@ body.dark-mode .error-message {
 
 .error-button:after {
     content: none !important;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem 1.75rem;
 }
 
 .error-button svg {

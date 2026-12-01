@@ -38,7 +38,7 @@ csl: apa-cv.csl
 - Advisor: Dr. Vadim Gladyshev, Harvard Medical School, Brigham and Women's Hospital
 
 **Harvard University** \hfill Cambridge, MA  
-*M.S., Computational Science Engineering* \hfill Summer 2023 -- Spring 2024
+*M.S., Computational Science and Engineering* \hfill Summer 2023 -- Spring 2024
 
 \vspace{-0.5\baselineskip}
 - Secondary field during Ph.D. study
@@ -150,7 +150,7 @@ Wu, X.^\*^, Liu, H.^\*^, \textbf{\underline{Ying, K.$^{*\dagger}$}} (2025). Biol
 
 \textbf{\underline{Ying, K.$^{\dagger}$}} (2024). Causal inference for epigenetic ageing. **Nature Reviews Genetics**, 1--1. <https://doi.org/10.1038/s41576-024-00799-7>
 
-\textbf{\underline{Ying, K.,}} Castro, J. P., Shindyapina, A. V., ..., Gladyshev, V. N. (2024). Depletion of loss-of-function germline mutations in centenarians reveals longevity genes. **Nature Communications**, *15*(1), 5956. <https://doi.org/10.1038/s41467-024-52967-2>
+\textbf{\underline{Ying, K.,}} Castro, J. P., Shindyapina, A. V., ..., Gladyshev, V. N. (2024). Depletion of loss-of-function germline mutations in centenarians reveals longevity genes. **Nature Communications**, *15*(1), 9030. <https://doi.org/10.1038/s41467-024-52967-2>
 
 \textbf{\underline{Ying, K.,}} Liu, H., Tarkhov, A. E., ..., Gladyshev, V. N. (2024). Causality-enriched epigenetic age uncouples damage and adaptation. **Nature Aging (February Cover)**, 1--16. <https://doi.org/10.1038/s43587-023-00557-0> 
 
@@ -180,7 +180,7 @@ Zhavoronkov, A., \textbf{\underline{Ying, K.,}} & Wilczok, D. (2026). Peakspan: 
 
 Kordowitzki, P., & \textbf{\underline{Ying, K.}} (2026). The pursuit of understanding human longevity. **npj Aging**, *12*(1), 25. <https://doi.org/10.1038/s41514-026-00339-z>
 
-Tyshkovskiy, A., Kholdina, D., \textbf{\underline{Ying, K.,}} Davitadze, M., ..., Gladyshev, V. N. (2026). Universal transcriptomic hallmarks of mammalian ageing and mortality. **Nature**, *654*, 173--188. <https://doi.org/10.1038/s41586-026-10542-3>
+Tyshkovskiy, A., Kholdina, D., Davitadze, M., ..., \textbf{\underline{Ying, K.,}} ..., Gladyshev, V. N. (2026). Universal transcriptomic hallmarks of mammalian ageing and mortality. **Nature**, *654*, 173--188. <https://doi.org/10.1038/s41586-026-10542-3>
 
 Mavrommatis, C., Belsky, D. W., \textbf{\underline{Ying, K.,}} Moqri, M., Campbell, A., Richmond, A., Gladyshev, V. N., Chandra, T., McCartney, D. L., & Marioni, R. E. (2025). An unbiased comparison of 14 epigenetic clocks in relation to 174 incident disease outcomes. **Nature Communications**, *16*, 11164. <https://doi.org/10.1038/s41467-025-66106-y>
 
