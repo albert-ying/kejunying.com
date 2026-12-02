@@ -308,5 +308,6 @@
         {{ end }}
     {{ end }}
 </div>
-<script defer src="/room-portal.js"></script>
+{{ $portal := resources.Get "room-portal.js" | minify | fingerprint }}
+<script defer src="{{ $portal.RelPermalink }}"></script>
 {{ end }}
