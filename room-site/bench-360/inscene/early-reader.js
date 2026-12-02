@@ -1,3 +1,4 @@
+/* round38-portal-host */if(window.top===window)addEventListener('popstate',e=>{const p=location.pathname;if(p!=='/room'&&p.indexOf('/room/')!==0){e.stopImmediatePropagation();location.reload()}},true);
 // round26c: one presentation clock shared by paper, camera, light and phosphor.
 window.roomMotion26c??={value:0,last:null,tick(t){if(this.last!==t){if(this.last!==null)this.value+=Math.min(34,Math.max(0,t-this.last));this.last=t;}return this.value;}};
 // round25-l: the existing held-sheet painter can run before room geometry.
