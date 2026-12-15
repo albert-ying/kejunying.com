@@ -4,13 +4,13 @@ const KEY='room.radio27';
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 export function createRadioProgram({engine,onChange=()=>{}}){
  let saved={};try{saved=JSON.parse(sessionStorage.getItem(KEY)||'{}')}catch{}
- const state={on:saved.on!==false,station:clamp(saved.station|0,0,2),volume:clamp(Number.isFinite(saved.volume)?saved.volume:.4) /* Coordinator, 25 Nov 2026: Albert asked for the music lower; default 0.4 (about -8 dB), the dial still reaches 1. */,pieces:[0,0,0],recording:false,loading:false,error:null};
+ const state={on:saved.on!==false,station:clamp(saved.station|0,0,2),volume:clamp(Number.isFinite(saved.volume)&&saved.level40?saved.volume:.2) /* Coordinator, 25 Nov 2026: Albert asked for the music lower; default 0.4 (about -8 dB), the dial still reaches 1. Round 40, 15 Dec 2026: Albert found it still too loud; default 0.2 (about -14 dB), and a level saved before round 40 is not restored. */,pieces:[0,0,0],recording:false,loading:false,error:null};
  state.pieces=state.pieces.map((_,i)=>clamp(saved.pieces?.[i]|0,0,radioStations[i].pieces.length-1));
  const events=[],requests=[];let audio=null,ctx=null,gain=null,filter=null,pan=null,analyser=null,source=null,blob=null,loaded=null,abort=null,revision=0,timer=0,delayUntil=0,lastSpatial='',lastTitleAt=0,spatialGain=1,fadeUntil=0;
  const samples=new Float32Array(256),listeners=new Set();
  const piece=()=>radioStations[state.station].pieces[state.pieces[state.station]];
  const event=(kind,extra={})=>{events.push({kind,at:performance.now(),...extra});if(events.length>256)events.shift()};
- const persist=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({on:state.on,station:state.station,volume:state.volume,pieces:state.pieces}))}catch{}};
+ const persist=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({on:state.on,station:state.station,volume:state.volume,level40:1,pieces:state.pieces}))}catch{}};
  function tell(){persist();onChange();for(const fn of listeners)fn();}
  function ramp(param,to,seconds){const at=ctx.currentTime;if(param.cancelAndHoldAtTime)param.cancelAndHoldAtTime(at);else{param.cancelScheduledValues(at);param.setValueAtTime(param.value,at)}param.linearRampToValueAtTime(to,at+seconds)}
  function build(){
