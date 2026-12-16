@@ -1,6 +1,6 @@
 {"version":1,"buildId":"f23bc85995440832e2b6","generated":"2026-12-01T14:25:11.201Z","tiers":[
-{"name":"shell","bytes":597594,"files":[
-["/room/",51924,1],
+{"name":"shell","bytes":598304,"files":[
+["/room/",52634,1],
 ["/bench-360/assets/r5/poster-views-2026-11-15.webp",17766],
 ["/bench-360/inscene/early-reader.js",29219,1],
 ["/content/about-presence.json",68418,1],
