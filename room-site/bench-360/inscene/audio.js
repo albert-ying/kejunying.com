@@ -10,6 +10,9 @@ export const VOICE_NAMES = Object.freeze([
 ]);
 const SCENE_BEDS = Object.freeze(['rain_street', 'rain_window', 'projector_fan', 'city']);
 const LOOPS = new Set(SCENE_BEDS);
+// round41b: Albert, 15 Dec 2026, "background noise volume need to be lower as well": the beds play at
+// 0.05 of their former level (-26 dB), the factor the music took from 1.0 to 0.05, so they sit under it again.
+const AMBIENCE = .05;
 const SCENES = new Set(['street', 'lab']);
 const UNLOCKING = ['pointerdown', 'keydown', 'touchend', 'click'];
 const SCENE_FADE = 1.2;
@@ -283,7 +286,7 @@ export function createAudio({ volume = .8, soundtrackUrls, musicDuration = 160, 
       const bed = beds.get(name);
       // Per-frame camera/light updates must not restart an unchanged fade.
       if (bed && bedTargets.get(name) !== gain) {
-        ramp(bed.gain, gain * 3.1623, fade); bedTargets.set(name, gain);
+        ramp(bed.gain, gain * 3.1623 * AMBIENCE, fade); bedTargets.set(name, gain);
       }
     }
   }
@@ -477,7 +480,7 @@ export function createAudio({ volume = .8, soundtrackUrls, musicDuration = 160, 
       if (name === 'static') { duckUntil = ctx.currentTime + .85; ramp(musicBus.gain, musicGain * .31624, .035); musicBus.gain.setValueAtTime(musicGain * .31624, duckUntil); musicBus.gain.linearRampToValueAtTime(musicGain, duckUntil + .25); } // round14-music
       if (beds.has(name)) {
         const bed = beds.get(name); bedTargets.delete(name);
-        ramp(bed.gain, clamp(options.gain ?? 1, 0, 2)); return bed;
+        ramp(bed.gain, clamp(options.gain ?? 1, 0, 2) * AMBIENCE); return bed;
       }
       // An effect still rendering plays when it lands, if that is soon enough to fit.
       if (!buffers.has(name)) { waiting.push({ name, options, at: performance.now() }); if (waiting.length > 8) waiting.shift(); return null; }
