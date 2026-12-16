@@ -1,20 +1,23 @@
 ---
 title: Film
 description: The introduction film and its sources
+thumbnail: "film/intro-film-v10-card.jpg?v=20261216"
 hidetopnav: true
 ---
 
 <figure class="intro-film">
-<video controls preload="metadata" playsinline poster="/film/intro-film-v10-poster.jpg" width="960" height="720">
-<source src="/film/intro-film-v10.mp4" type="video/mp4">
+<video controls preload="metadata" playsinline poster="/film/intro-film-v10-poster.jpg?v=20261216" width="960" height="720">
+<source src="/film/intro-film-v10.mp4?v=20261216" type="video/mp4">
 </video>
+<figcaption><a href="/film/intro-film-v10-zh.mp4?v=20261216" lang="zh-Hans" data-film-captions="English captions">中文字幕</a></figcaption>
 </figure>
+<script src="/film/intro-film-captions.js?v=20261216" defer></script>
 
 ## Sources
 
 <div class="film-sources">
 
-Every picture in the film is in the public domain or under a CC0 or CC BY licence. The renderings of neural networks and data in the two passages about artificial intelligence were computed for the film from open data and open models. The music is a public-domain recording.
+Every picture in the film is in the public domain or under a CC0 or CC BY licence. The renderings of neural networks and data were computed for the film from open data and open models. The music is a public-domain recording.
 
 ### Music
 
@@ -46,28 +49,23 @@ Claude Debussy, *La mer*, I. De l'aube à midi sur la mer (1905), arranged for c
 - Feature maps of a convolutional network (ResNet-50) looking at the zebrafish embryo of Yang et al. 2022, computed for the film and drawn by Claude. Yang et al. (video); Microsoft (model, Apache-2.0), 2022. CC BY 4.0 (video); Apache-2.0 (model). [nature.com](https://www.nature.com/articles/s41592-022-01417-2#MOESM3)
 - An oblique orbit around the densely reconstructed neurons of the adult FlyWire brain. Dorkenwald et al., 2024. CC BY 4.0. [nature.com](https://www.nature.com/articles/s41586-024-07558-y#MOESM6)
 - A close view moves through a cleared mouse brain and reveals the coloured detections inside it. Kaltenecker et al., 2024. CC BY 4.0. [nature.com](https://www.nature.com/articles/s41592-024-02245-2#MOESM6)
-- Close portrait of a silver-haired woman outdoors. Mental Health Film Board; Film Documents, Inc., 1950. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101691436-vid)
-- Close-up of an older woman's loosely clasped hands. University of Washington Instructional Media Services, 1977. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-7901051A-vid)
-- Overhead close-up of an electrocardiograph feeding a paper trace. Information Productions; Young America Films and CBS, 1955. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101774355-vid)
-- A hand points out a feature on an illuminated chest radiograph. Encyclopaedia Britannica Films, 1955. Public domain. [archive.org](https://archive.org/details/Tubercul1955)
-- Older woman lowers her spoon at a sunny table. Premier Film & Recording Studio, 1959. Public domain. [archive.org](https://archive.org/details/TillItHe1959)
-- A nurse and visitors gather beside a bed in a hospital ward. Information Productions; Benjamin Rosenthal Foundation, 1955. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101773704-vid)
-- A technician moves a radiograph onto a slanted light box. Information Productions; Young America Films and CBS, 1955. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101774355-vid)
-- Two older men concentrate on a tabletop game. Premier Film & Recording Studio, 1959. Public domain. [archive.org](https://archive.org/details/TillItHe1959)
-- Two older women smile across a game table. Guggenheim (Charles) & Associates, ca. 1956. Public domain. [archive.org](https://archive.org/details/LongWayH1956)
-- Two technicians work together at a laboratory bench. United States Public Health Service, 1940. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101218503-vid)
+- The Mediterranean at night from orbit: the lights of Europe, the Levant and the Nile, seen in a slow approach. NASA's Goddard Space Flight Center, 2017. Public domain. [svs.gsfc.nasa.gov](https://svs.gsfc.nasa.gov/30877/)
+- US death rates by age in 2019 for heart disease, cancer and dementia (F01, F03, G30), each curve drawn as its word is spoken. Centers for Disease Control and Prevention, National Center for Health Statistics (data); drawn for the film, 2019. Public domain (US federal data). [wonder.cdc.gov](https://wonder.cdc.gov/ucd-icd10.html)
+- From behind an NIH radiologist, four CT slices fill a monitor at a violet-lit workstation. National Institutes of Health, 2024. Public Domain Mark. [flickr.com](https://www.flickr.com/photos/nihgov/53958722908/)
+- The same curves sliding ten years later together on "we can delay them all"; the measured curves stay faint. Centers for Disease Control and Prevention, National Center for Health Statistics (data); drawn for the film, 2019. Public domain (US federal data). [wonder.cdc.gov](https://wonder.cdc.gov/ucd-icd10.html)
+- Shallow-focus close-up of an Ames compute board with memory banks and copper cooling pipes. NASA Ames Research Center, 2019. Public domain. [images.nasa.gov](https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb)
 - A neural-network methylation clock (1,000 CpGs, two hidden layers) trained for the film on 524 people of GSE40279, drawn as nodes and weights while a young and an old person's blood sample pass through it. Hannum et al. (data); network trained for the film, 2013. Public data (NCBI places no restrictions on GEO data). [ncbi.nlm.nih.gov](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279)
 - The same clock learning: each dot is one of the 656 people, true age across and predicted age up, from the untrained network to the trained one. Hannum et al. (data); network trained for the film, 2013. Public data (NCBI places no restrictions on GEO data). [ncbi.nlm.nih.gov](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279)
 - Human SIRT6 as AlphaFold predicts it, coloured by AlphaFold's confidence, with the residue contacts ESM-2 predicts drawn in; drawn by Claude. Google DeepMind and EMBL-EBI (AlphaFold DB); Meta AI (ESM-2, MIT licence), 2025. CC BY 4.0. [alphafold.ebi.ac.uk](https://alphafold.ebi.ac.uk/entry/Q8N6T7)
 - The tree of 1,999 mammal species with each species' maximum longevity as a bar at its tip; drawn by Claude. Upham, Esselstyn and Jetz (tree); Myhrvold et al. (longevity), 2019. CC0 1.0. [doi.org](https://doi.org/10.5061/dryad.tb03d03)
-- A UNIVAC console typewriter prints a series of status lines. Remington Rand UNIVAC, 1956. Public domain. [archive.org](https://archive.org/details/Univac_Commercial_Classic_Old_Vintage)
-- Long forceps move small tubes in a round dish. United States Public Health Service, 1940. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101218503-vid)
-- Continuous paper stock advances through a UNIVAC output printer. Remington Rand UNIVAC, 1956. Public domain. [archive.org](https://archive.org/details/Univac_Commercial_Classic_Old_Vintage)
+- The same clock run backwards: the twenty-four methylation sites whose change lowers the age it reads for the oldest held-out person most, each within 1.5 SD of its training spread, and that falling age. A counterfactual on the model, not evidence about biology (../agingai/propose_v10.py). Hannum et al. (data); network trained for the film, 2013. Public data (NCBI places no restrictions on GEO data). [ncbi.nlm.nih.gov](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279)
+- Green and clear pipette tips move independently over a multiwell plate. National Institute of Standards and Technology, 2015. Public domain. [nist.gov](https://www.nist.gov/video/robotic-pipette-machine)
+- The 656 people of GSE40279 streaming in and settling where the trained clock places them (true age across, predicted age up), without axes. Hannum et al. (data); network trained for the film, 2013. Public data (NCBI places no restrictions on GEO data). [ncbi.nlm.nih.gov](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279)
 - People and streetcars pass on San Francisco’s Market Street. Miles Brothers, 1906. Public domain. [loc.gov](https://www.loc.gov/item/00694408/)
 - Apollo 11 Saturn V lifts off in a plume of fire. NASA / JSC (The Apollo 11 Facts Project), 1969. Public domain. [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Flight_of_AS-506_(Apollo_11)_from_lift-off_to_1_min_after_S-IC_stage_separation,_VJSC_1425D-q1.ogv)
 - Animation of the pigeon-flight zoopraxiscope disc. Eadweard Muybridge, 1893. Public domain. [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Descriptive_Zoopraxography_Pigeons_Flying_Animated_12.gif)
 - Hooded warblers on a flowering branch. John James Audubon, 1831. CC0. [metmuseum.org](https://www.metmuseum.org/art/collection/search/918309)
-- Microscopic view of blood flow in a rabbit-ear chamber. Eliot R. Clark and Eleanor Linton Clark, 1935. Public Domain Mark. [collections.nlm.nih.gov](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-8600079A-vid)
+- Dark-field view of a green hydra extending its tentacles. Janeklass, 2020. CC BY 4.0. [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Green_hydra_(Hydra_viridissima)_under_darkfield_microscopy.webm)
 - Bowhead whales surface in coastal Alaska. Kiliii Yuyan, 2016. CC BY 3.0. [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bowhead_whales_in_Alaska.webm)
 - Metamorphosis of an insect on a botanical plate. Maria Sibylla Merian, 1705. Public domain. [archive.org](https://archive.org/details/Metamorphosisin00Meri/page/n95/mode/1up)
 - Phaeodarian radiolarians with intricate shells. Ernst Haeckel, 1904. Public domain. [archive.org](https://archive.org/details/KunstformenderN00Haec/page/n330/mode/1up)
@@ -108,6 +106,7 @@ Claude Debussy, *La mer*, I. De l'aube à midi sur la mer (1905), arranged for c
 - Dorkenwald et al., Neuronal wiring diagram of an adult brain, Nature (2024), Supplementary Video 1, [doi.org](https://doi.org/10.1038/s41586-024-07558-y) · CC BY 4.0 ([creativecommons.org](https://creativecommons.org/licenses/by/4.0/)) · trimmed and muted
 - Kaltenecker et al., Virtual reality-empowered deep-learning analysis of brain cells, Nature Methods (2024), Supplementary Video 4, [doi.org](https://doi.org/10.1038/s41592-024-02245-2) · CC BY 4.0 ([creativecommons.org](https://creativecommons.org/licenses/by/4.0/)) · trimmed and muted
 - Structure: AlphaFold DB AF-Q8N6T7-F1 (Jumper et al., Nature 2021; Varadi et al., Nucleic Acids Research 2024), CC BY 4.0; folded domain only, redrawn with contacts predicted by ESM-2.
+- Green hydra (Hydra viridissima) under darkfield microscopy.webm by Janeklass · CC BY 4.0 · [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Green_hydra_(Hydra_viridissima)_under_darkfield_microscopy.webm) · [creativecommons.org](https://creativecommons.org/licenses/by/4.0/) · excerpt, cropped and regraded, audio removed
 - Bowhead whales in Alaska.webm by Kiliii Yuyan · CC BY 3.0 · [commons.wikimedia.org](https://commons.wikimedia.org/wiki/File:Bowhead_whales_in_Alaska.webm) · [creativecommons.org](https://creativecommons.org/licenses/by/3.0/) · excerpt, cropped and regraded, audio removed
 
 </div>
