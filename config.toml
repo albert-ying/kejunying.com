@@ -7,6 +7,38 @@ enableGitInfo = true
 
 ignoreFiles = ["content/cv/(pdf2htmlEX|_extensions|Ying_cv_files)/", "content/cv/(texput\\.log|manifest|LICENSE(\\.md)?|apa-cv\\.csl|Ying_cv\\.(4ct|4tc|tmp|xref|log|aux))$", "\\.qmd$", "\\.ipynb$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$", "index\\.html", "about\\.html", "static/blog/\\*_files/", "README.md", ".venv"]
 
+[[module.mounts]]
+  source = "archetypes"
+  target = "archetypes"
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+[[module.mounts]]
+  source = "content"
+  target = "content"
+
+[[module.mounts]]
+  source = "data"
+  target = "data"
+
+[[module.mounts]]
+  source = "i18n"
+  target = "i18n"
+
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"
+
+[[module.mounts]]
+  source = "static"
+  target = "static"
+
+[[module.mounts]]
+  source = "static/blog"
+  target = "assets/blog"
+
 [markup]
   defaultMarkdownHandler = "goldmark"
   [markup.goldmark]

@@ -89,6 +89,8 @@ The footer is one row on every page: Email, Lab, then the profiles in `config.to
 
 Paragraphs and headings use the reading measure. Figures and tables keep the full column. The essay description precedes a muted date and read time on one line.
 
+Blog figures reserve their image dimensions and use responsive WebP derivatives. The first figure loads eagerly. Original URLs remain available.
+
 ## Devices kept on purpose
 
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint gate (layouts/partials/room-gate.html) that hides it, and every "Enter the room" link, where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.

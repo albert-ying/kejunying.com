@@ -1,0 +1,19 @@
+{{- $destination := .Destination -}}
+{{- $image := false -}}
+{{- if and (eq .Page.Section "blog") (strings.HasPrefix $destination "/blog/") -}}
+    {{- $image = resources.Get (strings.TrimPrefix "/" $destination) -}}
+{{- end -}}
+{{- with $image -}}
+    {{- $width := math.Min 1000 .Width | int -}}
+    {{- $wideWidth := math.Min 2000 .Width | int -}}
+    {{- $image1x := .Resize (printf "%dx webp q85" $width) -}}
+    {{- $image2x := .Resize (printf "%dx webp q85" $wideWidth) -}}
+    <img src="{{ $image1x.RelPermalink }}"
+         srcset="{{ $image1x.RelPermalink }} {{ $width }}w{{ if gt $wideWidth $width }}, {{ $image2x.RelPermalink }} {{ $wideWidth }}w{{ end }}"
+         sizes="(max-width: 800px) 100vw, 1000px"
+         width="{{ $image1x.Width }}" height="{{ $image1x.Height }}"
+         alt="{{ $.PlainText }}"{{ with $.Title }} title="{{ . }}"{{ end }}
+         loading="{{ if eq $.Ordinal 0 }}eager{{ else }}lazy{{ end }}" decoding="async">
+{{- else -}}
+    <img src="{{ $destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}
