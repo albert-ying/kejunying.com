@@ -82,7 +82,7 @@ The ground is the flat cream token with no grain. The feTurbulence grain it repl
 
 ## Home page
 
-The order is the hero (portrait, name and arch), the announcement, the introduction paragraph, the film, the two quotes, featured work, news and the footer. Albert introduces himself as an incoming assistant professor first and a postdoc second, so the announcement comes before the paragraph that opens "I'm a postdoctoral fellow"; at 1440x900 the announcement and the paragraph's first line are on the first screen, and at 390x844 the announcement starts on it. The paragraph paints at full strength with no fade-in.
+The order is the hero (portrait, name and arch), the announcement, the introduction paragraph, the film, the two quotes, featured work, news and the footer. Albert introduces himself as an incoming assistant professor first, so the announcement comes before the introduction paragraph, which gives his postdoctoral research in the past tense (Albert, 17 December 2026: "website intro should not say am postdoc anymore"); at 1440x900 the announcement and the paragraph's first line are on the first screen, and at 390x844 the announcement starts on it. The paragraph paints at full strength with no fade-in.
 
 The announcement is the one link to the lab's site (lab.kejunying.com). Its frame, a 1px gold hairline at 50% with `--radius`, marks the clickable block; the title is Inter 600 in `--link-bronze` with the resting link underline, and hover or focus takes the frame and the underline to `--link-bronze`.
 
