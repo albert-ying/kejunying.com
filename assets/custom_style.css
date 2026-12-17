@@ -1057,6 +1057,10 @@ main#content h3 {
   list-style: none;
 }
 
+.page-talks #doc li > p {
+  margin: 0;
+}
+
 .page-talks #doc li::before {
   content: none;
 }
