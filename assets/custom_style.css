@@ -43,6 +43,7 @@
   --gutter: 1.5rem;
   --measure: 34em;
   --date-col: 4.5rem;
+  --badge-size: 48px;
 }
 
 @media all and (min-width: 1400px) { :root { --col: 52rem; } }
@@ -466,18 +467,23 @@ body.dark-mode .sidenote a img {
     margin-left: 0rem;
   }
 
-  #doc .sidenote {
-    padding: 0.5rem 0.5rem 0.5rem 0.75rem !important;
-    padding: 1rem 0.5rem 0 0;
-    margin-left: 0rem;
-    border-radius: var(--radius-sm);
+  #doc .sidenote:not(img) {
+    border: 0;
+    opacity: 1;
+    padding: 0 !important;
+    margin: calc(1.25 * var(--space-1)) 0 calc(var(--space-1) / 4);
   }
 
-  #doc .sidenote:has(img) {
-    border: none;
-    max-width: 600px;
-    margin-left: 0rem;
-    min-width: 0%;
+  #doc .sidenote:has(.altmetric-embed) {
+    float: right;
+    width: auto;
+    margin: 0 0 calc(var(--space-1) / 2) var(--space-1);
+  }
+
+  #doc img.sidenote {
+    border: 0;
+    padding: 0 !important;
+    min-width: 0;
   }
 
 }
@@ -987,8 +993,7 @@ main#content h3 {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--color-text);
-  margin-top: 1.5rem;
-  margin-bottom: 0.25rem;
+  margin: calc(1.75 * var(--space-1)) 0 calc(var(--space-1) / 5);
 }
 
 .page-research #doc h3 a {
@@ -1013,7 +1018,8 @@ main#content h3 {
   font-weight: 400;
   letter-spacing: 0;
   color: var(--color-text-muted);
-  margin: 0.25rem 0 0.5rem;
+  margin: calc(0.15 * var(--space-1)) 0;
+  padding: 0;
 }
 
 /* His own name in author lists: body colour and weight, no chip */
@@ -1025,16 +1031,6 @@ main#content h3 {
   padding: 0;
 }
 
-/* Publication TLDR */
-#doc code {
-  font-family: var(--font-serif);
-  font-size: 0.8rem;
-  font-style: italic;
-  color: var(--color-text-muted);
-  background: none;
-  padding: 0;
-}
-
 /* Journal names */
 #doc p em strong,
 #doc p strong em {
@@ -1042,9 +1038,19 @@ main#content h3 {
   color: var(--link-bronze);
 }
 
-/* Altmetric badges */
-.altmetric-embed {
-  margin-bottom: 0.5rem;
+/* Altmetric badges only take space when a badge can be shown. */
+#doc .sidenote:has(.altmetric-hidden) {
+  display: none;
+}
+
+#doc .sidenote .altmetric-embed img {
+  width: var(--badge-size);
+  height: var(--badge-size);
+  margin: 0;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
 /* ==================== TALKS PAGE ==================== */
@@ -1327,25 +1333,26 @@ body.dark-mode .contact-item {
   color: var(--link-bronze);
 }
 
-/* Journal names on the research list */
-.page-research #doc p em:first-child {
-  font-style: normal;
-  font-weight: 500;
-  color: var(--link-bronze);
+/* Publication journals and TLDRs */
+.page-research #doc p:has(> em:only-child > strong:only-child),
+.page-research #doc h5 {
+  margin: calc(0.15 * var(--space-1)) 0;
 }
 
-/* TLDR blocks */
-#doc p code {
-  background: rgba(201, 169, 89, 0.1);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-size: 0.85em;
+.page-research #doc h5 ins {
+  background: none;
+  padding: 0;
+}
+
+.page-research #doc p:has(> code:first-child),
+.page-research #doc p > code:first-child {
   color: var(--color-text-muted);
 }
 
-body.dark-mode #doc p code {
-  background: rgba(201, 169, 89, 0.15);
+.page-research #doc p > code:first-child {
+  font: inherit;
+  background: none;
+  padding: 0;
 }
 
 /* Page dividers */

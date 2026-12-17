@@ -6,8 +6,6 @@ hidetopnav: true
 ---
 
 
-Selection of publications. For a full list see my [Google Scholar profile](https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en)
-
 ## **Software**
 
 ### [AgingAgentBench](https://albert-ying.github.io/AgingAgentBench/)
@@ -28,7 +26,7 @@ An open-source library for biomarkers of aging. [GitHub](https://github.com/bio-
 ### [ClockBase](https://clockbase.org)
 A comprehensive database of biological age measurements across public molecular datasets. [GitHub](https://github.com/Gladyshev-Lab/clockbase)
 
-<br/>
+Selection of publications. For a full list see my [Google Scholar profile](https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en)
 
 ## **2026**
 
@@ -44,8 +42,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 `tldr`: HealthFlux is a world model of human health built from 502,166 UK Biobank participants. In held-out participants it predicts 1,256 diseases and death over twenty years.
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.64898/2026.11.01.763400' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -58,8 +54,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 `tldr`: We integrated organelle-enriched proteins in plasma and cerebrospinal fluid proteomes from 61,931 individuals to model aging of 10 organelles across the human lifespan.
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.20944/preprints202611.1806.v2' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -69,8 +63,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### <ins>**K Ying**</ins>
 
 ***Preprints.org***
-
-<br/>
 
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s43587-026-01139-6' data-hide-less-than=10 data-badge-type="donut"></div>
@@ -82,8 +74,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 ***Nature Aging***
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41467-025-67369-1' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -93,8 +83,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### M Moqri, <ins>**K Ying**</ins>, JR Poganik, C Herzog, ..., RE Marioni, JA Lasky-Su, MP Snyder, VN Gladyshev
 
 ***Nature Communications***
-
-<br/>
 
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41586-026-10542-3' data-hide-less-than=10 data-badge-type="donut"></div>
@@ -106,8 +94,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 ***Nature***
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-arxiv-id='2605.02937' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -117,8 +103,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### F Wu, W Xuan, H Qi, ..., <ins>**K Ying**</ins>, ..., Y Choi
 
 ***ICML 2026 Workshop on Generative and Agentic AI for Biology***
-
-<br/>
 
 ## **2025**
 
@@ -134,8 +118,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 `tldr`: This work presents a comprehensive framework for systematically curating and evaluating aging biomarkers, addressing the challenge of standardizing the assessment of biological age measurements.
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41591-025-03831-3' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -146,8 +128,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 ***Nature Medicine***
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1016/j.cmet.2024.10.005' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -157,8 +137,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### LJE Goeminne, A Vladimirova, A Eames, A Tyshkovskiy, MA Argentieri, <ins>**K Ying**</ins>, M Moqri, VN Gladyshev
 
 ***Cell Metabolism***
-
-<br/>
 
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2023.02.28.530532' data-hide-less-than=10 data-badge-type="donut"></div>
@@ -172,8 +150,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 `tldr`: ClockBase Agent employs specialized AI agents that autonomously reanalyze 43,602 intervention-control comparisons through multiple aging biomarkers, revealing thousands of age-modifying effects including 500+ interventions that significantly reduce biological age. We experimentally validated ouabain, demonstrating reduced frailty and improved cardiac function in aged mice.
 
-<br/>
-
 ## **2024**
 
 {{<sidenote >}}
@@ -186,8 +162,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 ***Nature Reviews Genetics***
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s41467-024-52967-2' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -197,8 +171,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### <ins>**K Ying**</ins>, JP Castro, AV Shindyapina, A Tyshkovskiy, M Moqri, LJE Goeminne, ..., VN Gladyshev
 
 ***Nature Communications***
-
-<br/>
 
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2024.10.30.621013' data-hide-less-than=10 data-badge-type="donut"></div>
@@ -210,8 +182,6 @@ A comprehensive database of biological age measurements across public molecular 
 
 ***bioRxiv***
 
-<br/>
-
 {{<sidenote >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1101/2024.09.17.613599' data-hide-less-than=10 data-badge-type="donut"></div>
 {{</sidenote >}}
@@ -221,8 +191,6 @@ A comprehensive database of biological age measurements across public molecular 
 #### <ins>**K Ying**</ins>, A Tyshkovskiy, Q Chen, E Latorre-Crespo, B Zhang, H Liu, ..., VN Gladyshev
 
 ***bioRxiv***
-
-<br/>
 
 {{<sidenote  >}}
 <div class='altmetric-embed' data-badge-popover='bottom' data-doi='10.1038/s43587-023-00557-0' data-hide-less-than=10 data-badge-type="donut"></div>
@@ -237,8 +205,6 @@ A comprehensive database of biological age measurements across public molecular 
 ***Nature Aging** (Featured on the February cover)*
 
 `tldr`: This work established a novel framework to introduce causal information into epigenetic clocks, resulting in DamAge and AdaptAge—clocks that track detrimental and adaptive methylation changes, respectively.
-
-<br/>
 
 {{<sidenote >}}
 

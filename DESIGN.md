@@ -57,6 +57,7 @@ The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.
 | `--label-space` | 9rem | left margin that holds the hanging section labels above 1200 px |
 | `--gutter` | 1.5rem | page side margin at 1200 px and below |
 | `--measure` | 34em | reading line: Source Serif 4 averages 0.444em per character on the essay text, so 34em holds about 76 characters |
+| `--badge-size` | 48px | Altmetric badge size from Stage 3 rank 12 |
 | `--date-col` | 4.5rem | date column of the two home lists, wide enough for "2026-11" in Inter at `--text-sm` |
 
 The radius scale comes from the review of 16 Dec 2026, which counted 14 distinct radii and kept the three in use on the film, the toggle and the portrait.
@@ -90,6 +91,8 @@ The footer is one row on every page: Email, Lab, then the profiles in `config.to
 Paragraphs and headings use the reading measure. Figures and tables keep the full column. The essay description precedes a muted date and read time on one line.
 
 Blog figures reserve their image dimensions and use responsive WebP derivatives. The first figure loads eagerly. Original URLs remain available.
+
+Research uses unframed Altmetric badges and leaves out hidden badges. At tablet and phone widths the badges float beside the paper and the month labels sit in the list without frames.
 
 ## Devices kept on purpose
 
