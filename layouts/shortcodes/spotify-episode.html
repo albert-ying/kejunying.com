@@ -1,0 +1,7 @@
+{{- $id := .Get 0 -}}
+{{- partial "talk-player.html" (dict
+    "class" "spotify"
+    "url" (printf "https://open.spotify.com/episode/%s" $id)
+    "embed" (printf "https://open.spotify.com/embed/episode/%s?autoplay=1" $id)
+    "poster" (.Get 2)
+    "width" 300 "height" 300 "title" (.Get 1)) -}}

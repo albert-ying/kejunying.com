@@ -20,6 +20,7 @@ Albert kept the text site's identity in the 30 November 2026 polish: 「文字�
 | `--color-bronze` | #8b7355 | #8b7355 | far end of the portrait ring's gradient | WEBSITE_GUIDE.md, Bronze |
 | `--link-bronze` | #7a6448 | = gold | accent words: links, journal names, labels that act, focus ring, current state | existing token (`.room-link`); 5.29:1 on #faf8f5 and 4.55:1 on the deepest tint #efe7d3; gold gives 8.16:1 on #141414 |
 | `--link-underline` | #7a6448 at 35% | gold at 40% | resting underline of prose links | `--link-bronze` at reduced alpha |
+| `--player-scrim`, `--player-icon` | 60% black, white | same | video play control from Stage 3 rank 13 |
 | `--color-rule` | #3a3a3a at 14% | #ece8e0 at 14% | hairlines: footer rule, CV frame | `--color-text` at reduced alpha |
 
 Gold stays off text in light mode. A word that needs to read as accent uses `--link-bronze`, which resolves to gold in dark mode, where gold passes.
@@ -57,6 +58,7 @@ The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.
 | `--label-space` | 9rem | left margin that holds the hanging section labels above 1200 px |
 | `--gutter` | 1.5rem | page side margin at 1200 px and below |
 | `--measure` | 34em | reading line: Source Serif 4 averages 0.444em per character on the essay text, so 34em holds about 76 characters |
+| `--talk-player-width` | 24rem | video poster and player maximum from Stage 3 rank 13 |
 | `--badge-size` | 48px | Altmetric badge size from Stage 3 rank 12 |
 | `--date-col` | 4.5rem | date column of the two home lists, wide enough for "2026-11" in Inter at `--text-sm` |
 
@@ -93,6 +95,8 @@ Paragraphs and headings use the reading measure. Figures and tables keep the ful
 Blog figures reserve their image dimensions and use responsive WebP derivatives. The first figure loads eagerly. Original URLs remain available.
 
 Research uses unframed Altmetric badges and leaves out hidden badges. At tablet and phone widths the badges float beside the paper and the month labels sit in the list without frames.
+
+The Talks posters open players in place on activation. The YouTube posters fill the frame, and the square Spotify poster fits inside it so its artwork is visible. The fallback links lead to the same videos and episode.
 
 ## Devices kept on purpose
 

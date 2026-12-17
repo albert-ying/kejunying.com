@@ -1,0 +1,7 @@
+{{- $id := .Get 0 -}}
+{{- partial "talk-player.html" (dict
+    "class" "yt"
+    "url" (printf "https://www.youtube.com/watch?v=%s" $id)
+    "embed" (printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1" $id)
+    "poster" (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id)
+    "width" 480 "height" 360 "title" (.Get 1)) -}}
