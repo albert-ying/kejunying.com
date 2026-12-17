@@ -75,7 +75,7 @@ ignoreFiles = ["content/cv/(pdf2htmlEX|_extensions|Ying_cv_files)/", "content/cv
 
     iconsource = "simple-icons"
 
-    description = "Kejun Ying is an incoming assistant professor. His research focuses on AI for Science, with an emphasis on AI for Biology and AI for Aging."
+    description = "Kejun Ying is an incoming tenure-track assistant professor. His research focuses on AI for Science, with an emphasis on AI for Biology and AI for Aging."
     keywords = "AI for Science, AI for Biology, AI for Aging, WAIC Yunfan Award, foundation models, world models, agentic systems, biological age modeling, aging intervention discovery, brain aging, neurodegeneration, cancer, age-related diseases, de novo protein design, Kejun Ying"
 
     customcss = ["custom_style.css"]
