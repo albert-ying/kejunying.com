@@ -106,6 +106,10 @@ The CV shows a framed PDF on desktop. The existing download link becomes the mai
 
 Blog tags link to their post lists. The Tags index pairs names with post counts. On Poetry the verse and its notes sit directly on the page, with Chinese language metadata on each poem.
 
+## Link previews
+
+A shared link shows one 1200x630 JPEG under 150 KB. The site card (`static/images/share-card.jpg`) is the home hero in miniature: the round portrait with its gold-to-bronze ring above the name in Source Serif 4 Bold, on the cream ground, stacked so that a square crop still holds the whole face. The portrait is the hero's own crop of `content/about/avatar.jpg`. Each essay's card (`static/blog/<slug>/share.jpg`, set as its `thumbnail`) is the essay's opening figure, fitted whole with its edge colour stretched into the margin, so no figure is cut. Pages without a thumbnail take the site card. The home description is Albert's two sentences from About; every other page states what it holds in one plain sentence.
+
 ## Devices kept on purpose
 
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint gate (layouts/partials/room-gate.html) that hides it, and every "Enter the room" link, where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.

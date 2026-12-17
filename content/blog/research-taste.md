@@ -4,7 +4,7 @@ date: 2026-02-11
 description: "If you think of all possible research directions as a graph, taste is the ability to find the high-leverage node after the topology just changed."
 author: "Albert Ying"
 tags: ["science", "research"]
-thumbnail: "blog/research-taste/topology.png"
+thumbnail: "blog/research-taste/share.jpg"
 showdate: true
 draft: false
 ---

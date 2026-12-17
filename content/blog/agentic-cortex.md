@@ -4,7 +4,7 @@ date: 2026-03-16
 description: "An open-source personal AI operating system that shares your memory, your voice, and your taste -- built on structured markdown, MCP integrations, and a natural-language feedback loop."
 author: "Albert Ying"
 tags: ["AI", "agents", "productivity", "open-source"]
-thumbnail: "blog/agentic-cortex/01_system_architecture.jpg"
+thumbnail: "blog/agentic-cortex/share.jpg"
 showdate: true
 draft: false
 ---

@@ -5,7 +5,7 @@ lastmod: 2026-07-12
 description: "The organism is a compact program. Its decay has no compact description. Repair needs a reference, and for much of aging the body no longer holds one."
 author: "Kejun Ying"
 tags: ["aging", "science", "AI"]
-thumbnail: "blog/kolmogorov-complexity-aging/cover.png"
+thumbnail: "blog/kolmogorov-complexity-aging/share.jpg"
 showdate: true
 draft: false
 ---

@@ -4,7 +4,7 @@ date: 2026-11-26
 description: "On 54 raw-record benchmarks, seven frontier language models with no tools and no fine-tuning were placed among 1,667 published specialist scores. The best model ranks in the upper half of the specialists on 20 of 48 benchmarks and above all of them on 14."
 author: "Kejun Albert Ying"
 tags: ["science", "AI"]
-thumbnail: "blog/general-models-raw-scientific-data/cover.png"
+thumbnail: "blog/general-models-raw-scientific-data/share.jpg"
 showdate: true
 draft: false
 ---

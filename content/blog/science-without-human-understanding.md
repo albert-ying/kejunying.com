@@ -4,7 +4,7 @@ date: 2026-11-20
 description: "Scientific concepts, claims and theories are lossy compressions of reality. Human understanding is made of them, and a higher intelligence may not need them."
 author: "Kejun Ying"
 tags: ["science", "AI"]
-thumbnail: "blog/science-without-human-understanding/cover.png"
+thumbnail: "blog/science-without-human-understanding/share.jpg"
 showdate: true
 draft: false
 ---
