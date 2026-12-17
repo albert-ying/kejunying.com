@@ -59,6 +59,7 @@ The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.
 | `--gutter` | 1.5rem | page side margin at 1200 px and below |
 | `--measure` | 34em | reading line: Source Serif 4 averages 0.444em per character on the essay text, so 34em holds about 76 characters |
 | `--talk-player-width` | 24rem | video poster and player maximum from Stage 3 rank 13 |
+| `--contact-label-width` | 6rem | About contact labels on desktop from Stage 3 rank 19 |
 | `--badge-size` | 48px | Altmetric badge size from Stage 3 rank 12 |
 | `--date-col` | 4.5rem | date column of the two home lists, wide enough for "2026-11" in Inter at `--text-sm` |
 
@@ -97,6 +98,8 @@ Blog figures reserve their image dimensions and use responsive WebP derivatives.
 Research uses unframed Altmetric badges and leaves out hidden badges. At tablet and phone widths the badges float beside the paper and the month labels sit in the list without frames.
 
 The Talks posters open players in place on activation. The YouTube posters fill the frame, and the square Spotify poster fits inside it so its artwork is visible. The fallback links lead to the same videos and episode.
+
+About pairs contact labels with their values in a definition list and stacks each pair on phones.
 
 ## Devices kept on purpose
 

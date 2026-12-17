@@ -44,6 +44,7 @@
   --measure: 34em;
   --date-col: 4.5rem;
   --badge-size: 48px;
+  --contact-label-width: 6rem;
   --talk-player-width: 24rem;
   --player-scrim: rgb(0 0 0 / 60%);
   --player-icon: #fff;
@@ -227,10 +228,7 @@ body>* {
   #content {
     width: 52rem;
   }
-  
-  .contact-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+
 }
 
 @media all and (min-width: 1600px) {
@@ -785,15 +783,6 @@ body.dark-mode .theme-toggle .moon-icon {
   }
 }
 
-/* Contact page icons */
-.contact-icon {
-  width: 18px;
-  height: 18px;
-  opacity: 0.8;
-  vertical-align: middle;
-  margin-right: 0.3rem;
-}
-
 .list {
   margin: 0;
 }
@@ -1285,64 +1274,32 @@ strong, b {
   display: none;
 }
 
-/* Contact section styling */
-.contact-section {
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.05) 0%, rgba(139, 115, 85, 0.02) 100%);
-  border: 1px solid rgba(201, 169, 89, 0.15);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.75rem;
-  margin-bottom: 2rem;
+.contact-list {
+  display: grid;
+  grid-template-columns: var(--contact-label-width) minmax(0, 1fr);
+  gap: calc(0.4 * var(--space-1)) var(--gutter);
+  font: 500 var(--text-sm)/1.5 var(--font-sans);
 }
 
-.contact-section p {
-  margin-top: 1rem;
-  margin-bottom: 0;
-  font-size: var(--text-sm);
+.contact-list dt {
   color: var(--color-text-muted);
 }
 
-body.dark-mode .contact-section {
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.06) 0%, rgba(139, 115, 85, 0.03) 100%);
-  border-color: rgba(201, 169, 89, 0.2);
+.contact-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
-}
-
-.contact-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  padding: 0.75rem 1rem;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(201, 169, 89, 0.15);
-  border-radius: var(--radius);
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-body.dark-mode .contact-item {
-  background: rgba(40, 40, 40, 0.6);
-  border-color: rgba(201, 169, 89, 0.2);
-}
-
-.contact-item a {
-  color: var(--color-text);
+.contact-list a {
+  color: var(--link-bronze);
   text-decoration: underline 1px var(--link-underline);
   text-underline-offset: 0.2em;
-  transition: color var(--transition-fast);
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.contact-item a:hover {
-  color: var(--link-bronze);
+@media (max-width: 600px) {
+  .contact-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Publication journals and TLDRs */
@@ -1835,26 +1792,6 @@ a.masthead-name [lang|="zh"] {
 }
 
 /* ==================== SMALL FIXES ==================== */
-/* About page: contact cards wide enough for the full address */
-.contact-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-}
-
-.contact-item {
-  white-space: normal;
-  min-width: 0;
-}
-
-.contact-item a {
-  overflow-wrap: anywhere;
-}
-
-#doc img.contact-icon {
-  margin: 0;
-  border-radius: 0;
-  flex: 0 0 auto;
-}
-
 /* Blog post: back link in the text flow */
 .back-link {
   margin: 0 0 1.25rem 0;
