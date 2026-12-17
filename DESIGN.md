@@ -75,7 +75,7 @@ The ground is the flat cream token with no grain. The feTurbulence grain it repl
 
 ## Devices kept on purpose
 
-- The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint WebGL2 gate that hides it where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.
+- The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint gate (layouts/partials/room-gate.html) that hides it, and every "Enter the room" link, where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.
 - The gold-ringed round portrait. The ring is the one gold mark at the top of the page.
 - The quote rule: a gold left rule beside the Wigner quote and the aging motto.
 - The hanging section labels in the left margin above 1200 px, and the month labels on Talks, which carry dates.

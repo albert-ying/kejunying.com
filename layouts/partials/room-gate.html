@@ -1,0 +1,35 @@
+{{- /* Before the first paint of every page: mark <html> "no-room" where the room would send the
+       visitor straight back, so the home arch and every "Enter the room" link stay hidden there.
+       The tests are those of room/index.html: no WebGL2; phones with Data Saver, under 4 GB of memory
+       or a crash marker from an earlier visit. The WebGL2 probe runs once per session (cached in
+       sessionStorage "room.gate"); the crash marker is read again on every page. */ -}}
+<script>
+(function () {
+  var no = false;
+  try {
+    var coarse = matchMedia('(pointer: coarse)').matches;
+    var side = Math.min(screen.width || innerWidth, screen.height || innerHeight);
+    var phone = coarse && side < 820;
+    var conn = navigator.connection || {};
+    var low = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 4;
+    var marker = false, gl = null, cached = null;
+    try {
+      marker = /^(started|fallback)$/.test(sessionStorage.getItem('room.phoneBoot35') || '');
+      cached = sessionStorage.getItem('room.gate');
+    } catch (e) {}
+    if (cached === 'ok' || cached === 'no') {
+      gl = cached === 'ok';
+    } else {
+      try {
+        var ctx = document.createElement('canvas').getContext('webgl2');
+        gl = !!ctx;
+        var lose = ctx && ctx.getExtension('WEBGL_lose_context');
+        if (lose) lose.loseContext();
+      } catch (e) { gl = false; }
+      try { sessionStorage.setItem('room.gate', gl ? 'ok' : 'no'); } catch (e) {}
+    }
+    no = !gl || (phone && (conn.saveData || low || marker));
+  } catch (e) {}
+  if (no) document.documentElement.classList.add('no-room');
+})();
+</script>

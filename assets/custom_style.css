@@ -2260,6 +2260,12 @@ a.masthead-name:hover {
 }
 
 /* ==================== ENTER THE ROOM ==================== */
+/* Hidden where the room cannot run (layouts/partials/room-gate.html sets .no-room on <html>) */
+.no-room .room-portal,
+.no-room .room-link {
+  display: none;
+}
+
 .room-link {
   color: var(--link-bronze);
   text-decoration: none;
