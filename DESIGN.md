@@ -34,6 +34,7 @@ Gold stays off text in light mode. A word that needs to read as accent uses `--l
 | `--text-sm` | 0.85rem | small text, meta lines | existing step |
 | `--text-base` | 1rem | base step | existing step |
 | `--text-lg` | 1.15rem | quotes | the `.fancy-quote` size |
+| `--text-phone-reading`, `--text-phone-label` | 17px, 12px | Stage 3 rank 8 phone reading and label floors |
 | `--text-xl` | 1.35rem | in-page section headings | existing step, used by `#doc h2` |
 
 The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 1600 px to 480 px), so every rem value scales with it.
@@ -83,6 +84,10 @@ The announcement is the one link to the lab's site (lab.kejunying.com). Its fram
 Featured work and news are two dated lists on one grid: the date in a `--date-col` column in Inter 500 `--text-sm` muted, baseline-aligned with the item, then the item. Above 1200 px each section label hangs in the margin on the baseline of the first item. A featured item is its title (the link to the paper; ClockBase Agent opens clockbase.org), one meta line in muted serif `--text-sm` with **K Ying** in `--color-text` and the journal in italic `--link-bronze`, then Albert's description. News shows the newest twelve items, one dated line each, linked items in `--color-text` with the resting link underline; the rest sit behind "Earlier news", closed at every width. Below 600 px the date sits on its own line above the item. No item is boxed, tinted or illustrated.
 
 The footer is one row on every page: Email, Lab, then the profiles in `config.toml` `[[params.social]]` by weight (Scholar, ORCID, GitHub, Twitter, LinkedIn). On phones the dots drop and the row wraps; on touch screens every link is 44px tall.
+
+## Reading pages
+
+Paragraphs and headings use the reading measure. Figures and tables keep the full column. The essay description precedes a muted date and read time on one line.
 
 ## Devices kept on purpose
 

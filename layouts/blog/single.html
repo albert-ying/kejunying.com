@@ -4,18 +4,10 @@
 {{ end }}
 <h1 class="page-title">{{ .Title | markdownify }}</h1>
 {{ with .Params.description }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
-<div id="doc">
-    <div class="hanging-subtitle">
-        {{ if .Params.author }}
-            <p>by {{ .Params.author }}</p>
-        {{ end }}        
-        {{ if .Params.date }}
-            {{ if .Params.showdate | default true }}
-                <p>{{ .Date.Format "2 January 2006" }}</p>
-            {{ end }}
-        {{ end }}
-        <p class="read-time">{{ math.Round (div (countwords .Content) 200.0) }} min read</p>
-    </div>
+<div id="doc" class="prose">
+    {{ if and .Params.date (ne .Params.showdate false) }}
+    <p class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ math.Round (div (countwords .Content) 200.0) }} min read</p>
+    {{ end }}
 
 {{ .Content }}
 

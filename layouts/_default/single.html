@@ -7,20 +7,18 @@
     </div>
 {{ end }}
 <h1 class="page-title">{{ .Title | markdownify }}</h1>
-<div id="doc">
+<div id="doc" class="prose">
+    {{ $showDate := and .Params.date (ne .Params.showdate false) }}
+    {{ if or .Params.topic .Params.author $showDate }}
     <div class="hanging-subtitle">
-        {{ if .Params.topic }}
-            <p>{{ .Params.topic }}</p>
-        {{ end }}
-        {{ if .Params.author }}
-            <p>by {{ .Params.author }}</p>
-        {{ end }}        
-        {{ if .Params.date }}
-            {{ if .Params.showdate | default true }}
-                <p>{{ .Date.Format "2 January 2006" }}</p>
-            {{ end }}
-        {{ end }}
+        <p class="byline">
+            {{- with .Params.topic }}{{ . }} · {{ end -}}
+            {{- with .Params.author }}{{ . }} · {{ end -}}
+            {{- if $showDate }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ end -}}
+            {{- math.Round (div (countwords .Content) 200.0) }} min read
+        </p>
     </div>
+    {{ end }}
 {{ .Content }}
 </div>
 {{ end }}

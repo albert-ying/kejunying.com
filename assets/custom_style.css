@@ -24,6 +24,8 @@
   --text-base: 1rem;
   --text-lg: 1.15rem;
   --text-xl: 1.35rem;
+  --text-phone-reading: 17px;
+  --text-phone-label: 12px;
 
   /* Space, radius, motion */
   --space-1: 1rem;
@@ -102,7 +104,7 @@ a.internal {
 .footer-link,
 .news-older > summary {
   font-family: var(--font-sans);
-  font-size: max(var(--text-xs), 12px);
+  font-size: max(var(--text-xs), var(--text-phone-label));
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -400,7 +402,7 @@ blockquote:not(.fancy-quote):not(.wigner-quote) {
 
 .wigner-caption {
   margin-top: 0.4rem;
-  font-size: max(var(--text-xs), 12px);
+  font-size: max(var(--text-xs), var(--text-phone-label));
   font-weight: 600;
   line-height: 1.4;
   color: var(--color-text);
@@ -1433,18 +1435,13 @@ body.dark-mode #doc .sidenote img {
 }
 
 #doc > .hanging-subtitle p:first-child {
-  border-top: 2px solid var(--color-gold);
-  padding-top: 0.5rem;
-  display: inline-block;
+  border: 0;
 }
 
-#doc > .hanging-subtitle p {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 500;
+#doc .byline {
+  font: 500 var(--text-sm)/1.4 var(--font-sans);
   color: var(--color-text-muted);
-  margin-bottom: 0.15rem;
-  line-height: 1.4;
+  margin-bottom: var(--space-2);
 }
 
 /* Blog post images */
@@ -1457,13 +1454,6 @@ body.dark-mode #doc .sidenote img {
 
 body.dark-mode #doc img {
   opacity: 0.9;
-}
-
-/* Read time in hanging subtitle */
-.read-time {
-  font-style: italic;
-  color: var(--color-text-muted);
-  opacity: 1;
 }
 
 /* Blog tags */
@@ -2022,7 +2012,7 @@ main#content .annotation {
 
 .footer-copyright {
   font-family: var(--font-sans);
-  font-size: max(var(--text-xs), 12px);
+  font-size: max(var(--text-xs), var(--text-phone-label));
   font-weight: 500;
   color: var(--color-text-muted);
 }
@@ -2139,9 +2129,42 @@ p.standfirst {
   line-height: 1.55;
   color: var(--color-text-muted);
   margin: 0.4rem 0 1.6rem;
-  max-width: 46rem;
 }
 .page-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
+
+.prose > p:not(:has(img)),
+.prose > ul,
+.prose > ol,
+.prose > blockquote,
+.prose > h2,
+.prose > h3,
+p.standfirst {
+  max-width: var(--measure);
+}
+
+@media (max-width: 600px) {
+  #doc p,
+  #doc li,
+  .intro-text,
+  p.standfirst {
+    font-size: var(--text-phone-reading);
+    line-height: 1.55;
+  }
+
+  .news-list li,
+  .featured-work p,
+  .page-talks #doc li em {
+    font-size: var(--text-base);
+  }
+
+  time,
+  .blog-list-readtime,
+  .blog-list-tag,
+  .blog-tag,
+  .blog-share-label {
+    font-size: max(var(--text-xs), var(--text-phone-label));
+  }
+}
 
 /* ==================== ROOM PORTAL (home) ==================== */
 /* A doorway cut into the page beside the name; the room is behind it. */

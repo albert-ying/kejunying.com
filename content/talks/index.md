@@ -17,7 +17,6 @@ ul li p {
 }
 
 ul li p, .sidenote {
-  font-size: 80%;
   line-height: 1.4;
 }
 
