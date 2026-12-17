@@ -166,7 +166,7 @@ Edit `content/talks/index.md`:
 ### Sidenote Labels
 Small uppercase labels on the left margin:
 - pages, news, featured work, socials
-- Styled with `--text-xs`, `--color-bronze`, 50% opacity
+- Styled with `--text-xs` in `--color-text-muted` at full strength; accent words use `--link-bronze` (see DESIGN.md)
 
 ## Deployment
 

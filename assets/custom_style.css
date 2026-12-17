@@ -51,6 +51,7 @@ body.dark-mode {
   --color-heading: #f0ebe4;
   --color-text: #ece8e0;
   --color-text-muted: #9a968f;
+  --link-bronze: var(--color-gold);
   --link-underline: rgba(201, 169, 89, 0.4);
   --color-rule: rgba(236, 232, 224, 0.14);
 }
@@ -361,12 +362,8 @@ body.dark-mode .job-market-banner:hover {
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #7a6040;
+  color: var(--link-bronze);
   margin: 0;
-}
-
-body.dark-mode .job-market-banner .banner-title {
-  color: #d4b96a;
 }
 
 .job-market-banner .banner-text {
@@ -467,7 +464,7 @@ body.dark-mode .fancy-quote {
 .aging-highlight {
   position: relative;
   font-weight: 600;
-  color: #c9a959;
+  color: inherit;
   background: linear-gradient(120deg, rgba(201, 169, 89, 0.15) 0%, rgba(201, 169, 89, 0.25) 100%);
   padding: 0.1rem 0.3rem;
   border-radius: var(--radius-sm);
@@ -496,7 +493,6 @@ body.dark-mode .wigner-quote {
 }
 
 body.dark-mode .aging-highlight {
-  color: #d4b66a;
   background: linear-gradient(120deg, rgba(201, 169, 89, 0.2) 0%, rgba(201, 169, 89, 0.3) 100%);
 }
 
@@ -542,13 +538,8 @@ body.dark-mode .aging-highlight {
   margin-bottom: 0.75rem;
   margin-left: -6rem;
   line-height: 1.35;
-  color: var(--color-bronze);
-  opacity: 0.65;
-}
-
-body.dark-mode .sidenote {
-  color: var(--color-gold);
-  opacity: 0.55;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .sidenote a img {
@@ -564,18 +555,12 @@ body.dark-mode .sidenote a img {
 
 @media all and (max-width: 1200px) {
   .sidenote {
-    color: #666;
     padding: 1rem 0.5rem 0 0;
     margin-left: 0rem;
-  }
-  
-  body.dark-mode .sidenote {
-    color: #9a968e;
   }
 
   #doc .sidenote {
     padding: 0.5rem 0.5rem 0.5rem 0.75rem !important;
-    color: #666;
     padding: 1rem 0.5rem 0 0;
     margin-left: 0rem;
     border-radius: var(--radius-sm);
@@ -588,9 +573,6 @@ body.dark-mode .sidenote a img {
     min-width: 0%;
   }
 
-  body.dark-mode #doc .sidenote {
-    color: #9a968e;
-  }
 }
 
 /* ==================== NEWS/RECENT ITEMS ==================== */
@@ -718,7 +700,7 @@ body.dark-mode .recent:hover::before {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-bronze);
+  color: var(--color-text-muted);
   padding: 0.3rem 0.55rem;
   background: rgba(201, 169, 89, 0.1);
   border-radius: var(--radius-sm);
@@ -726,7 +708,6 @@ body.dark-mode .recent:hover::before {
 }
 
 body.dark-mode .recent .date {
-  color: #d4b96a;
   background: rgba(201, 169, 89, 0.18);
   border-color: rgba(201, 169, 89, 0.3);
 }
@@ -743,21 +724,13 @@ body.dark-mode .recent .date:hover {
 
 .recent a {
   flex: 1;
-  color: #4a4a4a;
+  color: var(--color-text);
   line-height: 1.55;
   transition: color 0.2s ease;
 }
 
-body.dark-mode .recent a {
-  color: #c4bfb4;
-}
-
 .recent:hover a {
-  color: #6b5a45;
-}
-
-body.dark-mode .recent:hover a {
-  color: #d4c9a9;
+  color: var(--link-bronze);
 }
 
 .recent a:after {
@@ -785,12 +758,10 @@ body.dark-mode .recent:first-child {
 
 .recent:first-child .date {
   background: rgba(201, 169, 89, 0.15);
-  color: #8b7355;
 }
 
 body.dark-mode .recent:first-child .date {
   background: rgba(201, 169, 89, 0.2);
-  color: #c9a959;
 }
 
 /* ==================== SOCIAL ICONS ==================== */
@@ -1075,29 +1046,36 @@ h2.article-title {
   .intro-text { animation: fadeIn 0.4s ease-out 0.2s both; }
 }
 
-/* Link styling refinement */
-p a, .intro-text a {
-  color: #8b7355;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(139, 115, 85, 0.3);
-  transition: border-color 0.2s ease, color 0.2s ease;
+/* ==================== LINKS ==================== */
+/* The theme fades every link to 80% and boxes it in mauve on hover; links here
+   stay at full strength, and hover changes colour only. */
+a {
+  opacity: 1;
+  padding: 0;
+  border-radius: 0;
 }
 
-body.dark-mode p a,
-body.dark-mode .intro-text a {
-  color: #c9a959;
-  border-bottom-color: rgba(201, 169, 89, 0.3);
+a:hover {
+  opacity: 1;
+  background: transparent;
 }
 
-p a:hover, .intro-text a:hover {
-  border-bottom-color: #8b7355;
+/* One prose link treatment. :where() keeps it at the weight of a bare `a`, so any
+   component's own link rule still wins. */
+:where(.intro-text, .banner-text, .clockbase-description, .clockbase-citation, #doc p, #doc li) a {
+  color: var(--link-bronze);
+  text-decoration: underline 1px var(--link-underline);
+  text-underline-offset: 0.2em;
+  border: 0;
+  background: none;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
 }
 
-body.dark-mode p a:hover,
-body.dark-mode .intro-text a:hover {
-  border-bottom-color: #c9a959;
+:where(.intro-text, .banner-text, .clockbase-description, .clockbase-citation, #doc p, #doc li) a:hover {
+  text-decoration-color: currentColor;
 }
 
+/* No theme degree mark after prose links */
 p a:after, .intro-text a:after {
   content: none;
 }
@@ -1323,17 +1301,14 @@ body.dark-mode #doc h4:hover {
 
 #doc h4 a {
   color: inherit;
-  border-bottom: 1px solid rgba(201, 169, 89, 0.4);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  text-decoration: underline 1px var(--link-underline);
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
 }
 
 #doc h4 a:hover {
-  border-bottom-color: #c9a959;
-  color: #8b7355;
-}
-
-body.dark-mode #doc h4 a:hover {
-  color: #c9a959;
+  color: var(--link-bronze);
+  text-decoration-color: currentColor;
 }
 
 #doc h4 a:after {
@@ -1344,23 +1319,17 @@ body.dark-mode #doc h4 a:hover {
   font-family: var(--font-serif);
   font-size: 0.85rem;
   font-weight: 400;
-  color: #666;
+  color: var(--color-text-muted);
   margin: 0.25rem 0 0.5rem;
 }
 
-body.dark-mode #doc h5 {
-  color: #9a9590;
-}
-
+/* His own name in author lists: body colour and weight, no chip */
 #doc h5 ins {
   text-decoration: none;
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.15) 0%, rgba(139, 115, 85, 0.1) 100%);
-  padding: 0.1rem 0.3rem;
-  border-radius: var(--radius-sm);
-}
-
-body.dark-mode #doc h5 ins {
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.25) 0%, rgba(139, 115, 85, 0.15) 100%);
+  color: var(--color-text);
+  font-weight: 600;
+  background: none;
+  padding: 0;
 }
 
 /* Publication TLDR */
@@ -1377,12 +1346,7 @@ body.dark-mode #doc h5 ins {
 #doc p em strong,
 #doc p strong em {
   font-style: italic;
-  color: #8b7355;
-}
-
-body.dark-mode #doc p em strong,
-body.dark-mode #doc p strong em {
-  color: #c9a959;
+  color: var(--link-bronze);
 }
 
 /* Altmetric badges */
@@ -1492,12 +1456,9 @@ body.dark-mode blockquote:not(.fancy-quote) {
 /* ==================== ACCESSIBILITY ==================== */
 
 /* Focus styles for keyboard navigation */
-a:focus-visible,
-button:focus-visible,
-.theme-toggle:focus-visible {
-  outline: 2px solid #c9a959;
+:focus-visible {
+  outline: 2px solid var(--link-bronze);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 /* Skip link for screen readers */
@@ -1506,8 +1467,8 @@ button:focus-visible,
   top: -100px;
   left: 50%;
   transform: translateX(-50%);
-  background: #c9a959;
-  color: #fff;
+  background: var(--link-bronze);
+  color: var(--color-bg);
   padding: 0.75rem 1.5rem;
   border-radius: 0 0 var(--radius) var(--radius);
   font-family: var(--font-sans);
@@ -1585,11 +1546,7 @@ strong, b {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8b7355;
-}
-
-body.dark-mode .sidenote:not(:has(img)):not(:has(.altmetric-embed)) {
-  color: #c9a959;
+  color: var(--color-text-muted);
 }
 
 #doc h4::after {
@@ -1766,7 +1723,7 @@ body.dark-mode .pub-figure {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #c9a959;
+  color: var(--link-bronze);
   background: rgba(201, 169, 89, 0.15);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-sm);
@@ -1790,7 +1747,7 @@ body.dark-mode .pub-figure {
 }
 
 .pub-title a:hover {
-  color: #c9a959;
+  color: var(--link-bronze);
 }
 
 .pub-authors {
@@ -1805,8 +1762,10 @@ body.dark-mode .pub-authors {
 }
 
 .pub-authors .highlight {
-  color: #c9a959;
+  color: var(--color-text);
   font-weight: 600;
+  background: none;
+  padding: 0;
 }
 
 .pub-tldr {
@@ -1830,13 +1789,9 @@ body.dark-mode .pub-tldr {
   font-family: var(--font-sans);
   font-size: 1.75rem;
   font-weight: 700;
-  color: rgba(139, 115, 85, 0.4);
+  color: var(--color-text-muted);
   line-height: 1;
   margin-bottom: 0.5rem;
-}
-
-body.dark-mode .pub-year {
-  color: rgba(201, 169, 89, 0.5);
 }
 
 /* Carousel Navigation */
@@ -1859,7 +1814,7 @@ body.dark-mode .pub-year {
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
-  color: #c9a959;
+  color: var(--link-bronze);
 }
 
 .pub-nav-btn:hover {
@@ -2119,27 +2074,22 @@ body.dark-mode .contact-item:hover {
 
 .contact-item a {
   color: var(--color-text);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(201, 169, 89, 0.3);
-  transition: all 0.2s ease;
+  text-decoration: underline 1px var(--link-underline);
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .contact-item a:hover {
-  border-color: var(--color-gold);
-  color: var(--color-gold);
+  color: var(--link-bronze);
 }
 
 /* Journal names */
 #doc p em:first-child {
   font-style: normal;
   font-weight: 500;
-  color: var(--color-bronze);
-}
-
-body.dark-mode #doc p em:first-child {
-  color: var(--color-gold);
+  color: var(--link-bronze);
 }
 
 /* TLDR blocks */
@@ -2149,12 +2099,11 @@ body.dark-mode #doc p em:first-child {
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-size: 0.85em;
-  color: var(--color-bronze);
+  color: var(--color-text-muted);
 }
 
 body.dark-mode #doc p code {
   background: rgba(201, 169, 89, 0.15);
-  color: var(--color-gold);
 }
 
 /* Page dividers */
@@ -2208,7 +2157,7 @@ body.dark-mode .clockbase-highlight:hover {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: var(--link-bronze);
   background: rgba(201, 169, 89, 0.15);
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-sm);
@@ -2235,23 +2184,13 @@ body.dark-mode .clockbase-badge {
   margin: 0 0 0.75rem 0;
 }
 
-.clockbase-description a {
-  color: var(--color-bronze);
-  border-bottom: 1px solid rgba(139, 115, 85, 0.3);
-}
-
-body.dark-mode .clockbase-description a {
-  color: var(--color-gold);
-  border-bottom-color: rgba(201, 169, 89, 0.3);
-}
-
 .clockbase-link {
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--color-gold);
+  color: var(--link-bronze);
   text-decoration: none;
   padding: 0.4rem 1rem;
   border: 1px solid rgba(201, 169, 89, 0.4);
@@ -2280,27 +2219,19 @@ body.dark-mode .clockbase-description a {
 }
 
 .clockbase-link-paper:hover {
-  color: var(--color-gold);
+  color: var(--link-bronze);
 }
 
 .clockbase-citation {
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--color-text-muted);
-  opacity: 0.7;
+  opacity: 1;
   margin: 0 0 0.75rem 0;
   padding: 0.5rem 0.75rem;
   border-left: 2px solid rgba(201, 169, 89, 0.3);
   background: rgba(201, 169, 89, 0.04);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-.clockbase-citation a {
-  color: var(--color-bronze);
-}
-
-body.dark-mode .clockbase-citation a {
-  color: var(--color-gold);
 }
 
 .clockbase-citation a:after {
@@ -2360,34 +2291,11 @@ body.dark-mode .back-to-top {
   box-shadow: 0 4px 20px rgba(201, 169, 89, 0.2);
 }
 
-/* Enhanced link hover effects */
-#doc a:not(.menu-item):not(.pub-title a) {
-  position: relative;
-  text-decoration: none;
-  background-image: linear-gradient(var(--color-gold), var(--color-gold));
-  background-size: 0% 2px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s ease;
-}
-
-#doc a:not(.menu-item):not(.pub-title a):hover {
-  background-size: 100% 2px;
-}
-
 /* Glassmorphism effect for cards on hover */
 .pub-card-inner:hover,
 .recent:hover {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-}
-
-/* Subtle glow on focus for accessibility */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 /* Mobile back to top positioning */
@@ -2423,14 +2331,9 @@ button:focus-visible {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--color-bronze);
+  color: var(--color-text-muted);
   margin-bottom: 0.15rem;
   line-height: 1.4;
-}
-
-body.dark-mode #doc > .hanging-subtitle p {
-  color: var(--color-gold);
-  opacity: 0.7;
 }
 
 /* Blog post images */
@@ -2448,7 +2351,8 @@ body.dark-mode #doc img {
 /* Read time in hanging subtitle */
 .read-time {
   font-style: italic;
-  opacity: 0.6;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 /* Blog tags */
@@ -2467,7 +2371,7 @@ body.dark-mode #doc img {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-bronze);
+  color: var(--link-bronze);
   background: rgba(201, 169, 89, 0.1);
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
@@ -2485,7 +2389,6 @@ body.dark-mode #doc img {
 }
 
 body.dark-mode .blog-tag {
-  color: var(--color-gold);
   background: rgba(201, 169, 89, 0.15);
 }
 
@@ -2508,15 +2411,15 @@ body.dark-mode .blog-tag:hover {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-bronze);
-  opacity: 0.5;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .blog-share-link {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--color-bronze);
+  color: var(--link-bronze);
   text-decoration: none;
   padding: 0.25rem 0.5rem;
   border: 1px solid rgba(201, 169, 89, 0.3);
@@ -2531,15 +2434,6 @@ body.dark-mode .blog-tag:hover {
 
 .blog-share-link:after {
   content: none !important;
-}
-
-body.dark-mode .blog-share-label {
-  color: var(--color-gold);
-}
-
-body.dark-mode .blog-share-link {
-  color: var(--color-gold);
-  border-color: rgba(201, 169, 89, 0.3);
 }
 
 body.dark-mode .blog-share-link:hover {
@@ -2573,16 +2467,16 @@ body.dark-mode .blog-share-link:hover {
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-bronze);
-  opacity: 0.6;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .blog-list-readtime {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-style: italic;
-  color: var(--color-bronze);
-  opacity: 0.4;
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .blog-list-title {
@@ -2593,7 +2487,7 @@ body.dark-mode .blog-share-link:hover {
   font-family: var(--font-serif);
   font-size: var(--text-sm);
   color: var(--color-text);
-  opacity: 0.7;
+  opacity: 1;
   line-height: 1.5;
   margin-bottom: 0.5rem;
 }
@@ -2610,21 +2504,8 @@ body.dark-mode .blog-share-link:hover {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-bronze);
-  opacity: 0.5;
-}
-
-body.dark-mode .blog-list-date,
-body.dark-mode .blog-list-readtime {
-  color: var(--color-gold);
-}
-
-body.dark-mode .blog-list-description {
-  opacity: 0.6;
-}
-
-body.dark-mode .blog-list-tag {
-  color: var(--color-gold);
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 /* ==================== PAGE COLUMN AND HANGING LABELS ==================== */
@@ -2707,12 +2588,8 @@ a.masthead-name {
 }
 
 a.masthead-name:hover {
-  color: var(--color-bronze);
+  color: var(--link-bronze);
   background: none;
-}
-
-body.dark-mode a.masthead-name:hover {
-  color: var(--color-gold);
 }
 
 .site-header .article-nav-inner {
@@ -2760,16 +2637,8 @@ body.dark-mode a.masthead-name:hover {
 }
 
 .room-link:hover {
-  color: #5a4a35;
+  color: var(--color-heading);
   background: none;
-}
-
-body.dark-mode .room-link {
-  color: var(--color-gold);
-}
-
-body.dark-mode .room-link:hover {
-  color: #e0c27a;
 }
 
 .hero-title-row .room-link,
@@ -2792,11 +2661,7 @@ body.dark-mode .room-link:hover {
 }
 
 .menu-item.room-link:hover {
-  color: #5a4a35;
-}
-
-body.dark-mode .menu-item.room-link {
-  color: var(--color-gold);
+  color: var(--color-heading);
 }
 
 /* Home hero: the link shares the baseline of the name, right-aligned */
@@ -2883,19 +2748,11 @@ body.dark-mode .menu-item.room-link {
   color: var(--link-bronze);
 }
 
-body.dark-mode .pub-all a {
-  color: var(--color-gold);
-}
-
 /* News items without a link */
 .recent .news-text {
   flex: 1;
-  color: #4a4a4a;
+  color: var(--color-text);
   line-height: 1.55;
-}
-
-body.dark-mode .recent .news-text {
-  color: #d0cbc0;
 }
 
 /* Blog post: back link in the text flow */
@@ -2916,12 +2773,8 @@ body.dark-mode .recent .news-text {
 }
 
 .back-link a:hover {
-  color: #5a4a35;
+  color: var(--color-heading);
   background: none;
-}
-
-body.dark-mode .back-link a {
-  color: var(--color-gold);
 }
 
 /* Poetry page (its own inline styles set the column to 100%): keep the
@@ -2975,10 +2828,6 @@ main#content .annotation {
     max-width: 100%;
     overflow-x: auto;
   }
-}
-
-body.dark-mode main#content .ai-note {
-  color: var(--color-gold);
 }
 
 /* Phone: compact nav card */
@@ -3203,7 +3052,7 @@ p.standfirst {
   font-style: italic;
   font-size: 1.12em;
   line-height: 1.55;
-  color: var(--text-secondary, #5a5248);
+  color: var(--color-text-muted);
   margin: 0.4rem 0 1.6rem;
   max-width: 46rem;
 }
@@ -3482,11 +3331,8 @@ html.room-open body {
   text-transform: uppercase;
 }
 .intro-film figcaption a {
-  color: var(--color-bronze);
-  opacity: 0.75;
-}
-body.dark-mode .intro-film figcaption a {
-  color: var(--color-gold);
+  color: var(--link-bronze);
+  opacity: 1;
 }
 /* The film page's sources: a plain reading list, without the boxed rows of the talk lists. */
 #doc .film-sources ul li,
