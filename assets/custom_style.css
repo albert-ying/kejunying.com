@@ -1082,6 +1082,21 @@ main#content h3 {
   margin: calc(var(--space-1) / 2) 0 var(--space-1);
 }
 
+@media (max-width: 600px) {
+  .page-talks #doc h2 {
+    margin-top: calc(1.5 * var(--space-1));
+  }
+
+  .page-talks #doc .sidenote {
+    margin-top: calc(0.75 * var(--space-1));
+  }
+
+  .page-talks #doc > ul {
+    margin-top: calc(var(--space-1) / 2);
+    margin-bottom: calc(var(--space-1) / 2);
+  }
+}
+
 .talk-player {
   position: relative;
   overflow: hidden;
@@ -1164,7 +1179,11 @@ main#content h3 {
 
 .skip-link:focus {
   top: 0;
-  outline: none;
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-bg);
+  outline-offset: calc(-1 * var(--radius-sm));
 }
 
 /* Ensure sufficient color contrast */
@@ -1967,8 +1986,7 @@ main#content .annotation {
 
 .footer-divider {
   color: var(--color-text-muted);
-  opacity: 0.6;
-  font-size: 0.6rem;
+  font-size: max(var(--text-xs), var(--text-phone-label));
 }
 
 /* Touch screens: every link is a 44px target */
@@ -2160,6 +2178,7 @@ p.standfirst {
   }
 
   time,
+  .blog-list-date,
   .blog-list-readtime,
   .blog-list-tag,
   .blog-tag,
@@ -2273,7 +2292,7 @@ p.standfirst {
   bottom: 0.95rem;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: max(var(--text-xs), var(--text-phone-label));
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
