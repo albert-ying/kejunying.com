@@ -104,6 +104,8 @@ About pairs contact labels with their values in a definition list and stacks eac
 
 The CV shows a framed PDF on desktop. The existing download link becomes the main control on phones and touch devices.
 
+Blog tags link to their post lists. The Tags index pairs names with post counts. On Poetry the verse and its notes sit directly on the page, with Chinese language metadata on each poem.
+
 ## Devices kept on purpose
 
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint gate (layouts/partials/room-gate.html) that hides it, and every "Enter the room" link, where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.

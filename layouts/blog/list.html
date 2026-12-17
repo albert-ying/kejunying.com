@@ -15,7 +15,7 @@
         {{ with .Params.tags }}
             <div class="blog-list-tags">
                 {{ range . }}
-                    <span class="blog-list-tag">#{{ . }}</span>
+                    <a class="blog-list-tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
                 {{ end }}
             </div>
         {{ end }}

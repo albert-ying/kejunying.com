@@ -1549,7 +1549,12 @@ body.dark-mode .blog-share-link:hover {
 }
 
 .blog-list-title {
-  margin-bottom: 0.35rem;
+  margin: calc(var(--space-1) / 4) 0 calc(0.35 * var(--space-1));
+}
+
+.blog-list-title a {
+  opacity: 1;
+  padding: 0;
 }
 
 /* Item titles (posts, tags) are set in the reading face, like the paper titles on Research */
@@ -1581,6 +1586,7 @@ h3.list {
   opacity: 1;
   line-height: 1.5;
   margin-bottom: 0.5rem;
+  max-width: var(--measure);
 }
 
 .blog-list-tags {
@@ -1595,6 +1601,33 @@ h3.list {
   font-weight: 500;
   color: var(--color-text-muted);
   opacity: 1;
+}
+
+.blog-list-tag:hover,
+.taxonomy-terms a:hover {
+  color: var(--link-bronze);
+}
+
+.taxonomy-terms {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) auto;
+  gap: calc(var(--space-1) / 4) var(--gutter);
+  padding: 0;
+}
+
+.taxonomy-terms li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.taxonomy-terms li::before {
+  content: none;
+}
+
+.taxonomy-terms span {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==================== PAGE COLUMN AND HANGING LABELS ==================== */
@@ -1833,14 +1866,6 @@ main#content .poem-container {
 main#content .poem-container h2 {
   padding-left: 0.75rem;
   border-left: 3px solid var(--color-gold);
-}
-
-main#content .ai-note {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--link-bronze);
 }
 
 /* No theme link marker after the Altmetric donuts */
