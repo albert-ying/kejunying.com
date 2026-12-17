@@ -53,6 +53,10 @@ The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 
 
 The radius scale comes from the review of 16 Dec 2026, which counted 14 distinct radii and kept the three in use on the film, the toggle and the portrait.
 
+## Titles and headings
+
+Every inner page has one `h1`, `.page-title`: Inter 700 at clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem) in `--color-text`, the same face, size and place on all nine pages. In-page section headings, years included, are `h2`: Inter 600 at `--text-xl` with no rule, bar or tint. On Research the paper titles are serif `h3` and the author lines muted serif `h4`. Headings do not react to the pointer. The home page keeps the name as its `h1`.
+
 ## Navigation
 
 One menu on every page, in the order Research, Talks, Blog, CV, Contact, Poetry; inner pages start it with Home and end it with "Enter the room". Items are labels in `--color-text-muted` with no icons and no box. The open page takes `--color-text` and a 2px `--link-bronze` underline, so it is the darkest item; Home also covers the film page and Blog the tag pages. Hover changes the colour to `--link-bronze` and nothing else. On touch screens every item and the theme toggle are at least 44px tall.

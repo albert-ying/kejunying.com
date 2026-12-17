@@ -1,6 +1,5 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-<div style="height: 3rem;"></div>
+<h1 class="page-title">{{ .Title }}</h1>
 {{ range $k, $v := .Pages.ByPublishDate.Reverse }}
     {{ if .Date }}
         {{ if not $k }}

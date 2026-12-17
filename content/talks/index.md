@@ -26,7 +26,7 @@ ul li a {
 }
 </style>
 
-# **2026**
+## **2026**
 
 {{<sidenote>}}
 October
@@ -50,7 +50,7 @@ February
 
 -
 
-# **2025**
+## **2025**
 
 {{<sidenote>}}
 November
@@ -104,7 +104,7 @@ March
 
 -
 
-# **2024**
+## **2024**
 
 {{<sidenote>}}
 December
@@ -162,7 +162,7 @@ January
 -
 
 
-# **2023**
+## **2023**
 
 {{<sidenote>}}
 December
@@ -211,7 +211,7 @@ April
 
 -
 
-# **2022**
+## **2022**
 
 {{<sidenote>}}
 December
@@ -233,7 +233,7 @@ October
 
 -
 
-# **2021**
+## **2021**
 
 {{<sidenote>}}
 October
@@ -243,7 +243,7 @@ October
 
 -
 
-# **2020**
+## **2020**
 
 {{<sidenote>}}
 August

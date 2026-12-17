@@ -1013,12 +1013,6 @@ th {
   font-variant-numeric: oldstyle-nums;
 }
 
-h2.article-title {
-  text-transform: none;
-  font-variant-caps: petite-caps;
-  font-variant-numeric: oldstyle-nums;
-}
-
 .nav-inner a.internal {
   text-transform: none;
   font-variant-caps: petite-caps;
@@ -1193,141 +1187,45 @@ main#content h3 {
   text-transform: none !important;
 }
 
-#doc h1 {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #6a5540;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid rgba(201, 169, 89, 0.3);
-  font-variant-numeric: tabular-nums;
-}
-
-body.dark-mode #doc h1 {
-  color: #d4b96a;
-  border-bottom-color: rgba(201, 169, 89, 0.4);
-}
-
-/* Year heading specific styling for better readability */
-#doc h1[id^="20"],
-#doc h1[id^="19"] {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1.2rem;
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.15) 0%, rgba(139, 115, 85, 0.08) 100%);
-  border: 1px solid rgba(201, 169, 89, 0.3);
-  border-radius: var(--radius);
-  border-bottom: 1px solid rgba(201, 169, 89, 0.3);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #5a4a35;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-variant-caps: normal !important;
-  font-variant: normal !important;
-  text-transform: none !important;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
-}
-
-#doc h1[id^="20"]::before,
-#doc h1[id^="19"]::before {
-  content: '◆';
-  font-size: 0.6rem;
-  color: #c9a959;
-}
-
-#doc h1[id^="20"]:hover,
-#doc h1[id^="19"]:hover {
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.18) 0%, rgba(139, 115, 85, 0.1) 100%);
-  border-color: rgba(201, 169, 89, 0.4);
-  box-shadow: 0 4px 15px rgba(201, 169, 89, 0.15);
-}
-
-body.dark-mode #doc h1[id^="20"],
-body.dark-mode #doc h1[id^="19"] {
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.2) 0%, rgba(139, 115, 85, 0.12) 100%);
-  border-color: rgba(201, 169, 89, 0.4);
-  color: #d4b96a;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-body.dark-mode #doc h1[id^="20"]:hover,
-body.dark-mode #doc h1[id^="19"]:hover {
-  background: linear-gradient(135deg, rgba(201, 169, 89, 0.22) 0%, rgba(139, 115, 85, 0.12) 100%);
-  box-shadow: 0 4px 15px rgba(201, 169, 89, 0.2);
-}
-
-/* Ensure strong element inside year headings has consistent styling */
-#doc h1[id^="20"] strong,
-#doc h1[id^="19"] strong {
-  font-family: inherit;
-  font-weight: 700;
-  font-variant: normal !important;
-  font-variant-caps: normal !important;
-  color: inherit;
-}
-
-/* Publication card container */
-#doc h4 {
+/* Research: paper and software titles (h3) and author lines (h4) */
+.page-research #doc h3 {
   font-family: var(--font-serif);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
-  color: #2a2a2a;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
   margin-top: 1.5rem;
   margin-bottom: 0.25rem;
-  padding: 0.75rem 1rem;
-  margin-left: -1rem;
-  margin-right: -1rem;
-  border-radius: var(--radius);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
 }
 
-#doc h4:hover {
-  background: rgba(201, 169, 89, 0.05);
-}
-
-body.dark-mode #doc h4 {
-  color: #e8e4dc;
-}
-
-body.dark-mode #doc h4:hover {
-  background: rgba(201, 169, 89, 0.08);
-}
-
-#doc h4 a {
+.page-research #doc h3 a {
   color: inherit;
   text-decoration: underline 1px var(--link-underline);
   text-underline-offset: 0.2em;
   transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
 }
 
-#doc h4 a:hover {
+.page-research #doc h3 a:hover {
   color: var(--link-bronze);
   text-decoration-color: currentColor;
 }
 
-#doc h4 a:after {
+.page-research #doc h3 a:after {
   content: none !important;
 }
 
-#doc h5 {
+.page-research #doc h4 {
   font-family: var(--font-serif);
   font-size: 0.85rem;
   font-weight: 400;
+  letter-spacing: 0;
   color: var(--color-text-muted);
   margin: 0.25rem 0 0.5rem;
 }
 
 /* His own name in author lists: body colour and weight, no chip */
-#doc h5 ins {
+.page-research #doc h4 ins {
   text-decoration: none;
   color: var(--color-text);
   font-weight: 600;
@@ -1550,21 +1448,6 @@ strong, b {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-}
-
-#doc h4::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: -100%;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #c9a959, transparent);
-  transition: left 0.5s ease;
-}
-
-#doc h4:hover::after {
-  left: 100%;
 }
 
 #doc iframe:hover {
@@ -1957,29 +1840,33 @@ body.dark-mode .pub-tldr {
 
 /* ==================== ENHANCED PAGE STYLING ==================== */
 
-/* Page titles */
-#doc h1:first-of-type,
+/* One page title on every inner page, and one in-page section heading */
 .page-title {
   font-family: var(--font-sans);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  font-variant-caps: normal;
+  text-transform: none;
+  text-shadow: none;
   color: var(--color-text);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid rgba(201, 169, 89, 0.3);
+  border: 0;
+  padding: 0;
+  margin: 1rem 0 2rem;
 }
 
-/* Section headers with subtle accent */
 #doc h2 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: var(--text-xl);
-  letter-spacing: -0.02em;
+  font: 600 var(--text-xl)/1.25 var(--font-sans);
+  letter-spacing: -0.01em;
   color: var(--color-text);
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--color-gold);
+  margin: 3rem 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+#doc h2 strong {
+  font-weight: inherit;
 }
 
 /* Talk/event list items */
@@ -2088,8 +1975,8 @@ body.dark-mode .contact-item:hover {
   color: var(--link-bronze);
 }
 
-/* Journal names */
-#doc p em:first-child {
+/* Journal names on the research list */
+.page-research #doc p em:first-child {
   font-style: normal;
   font-weight: 500;
   color: var(--link-bronze);
@@ -3059,7 +2946,7 @@ p.standfirst {
   margin: 0.4rem 0 1.6rem;
   max-width: 46rem;
 }
-h2.article-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
+.page-title:has(+ p.standfirst) { margin-bottom: 1.25rem; }
 
 /* ==================== ROOM PORTAL (home) ==================== */
 /* A doorway cut into the page beside the name; the room is behind it. */

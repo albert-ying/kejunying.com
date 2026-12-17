@@ -139,16 +139,17 @@ Example SVG structure:
 ### 5. Update Research/Publications Page
 
 Edit `content/research/index.md`:
+- Section headings (`## **Software**`, `## **YEAR**`) are `##`; the page title is the only `h1`
 - Each publication uses `{{<sidenote>}}` for Altmetric badges
-- Format: `#### [Title](DOI_LINK)` for paper title
-- Authors with `<ins>**K Ying**</ins>` for highlighted name
+- Format: `### [Title](DOI_LINK)` for paper title
+- Author line as `#### `, with `<ins>**K Ying**</ins>` for his own name
 - Optional `tldr:` for summary
 
 ### 6. Update Talks Page
 
 Edit `content/talks/index.md`:
-- Use `# **YEAR**` for year headings (styled as badges)
-- Use `#### Title` for talk titles
+- Use `## **YEAR**` for year headings (the same section heading as every page)
+- Each talk is a list item: `- **Event** - Place`, with the talk title in italics on the indented line below
 
 ## Styling Guidelines
 
