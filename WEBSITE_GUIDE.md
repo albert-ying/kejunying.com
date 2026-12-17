@@ -30,9 +30,9 @@ kejunying.com/
 ├── static/
 │   ├── animations.js         # JavaScript for interactions
 │   ├── images/               # Static images and SVGs
-│   │   └── pub-*.svg         # Publication carousel images
 │   └── cv/                   # Served CV files
-└── config.toml               # Hugo configuration
+├── config.toml               # Hugo configuration
+└── outdated/                 # Retired files, not published (the drawn pub-*.svg pictograms)
 ```
 
 ## Key Files
@@ -41,7 +41,7 @@ kejunying.com/
 Primary stylesheet containing:
 - CSS custom properties (colors, fonts, spacing)
 - Typography: Source Serif 4 for reading, Inter for labels and headings
-- Publications carousel styles
+- Home page: the announcement, the quotes, featured work and news lists
 - Sidenote/section label styles
 - Dark mode support
 - Responsive breakpoints
@@ -50,20 +50,22 @@ Primary stylesheet containing:
 
 ### `static/animations.js`
 JavaScript functionality:
-- Publications carousel
 - Back-to-top button
 
 ### `layouts/partials/header.html`
 The main navigation on every page, before `<main>`: on the home page the menu row ended by the theme toggle; on inner pages the name, the toggle, the menu and "Enter the room". The menu order comes from the `[menu]` weights in `config.toml`. The name, here and in the home hero, renders through `layouts/partials/site-name.html`, which tags the Chinese part (`titleZh` in `config.toml`) as `zh-Hans`; keep `titleZh` equal to the start of `title`.
 
 ### `layouts/index.html`
-Homepage template containing:
-- Hero section with avatar
-- Job market banner
-- Introduction text
-- **Publications carousel** (featured work)
-- News section
-- Social links
+Homepage template, in this order (DESIGN.md, Home page):
+- Hero: portrait, name and the room arch
+- The announcement, linked to the lab's site
+- Introduction text (`intro` in `config.toml`)
+- The introduction film
+- The Wigner quote and the aging motto
+- Featured work: a dated list, newest first
+- News: the newest twelve items, the rest behind "Earlier news"
+
+The footer (`layouts/partials/footer.html`, every page) lists Email, Lab and the profiles in `[[params.social]]` by weight; `label` gives the footer text where it differs from `name`.
 
 ## Common Update Tasks
 
@@ -73,12 +75,12 @@ Edit `config.toml` in the `[params]` section:
 
 ```toml
 [[params.news]]
+  date = "2026-11"
   name = "Your news item text"
   url = "https://link.com"
-  date = "Jan 2026"
 ```
 
-News items are displayed in order listed.
+News items are displayed in the order listed, newest first; `date` is year and month. The home page shows the first twelve and puts the rest behind "Earlier news"; move the cut in `layouts/index.html` (`first 12`, `after 12`) to keep the visible items to about a year.
 
 ### 2. Update CV
 
@@ -93,47 +95,24 @@ The CV is displayed as an embedded PDF:
 ./render_html_cv.sh  # Requires Docker
 ```
 
-### 3. Update Publications Carousel
+### 3. Update Featured Work
 
-Edit `layouts/index.html` in the `pub-carousel` section:
+Edit `layouts/index.html` in the `featured-work` list, newest first. Each item is a date, the title as the link, one meta line and the description:
 
 ```html
-<div class="pub-card">
-    <div class="pub-card-inner">
-        <span class="pub-year">2025</span>
-        <div class="pub-figure">
-            <img src="/images/pub-NAME.svg" alt="Description">
-        </div>
-        <span class="pub-journal">Journal Name</span>
-        <h3 class="pub-title"><a href="DOI_LINK">Paper Title</a></h3>
-        <p class="pub-authors"><span class="highlight">K Ying</span>, Coauthors...</p>
-        <p class="pub-tldr">One-sentence summary.</p>
+<li>
+    <time datetime="2026">2026</time>
+    <div>
+        <h3><a href="DOI_LINK">Paper Title</a></h3>
+        <p class="work-meta"><strong>K Ying</strong>, Coauthors... · <em>Journal Name</em></p>
+        <p>One- or two-sentence summary.</p>
     </div>
-</div>
+</li>
 ```
 
-### 4. Create Publication SVG Images
+Items carry no drawn pictogram. A panel cropped from the paper's own figure is the only image that may be added later.
 
-SVGs should be:
-- **Dimensions**: 400x180 viewBox
-- **Style**: Minimalist, gold/bronze color scheme
-- **Location**: `static/images/pub-PAPERID.svg`
-
-Example SVG structure:
-```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180">
-  <defs>
-    <linearGradient id="gold" ...>
-      <stop offset="0%" stop-color="#c9a959"/>
-      <stop offset="100%" stop-color="#8b7355"/>
-    </linearGradient>
-  </defs>
-  <rect fill="#faf8f5" width="400" height="180" rx="8"/>
-  <!-- Content here -->
-</svg>
-```
-
-### 5. Update Research/Publications Page
+### 4. Update Research/Publications Page
 
 Edit `content/research/index.md`:
 - Section headings (`## **Software**`, `## **YEAR**`) are `##`; the page title is the only `h1`
@@ -142,7 +121,7 @@ Edit `content/research/index.md`:
 - Author line as `#### `, with `<ins>**K Ying**</ins>` for his own name
 - Optional `tldr:` for summary
 
-### 6. Update Talks Page
+### 5. Update Talks Page
 
 Edit `content/talks/index.md`:
 - Use `## **YEAR**` for year headings (the same section heading as every page)
@@ -165,7 +144,7 @@ Edit `content/talks/index.md`:
 
 ### Sidenote Labels
 Small uppercase labels on the left margin:
-- pages, news, featured work, socials
+- featured work and news on the home page (`h2.sidenote`), month labels on Talks
 - Styled with `--text-xs` in `--color-text-muted` at full strength; accent words use `--link-bronze` (see DESIGN.md)
 
 ## Deployment

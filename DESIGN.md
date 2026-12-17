@@ -40,7 +40,7 @@ The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 
 
 Two faces and no others. Inter is requested at 500, 600 and 700; Source Serif 4 comes from the Adobe kit at 400, 600 and 700 with italics. The code kit (uwd7war) loads only on pages with code. Text that needs a glyph neither face has (Cyrillic in the film credits, an emoji) falls back to the system face for that glyph. The Chinese part of the name is tagged zh-Hans and set in PingFang SC (then Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei), the sans CJK face it has always rendered in; without that rule the tag would switch it to Songti, whose bold is far lighter than Source Serif 4 Bold.
 
-One label style, in `.menu-item`, `.room-link`, `.sidenote`, `.intro-film figcaption`, `.back-link` and `.footer-link`: Inter 600 at `--text-xs` with a 12px floor for phones, 0.08em tracking, upper case. Nothing else is set in capitals: journal names, tags, dates and the copyright read as written.
+One label style, in `.menu-item`, `.room-link`, `.sidenote`, `.intro-film figcaption`, `.back-link`, `.footer-link` and the "Earlier news" control (`.news-older > summary`): Inter 600 at `--text-xs` with a 12px floor for phones, 0.08em tracking, upper case. Nothing else is set in capitals: journal names, tags, dates and the copyright read as written.
 
 The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.84%, ascent-override 102.74%, descent-override 32.33% and line-gap-override 0%. The values come from measuring both faces on the essay text (average advance 0.444em, Hxg ascent and descent at 1000px), so the page keeps its line breaks when the kit arrives: the throttled layout shift on Research fell from 0.106 to 0.
 
@@ -56,12 +56,13 @@ The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.
 | `--label-space` | 9rem | left margin that holds the hanging section labels above 1200 px |
 | `--gutter` | 1.5rem | page side margin at 1200 px and below |
 | `--measure` | 34em | reading line: Source Serif 4 averages 0.444em per character on the essay text, so 34em holds about 76 characters |
+| `--date-col` | 4.5rem | date column of the two home lists, wide enough for "2026-11" in Inter at `--text-sm` |
 
 The radius scale comes from the review of 16 Dec 2026, which counted 14 distinct radii and kept the three in use on the film, the toggle and the portrait.
 
 ## Titles and headings
 
-Every inner page has one `h1`, `.page-title`: Inter 700 at clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem) in `--color-text`, the same face, size and place on all nine pages. In-page section headings, years included, are `h2`: Inter 600 at `--text-xl` with no rule, bar or tint. The one exception is the vertical poem title on Poetry, which keeps its 3px `--color-gold` rule because in vertical type the rule is what sets the title apart from the first line of verse. On Research the paper titles are serif `h3` and the author lines muted serif `h4`. Headings do not react to the pointer. The home page keeps the name as its `h1`.
+Every inner page has one `h1`, `.page-title`: Inter 700 at clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem) in `--color-text`, the same face, size and place on all nine pages. In-page section headings, years included, are `h2`: Inter 600 at `--text-xl` with no rule, bar or tint. The one exception is the vertical poem title on Poetry, which keeps its 3px `--color-gold` rule because in vertical type the rule is what sets the title apart from the first line of verse. On Research the paper titles are serif `h3` and the author lines muted serif `h4`. Headings do not react to the pointer. The home page keeps the name as its `h1`; its section labels, "featured work" and "news", are `h2.sidenote` in the label style, and its paper titles are serif `h3` in the Research style.
 
 ## Navigation
 
@@ -69,17 +70,27 @@ One menu on every page, in the order Research, Talks, Blog, CV, Contact, Poetry;
 
 ## Motion and surface
 
-Hover changes colour and nothing else: no lift, scale, shadow, glow, blur or sweep, and only where a pointer can hover, so a tap on a phone leaves no state behind. The portrait's ring takes `--link-bronze` on hover. The back-to-top button is a flat circle in the ground colour with a bronze chevron and a hairline ring. The theme toggle keeps its sun and moon swap. With reduced motion the swap, the carousel and the portal stand still.
+Hover changes colour and nothing else: no lift, scale, shadow, glow, blur or sweep, and only where a pointer can hover, so a tap on a phone leaves no state behind. The portrait's ring takes `--link-bronze` on hover. The back-to-top button is a flat circle in the ground colour with a bronze chevron and a hairline ring. The theme toggle keeps its sun and moon swap. With reduced motion the swap and the portal stand still.
 
 The ground is the flat cream token with no grain. The feTurbulence grain it replaced measured a standard deviation of 0.5 grey levels in light mode and 0.8 in dark at 2x; side by side at 1440 px the page reads the same without it, and the dark ground stays at #141414 instead of being lifted about three levels.
+
+## Home page
+
+The order is the hero (portrait, name and arch), the announcement, the introduction paragraph, the film, the two quotes, featured work, news and the footer. Albert introduces himself as an incoming assistant professor first and a postdoc second, so the announcement comes before the paragraph that opens "I'm a postdoctoral fellow"; at 1440x900 the announcement and the paragraph's first line are on the first screen, and at 390x844 the announcement starts on it. The paragraph paints at full strength with no fade-in.
+
+The announcement is the one link to the lab's site (lab.kejunying.com). Its frame, a 1px gold hairline at 50% with `--radius`, marks the clickable block; the title is Inter 600 in `--link-bronze` with the resting link underline, and hover or focus takes the frame and the underline to `--link-bronze`.
+
+Featured work and news are two dated lists on one grid: the date in a `--date-col` column in Inter 500 `--text-sm` muted, baseline-aligned with the item, then the item. Above 1200 px each section label hangs in the margin on the baseline of the first item. A featured item is its title (the link to the paper; ClockBase Agent opens clockbase.org), one meta line in muted serif `--text-sm` with **K Ying** in `--color-text` and the journal in italic `--link-bronze`, then Albert's description. News shows the newest twelve items, one dated line each, linked items in `--color-text` with the resting link underline; the rest sit behind "Earlier news", closed at every width. Below 600 px the date sits on its own line above the item. No item is boxed, tinted or illustrated.
+
+The footer is one row on every page: Email, Lab, then the profiles in `config.toml` `[[params.social]]` by weight (Scholar, ORCID, GitHub, Twitter, LinkedIn). On phones the dots drop and the row wraps; on touch screens every link is 44px tall.
 
 ## Devices kept on purpose
 
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint gate (layouts/partials/room-gate.html) that hides it, and every "Enter the room" link, where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.
-- The gold-ringed round portrait. The ring is the one gold mark at the top of the page.
-- The quote rule: a gold left rule beside the Wigner quote and the aging motto.
+- The gold-ringed round portrait.
+- The quote rule: a 2px gold left rule beside the Wigner quote and the aging motto, both italic serif at 1rem with no box. Wigner's portrait (72px, 64px on phones) and caption sit to the left of his quote; the motto follows as its own line.
 - The hanging section labels in the left margin above 1200 px, and the month labels on Talks, which carry dates. On tag lists each hanging date sits on the baseline of its title.
-- The introduction film under the lab announcement: click to play, the Muybridge poster, the 中文字幕 switch that keeps the playback position, and the Sources link.
+- The introduction film under the introduction paragraph: click to play, the Muybridge poster, the 中文字幕 switch that keeps the playback position, and the Sources link. The player starts with preload="none" and fetches nothing until it is played; the switch loads the other file at once when the film has been started.
 - Light mode by default with the toggle. The browser bar takes the page ground (`--color-bg`) and follows the toggle; the toggle reports its state with aria-pressed.
 
 ## Checker exceptions

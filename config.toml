@@ -198,35 +198,29 @@ ignoreFiles = ["content/cv/(pdf2htmlEX|_extensions|Ying_cv_files)/", "content/cv
         name = "I received the best poster award on Inaugural Biomarker of Aging Symposium."
         url = "https://x.com/KejunYing/status/1732771615824638318?s=20"
 
-    # Social links
+    # Profiles, in the order the footer lists them after Email and Lab (layouts/partials/footer.html).
+    # label is the footer's text where it differs from name.
+    [[params.social]]
+        name = "Google Scholar"
+        label = "Scholar"
+        weight = 1
+        url = "https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en"
+    [[params.social]]
+        name = "ORCID"
+        weight = 2
+        url = "https://orcid.org/0000-0002-1791-6176"
     [[params.social]]
         name = "GitHub"
-        icon = "github"
-        weight = 1
+        weight = 3
         url = "https://github.com/albert-ying/"
     [[params.social]]
-        name = "LinkedIn"
-        icon = "inspire"
-        # Simple Icons no longer ships a LinkedIn logo ("inspire" draws INSPIRE-HEP).
-        # Local icon for the template to use in place of the CDN slug:
-        iconurl = "/images/icon-linkedin.svg"
-        weight = 2
-        url = "https://www.linkedin.com/in/kejun-albert-ying/"
-    [[params.social]]
         name = "Twitter"
-        icon = "x"
         weight = 4
         url = "https://twitter.com/kejunying/"
     [[params.social]]
-        name = "ORCID"
-        icon = "orcid"
+        name = "LinkedIn"
         weight = 5
-        url = "https://orcid.org/0000-0002-1791-6176"
-    [[params.social]]
-        name = "Google Scholar"
-        icon = "googlescholar"
-        weight = 6
-        url = "https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en"
+        url = "https://www.linkedin.com/in/kejun-albert-ying/"
 
 # Menu links
 [menu]

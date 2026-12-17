@@ -4,13 +4,13 @@
 <div class="hero-section has-portal">
     <div class="hero-id">
         <a href="/about/" class="avatar-container" aria-label="Learn more about me">
-            <img src="{{ "images/avatar-280.jpg" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="high" decoding="async" width="140" height="140">
+            <img src="{{ "images/avatar-280.jpg" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="auto" decoding="async" width="140" height="140">
         </a>
         <h1 class="title">{{ partial "site-name.html" . }}</h1>
     </div>
 
     <a class="room-portal" href="/room/" data-frames="/images/room-portal-01.webp /images/room-portal-02.webp /images/room-portal-03.webp /images/room-portal-04.webp /images/room-portal-05.webp">
-        <img class="portal-view" src="/images/room-portal-01.webp" alt="" width="880" height="1056" loading="lazy" decoding="async">
+        <img class="portal-view" src="/images/room-portal-01.webp" alt="" width="880" height="1056" loading="eager" fetchpriority="high" decoding="async">
         <span class="portal-label">Enter the room</span>
     </a>
     <script>
@@ -25,18 +25,18 @@
     </script>
 </div>
 
-<!-- Lab Launch Banner -->
-<div class="job-market-banner">
-    <div class="banner-header">
-        <img src="/images/icon-star.svg" class="banner-icon" alt="">
-        <h2 class="banner-title">Incoming assistant professor</h2>
-    </div>
+<!-- The lab announcement, which opens the lab's site -->
+<a class="job-market-banner" href="https://lab.kejunying.com">
+    <h2 class="banner-title">Incoming assistant professor</h2>
     <p class="banner-text">I will start my own lab in the Bay Area in January 2027. The exact institution will be announced later.</p>
-</div>
+</a>
+
+<!-- Introduction -->
+<p class="intro-text">{{ .Site.Params.intro | markdownify }}</p>
 
 <!-- Introduction film (sources on /film/) -->
 <figure class="intro-film">
-    <video controls preload="metadata" playsinline poster="/film/intro-film-v10-poster.jpg?v=20261216" width="960" height="720" aria-label="Introduction film">
+    <video controls preload="none" playsinline poster="/film/intro-film-v10-poster.jpg?v=20261216" width="960" height="720" aria-label="Introduction film">
         <source src="/film/intro-film-v10.mp4?v=20261216" type="video/mp4">
     </video>
     <figcaption><a href="/film/intro-film-v10-zh.mp4?v=20261216" lang="zh-Hans" data-film-captions="English captions">中文字幕</a><a href="/film/#sources">Sources</a></figcaption>
@@ -46,241 +46,121 @@
 <!-- Eugene Wigner Quote Section -->
 <div class="wigner-quote-section">
     <div class="wigner-portrait">
-        <img src="/images/eugene-wigner.png" alt="Eugene Wigner" loading="lazy">
+        <img src="/images/eugene-wigner.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
         <div class="wigner-caption">Eugene Wigner<br><span class="wigner-nobel">1963 Physics Nobel</span></div>
     </div>
-    <div class="wigner-quote-content">
-        <blockquote class="wigner-quote">
-            Physics is becoming so unbelievably complex that it is taking longer and longer to train a physicist. It is taking so long, in fact, to train a physicist to the place where he understands the nature of physical problems that <span class="aging-highlight">he is already too old to solve them</span>.
-        </blockquote>
-    </div>
+    <blockquote class="wigner-quote">
+        Physics is becoming so unbelievably complex that it is taking longer and longer to train a physicist. It is taking so long, in fact, to train a physicist to the place where he understands the nature of physical problems that <span class="aging-highlight">he is already too old to solve them</span>.
+    </blockquote>
 </div>
 
 <!-- Quote -->
 <blockquote class="fancy-quote">Solve aging first, and with time, we'll solve all remaining challenges of humanity.</blockquote>
 
-<!-- Introduction -->
-<p class="intro-text">{{ .Site.Params.intro | markdownify }}</p>
-
-<div class="spacer"></div>
-
-<!-- ClockBase Agent Highlight -->
-<div class="sidenote">highlight</div>
-
-<div class="clockbase-highlight">
-    <div class="clockbase-badge">AI-Driven Discovery</div>
-    <h3 class="clockbase-title">ClockBase Agent</h3>
-    <p class="clockbase-description">An autonomous AI system that mines large-scale molecular profiles to discover aging interventions. ClockBase Agent reanalyzed 43,602 intervention-control comparisons across multiple aging biomarkers, identifying 500+ interventions that significantly reduce biological age. Featured on <a href="https://www.mittrchina.com/news/detail/15539" target="_blank" rel="noopener">MIT Technology Review China</a>.</p>
-    <p class="clockbase-citation"><strong>Ying, K.</strong>, Tyshkovskiy, A., Moldakozhayev, A., ..., Wyss-Coray, T., &amp; Gladyshev, V. N. (2025). Autonomous AI Agents Discover Aging Interventions from Millions of Molecular Profiles. <em>bioRxiv</em>. <a href="https://doi.org/10.1101/2023.02.28.530532" target="_blank" rel="noopener">doi:10.1101/2023.02.28.530532</a></p>
-    <div class="clockbase-links">
-        <a href="https://clockbase.org" class="clockbase-link" target="_blank" rel="noopener">
-            Explore ClockBase →
-        </a>
-        <a href="https://www.biorxiv.org/content/10.1101/2023.02.28.530532v4.full" class="clockbase-link clockbase-link-paper" target="_blank" rel="noopener">
-            Read the Paper →
-        </a>
-    </div>
-</div>
-
-<div class="spacer"></div>
-
-<!-- Featured Publications Carousel -->
-<div class="sidenote">featured work</div>
-
-<div class="pub-carousel" role="region" tabindex="0" aria-label="Featured publications">
-    <div class="pub-carousel-track">
-        <!-- HealthFlux: medRxiv 2026 -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2026</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-healthflux.svg" alt="HealthFlux" loading="lazy">
-                </div>
-                <span class="pub-journal">medRxiv</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.64898/2026.09.19.26363460">A World Model Simulates the Latent Dynamics of Human Health</a></h3>
-                <p class="pub-authors">Z Wang, O Zhang, J Wang, Y Jiang, ZC Ma, ..., VN Gladyshev, T Wyss-Coray, <span class="highlight">K Ying</span></p>
-                <p class="pub-tldr">HealthFlux is a world model of human health built from 502,166 UK Biobank participants. In held-out participants it predicts 1,256 diseases and death over twenty years.</p>
-            </div>
+<!-- Featured work, newest first. Each title opens the paper; ClockBase Agent opens clockbase.org. -->
+<section class="home-section">
+<h2 class="sidenote">featured work</h2>
+<ol class="featured-work">
+    <li>
+        <time datetime="2026">2026</time>
+        <div>
+            <h3><a href="https://doi.org/10.64898/2026.09.19.26363460">A World Model Simulates the Latent Dynamics of Human Health</a></h3>
+            <p class="work-meta">Z Wang, O Zhang, J Wang, Y Jiang, ZC Ma, ..., VN Gladyshev, T Wyss-Coray, <strong>K Ying</strong> · <em>medRxiv</em></p>
+            <p>HealthFlux is a world model of human health built from 502,166 UK Biobank participants. In held-out participants it predicts 1,256 diseases and death over twenty years.</p>
         </div>
-        
-        <!-- Open Competition for Biomarkers: Nature Aging 2026 -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2026</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-competition.svg" alt="Biomarker Competition" loading="lazy">
-                </div>
-                <span class="pub-journal">Nature Aging</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s43587-026-01139-6">An Open Competition for Biomarkers of Aging</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, S Paulson, J Reinhard, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Organized a community-wide competition to benchmark aging biomarkers, establishing standardized evaluation protocols for biological age estimation methods.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2026">2026</time>
+        <div>
+            <h3><a href="https://doi.org/10.1038/s43587-026-01139-6">An Open Competition for Biomarkers of Aging</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, S Paulson, J Reinhard, ..., VN Gladyshev · <em>Nature Aging</em></p>
+            <p>Organized a community-wide competition to benchmark aging biomarkers, establishing standardized evaluation protocols for biological age estimation methods.</p>
         </div>
-        
-        <!-- Nature Aging 2025 -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2025</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-biolearn.svg" alt="Biomarkers Framework" loading="lazy">
-                </div>
-                <span class="pub-journal">Nature Aging</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s43587-025-00987-y">A Unified Framework for Systematic Curation and Evaluation of Aging Biomarkers</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, S Paulson, A Eames, A Tyshkovskiy, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Presents a comprehensive framework for systematically curating and evaluating aging biomarkers, addressing the challenge of standardizing biological age measurements.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2025">2025</time>
+        <div>
+            <h3><a href="https://clockbase.org">ClockBase Agent</a></h3>
+            <p class="work-meta"><strong>Ying, K.</strong>, Tyshkovskiy, A., Moldakozhayev, A., ..., Wyss-Coray, T., &amp; Gladyshev, V. N. (2025). Autonomous AI Agents Discover Aging Interventions from Millions of Molecular Profiles. <em>bioRxiv</em>. <a href="https://doi.org/10.1101/2023.02.28.530532">doi:10.1101/2023.02.28.530532</a></p>
+            <p>An autonomous AI system that mines large-scale molecular profiles to discover aging interventions. ClockBase Agent reanalyzed 43,602 intervention-control comparisons across multiple aging biomarkers, identifying 500+ interventions that significantly reduce biological age. Featured on <a href="https://www.mittrchina.com/news/detail/15539">MIT Technology Review China</a>.</p>
         </div>
-        
-        <!-- DamAge/AdaptAge -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2024</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-damage.svg" alt="DamAge AdaptAge" loading="lazy">
-                </div>
-                <span class="pub-journal">Nature Aging • Cover</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s43587-023-00557-0">Causality-Enriched Epigenetic Age Uncouples Damage and Adaptation</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, H Liu, AE Tarkhov, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Established a novel framework to introduce causal information into epigenetic clocks, creating DamAge and AdaptAge—clocks that track detrimental and adaptive methylation changes.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2025">2025</time>
+        <div>
+            <h3><a href="https://doi.org/10.1038/s43587-025-00987-y">A Unified Framework for Systematic Curation and Evaluation of Aging Biomarkers</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, S Paulson, A Eames, A Tyshkovskiy, ..., VN Gladyshev · <em>Nature Aging</em></p>
+            <p>Presents a comprehensive framework for systematically curating and evaluating aging biomarkers, addressing the challenge of standardizing biological age measurements.</p>
         </div>
-        
-        <!-- Causal Inference -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2024</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-causal.svg" alt="Causal Inference" loading="lazy">
-                </div>
-                <span class="pub-journal">Nature Reviews Genetics</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s41576-024-00799-7">Causal Inference for Epigenetic Ageing</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span></p>
-                <p class="pub-tldr">A perspective on applying causal inference methods to understand the relationship between epigenetic changes and the aging process.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2024">2024</time>
+        <div>
+            <h3><a href="https://doi.org/10.1038/s43587-023-00557-0">Causality-Enriched Epigenetic Age Uncouples Damage and Adaptation</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, H Liu, AE Tarkhov, ..., VN Gladyshev · <em>Nature Aging</em> · Cover</p>
+            <p>Established a novel framework to introduce causal information into epigenetic clocks, creating DamAge and AdaptAge—clocks that track detrimental and adaptive methylation changes.</p>
         </div>
-        
-        <!-- MethylGPT -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2024</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-methylgpt.svg" alt="MethylGPT" loading="lazy">
-                </div>
-                <span class="pub-journal">bioRxiv</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1101/2024.10.30.621013">MethylGPT: A Foundation Model for the DNA Methylome</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, J Song, H Cui, Y Zhang, ..., VN Gladyshev</p>
-                <p class="pub-tldr">One of the first foundation models for DNA methylation data, enabling transfer learning and improved predictions across diverse epigenetic tasks.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2024">2024</time>
+        <div>
+            <h3><a href="https://doi.org/10.1038/s41576-024-00799-7">Causal Inference for Epigenetic Ageing</a></h3>
+            <p class="work-meta"><strong>K Ying</strong> · <em>Nature Reviews Genetics</em></p>
+            <p>A perspective on applying causal inference methods to understand the relationship between epigenetic changes and the aging process.</p>
         </div>
-        
-        <!-- Centenarian Longevity Genes -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2024</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-centenarian.svg" alt="Centenarian Longevity Genes" loading="lazy">
-                </div>
-                <span class="pub-journal">Nature Communications</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s41467-024-52967-2">Depletion of Loss-of-function Germline Mutations in Centenarians Reveals Longevity Genes</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, JP Castro, AV Shindyapina, A Tyshkovskiy, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Analysis of centenarian genomes reveals depleted loss-of-function mutations in specific genes, identifying genetic variants that contribute to exceptional longevity.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2024">2024</time>
+        <div>
+            <h3><a href="https://doi.org/10.1101/2024.10.30.621013">MethylGPT: A Foundation Model for the DNA Methylome</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, J Song, H Cui, Y Zhang, ..., VN Gladyshev · <em>bioRxiv</em></p>
+            <p>One of the first foundation models for DNA methylation data, enabling transfer learning and improved predictions across diverse epigenetic tasks.</p>
         </div>
-        
-        <!-- High-dimensional Ageome -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2024</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-ageome.svg" alt="Ageome" loading="lazy">
-                </div>
-                <span class="pub-journal">bioRxiv</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1101/2024.09.17.613599">High-dimensional Ageome Representations of Biological Aging across Functional Modules</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, A Tyshkovskiy, Q Chen, E Latorre-Crespo, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Develops high-dimensional representations of biological aging that capture aging signatures across multiple functional modules including metabolomics, proteomics, and transcriptomics.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2024">2024</time>
+        <div>
+            <h3><a href="https://doi.org/10.1038/s41467-024-52967-2">Depletion of Loss-of-function Germline Mutations in Centenarians Reveals Longevity Genes</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, JP Castro, AV Shindyapina, A Tyshkovskiy, ..., VN Gladyshev · <em>Nature Communications</em></p>
+            <p>Analysis of centenarian genomes reveals depleted loss-of-function mutations in specific genes, identifying genetic variants that contribute to exceptional longevity.</p>
         </div>
-        
-        <!-- COVID-19 and Aging -->
-        <div class="pub-card">
-            <div class="pub-card-inner">
-                <span class="pub-year">2021</span>
-                <div class="pub-figure">
-                    <img src="/images/pub-covid.svg" alt="COVID-19 and Aging" loading="lazy">
-                </div>
-                <span class="pub-journal">Communications Medicine</span>
-                <h3 class="pub-title"><a href="https://doi.org/10.1038/s43856-021-00033-z">Genetic and Phenotypic Analysis of the Causal Relationship between Aging and COVID-19</a></h3>
-                <p class="pub-authors"><span class="highlight">K Ying</span>, R Zhai, TV Pyrkov, AV Shindyapina, ..., VN Gladyshev</p>
-                <p class="pub-tldr">Demonstrates that genetic variation associated with longer lifespan is linked to reduced COVID-19 risk, identifying key aging-related factors in disease susceptibility.</p>
-            </div>
+    </li>
+    <li>
+        <time datetime="2024">2024</time>
+        <div>
+            <h3><a href="https://doi.org/10.1101/2024.09.17.613599">High-dimensional Ageome Representations of Biological Aging across Functional Modules</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, A Tyshkovskiy, Q Chen, E Latorre-Crespo, ..., VN Gladyshev · <em>bioRxiv</em></p>
+            <p>Develops high-dimensional representations of biological aging that capture aging signatures across multiple functional modules including metabolomics, proteomics, and transcriptomics.</p>
         </div>
-    </div>
-    
-    <div class="pub-carousel-nav">
-        <button class="pub-nav-btn pub-nav-prev" aria-label="Previous publication">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-        </button>
-        <div class="pub-dots"></div>
-        <button class="pub-nav-btn pub-nav-next" aria-label="Next publication">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-        </button>
-    </div>
-</div>
+    </li>
+    <li>
+        <time datetime="2021">2021</time>
+        <div>
+            <h3><a href="https://doi.org/10.1038/s43856-021-00033-z">Genetic and Phenotypic Analysis of the Causal Relationship between Aging and COVID-19</a></h3>
+            <p class="work-meta"><strong>K Ying</strong>, R Zhai, TV Pyrkov, AV Shindyapina, ..., VN Gladyshev · <em>Communications Medicine</em></p>
+            <p>Demonstrates that genetic variation associated with longer lifespan is linked to reduced COVID-19 risk, identifying key aging-related factors in disease susceptibility.</p>
+        </div>
+    </li>
+</ol>
+</section>
 
-<p class="pub-all"><a href="/research/">View all publications →</a></p>
-
-<div class="spacer"></div>
-
-<!-- News Section -->
-<div class="sidenote" style="margin-top: 0.1rem;">news</div>
-
-<div class="news-container">
-{{ range .Site.Params.news }}
-    <div class="recent" data-category="{{ .category }}">
-      <div class="news-header">
-        <img class="news-icon" src="/images/icon-{{ .category }}.svg" alt="{{ .category }}" loading="lazy">
-        <span class="date">{{.date}}</span>
-      </div>
-      {{ if .url }}<a href="{{ .url }}">{{ .name | markdownify }}</a>{{ else }}<span class="news-text">{{ .name | markdownify }}</span>{{ end }}
-    </div>
-{{ end }}
-</div>
-
-<div class="spacer"></div>
-
-<!-- Social Links -->
-<div class="sidenote">socials</div>
-<div class="social-icons">
-    {{ if eq .Site.Params.iconsource "simple-icons" }}
-        {{ with .Site.Params.social }}
-            {{ range sort . "weight" }}
-                <a href="{{ .url }}" {{ .html_attributes | safeHTMLAttr }} aria-label="{{ .name }}">
-                    <img class="icon" height="28" width="28" src="{{ with .iconurl }}{{ . }}{{ else }}https://cdn.simpleicons.org/{{ .icon }}/666666{{ end }}"{{ with .iconurl }} style="filter:grayscale(1) brightness(.62)"{{ end }} alt="{{ .name }}"/>
-                </a>
-            {{ end }}
-        {{ end }}
-    {{ else if eq .Site.Params.iconsource "fontawesome" }}
-        {{ with .Site.Params.social }}
-            {{ range sort . "weight" }}
-                <a href="{{ .url }}" {{ .html_attributes | safeHTMLAttr }}>
-                    <i class="{{ .icon }}"></i>
-                </a>
-            {{ end }}
-        {{ end }}
-    {{ else }}
-        {{ with .Site.Params.social }}
-            {{ range sort . "weight" }}
-                <a href="{{ .url }}" {{ .html_attributes | safeHTMLAttr }}>
-                    <i data-feather="{{ .icon }}" style="margin-right: 0.5rem;"></i>
-                </a>
-            {{ end }}
-        {{ end }}
-    {{ end }}
-</div>
+<!-- News, newest first: the last twelve months, then the rest behind one control -->
+<section class="home-section">
+<h2 class="sidenote">news</h2>
+<ol class="news-list">
+{{- range first 12 .Site.Params.news }}{{ partial "news-item.html" . }}{{ end }}
+</ol>
+<details class="news-older">
+    <summary>Earlier news</summary>
+    <ol class="news-list">
+    {{- range after 12 .Site.Params.news }}{{ partial "news-item.html" . }}{{ end }}
+    </ol>
+</details>
+</section>
 {{ $portal := resources.Get "room-portal.js" | minify | fingerprint }}
 <script defer src="{{ $portal.RelPermalink }}"></script>
 {{ end }}
+
+{{- define "partials/news-item.html" }}
+    <li><time datetime="{{ .date }}">{{ .date }}</time><p>{{ if .url }}<a href="{{ .url }}">{{ .name | markdownify }}</a>{{ else }}{{ .name | markdownify }}{{ end }}</p></li>
+{{- end }}

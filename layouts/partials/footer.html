@@ -1,13 +1,14 @@
 <footer class="site-footer">
     <div class="footer-content">
+        {{- /* Every channel in one row: email, the lab's site, then the profiles in config.toml [[params.social]] by weight. */}}
         <div class="footer-links">
             <a href="mailto:keying@stanford.edu" class="footer-link">Email</a>
-            <span class="footer-divider">·</span>
-            <a href="https://scholar.google.com/citations?user=JS7AdkcAAAAJ" class="footer-link" target="_blank" rel="noopener">Scholar</a>
-            <span class="footer-divider">·</span>
-            <a href="https://twitter.com/kejunying" class="footer-link" target="_blank" rel="noopener">Twitter</a>
-            <span class="footer-divider">·</span>
-            <a href="https://github.com/albert-ying" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+            <span class="footer-divider" aria-hidden="true">·</span>
+            <a href="https://lab.kejunying.com" class="footer-link">Lab</a>
+            {{- range sort .Site.Params.social "weight" }}
+            <span class="footer-divider" aria-hidden="true">·</span>
+            <a href="{{ .url }}" class="footer-link" target="_blank" rel="noopener">{{ .label | default .name }}</a>
+            {{- end }}
         </div>
         <div class="footer-copyright">
             <span>© {{ now.Year }} Kejun Albert Ying</span>
