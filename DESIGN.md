@@ -1,0 +1,70 @@
+# Design record
+
+The `:root` block at the top of `assets/custom_style.css` is the site's one record of colour, type, space, radius and column. `body.dark-mode` redefines the colour tokens and nothing else; a selector that uses tokens has no dark twin. This file gives the source of every token and names the devices the site keeps on purpose. Change a value here and in the stylesheet in the same edit.
+
+Contrast ratios are WCAG ratios measured in Chrome against the page ground.
+
+## Identity
+
+Albert kept the text site's identity in the 30 November 2026 polish: 「文字版可以继承上个版本但是polish一点」. That covers the cream ground, Source Serif 4 for reading and the name, Inter for labels, the gold and bronze accent, the gold-ringed round portrait, and light mode as the default with a manual toggle. The palette values below come from `WEBSITE_GUIDE.md` (Color Palette), which recorded them before this file.
+
+## Colour
+
+| Token | Light | Dark | Role | Source |
+|---|---|---|---|---|
+| `--color-bg` | #faf8f5 | #141414 | page ground | WEBSITE_GUIDE.md, Background; kept by Albert on 30 Nov 2026 |
+| `--color-heading` | #1a1a1a | #f0ebe4 | the name (home and masthead) | the `h1` and masthead colours in custom_style.css before 16 Dec 2026 |
+| `--color-text` | #3a3a3a | #ece8e0 | body text, titles, section headings, current nav item | WEBSITE_GUIDE.md, Text |
+| `--color-text-muted` | #666 | #9a968f | dates, read times, labels, footer, inactive nav | existing token; 5.42:1 light, 6.26:1 dark |
+| `--color-gold` | #c9a959 | #c9a959 | marks without words: portrait ring, quote rule, hairlines | WEBSITE_GUIDE.md, Primary Gold; 2.13:1 on the ground, so never text in light mode |
+| `--color-bronze` | #8b7355 | #8b7355 | far end of the portrait ring's gradient | WEBSITE_GUIDE.md, Bronze |
+| `--link-bronze` | #7a6448 | = gold | accent words: links, journal names, labels that act, focus ring, current state | existing token (`.room-link`); 5.29:1 on #faf8f5 and 4.55:1 on the deepest tint #efe7d3; gold gives 8.16:1 on #141414 |
+| `--link-underline` | #7a6448 at 35% | gold at 40% | resting underline of prose links | `--link-bronze` at reduced alpha |
+| `--color-rule` | #3a3a3a at 14% | #ece8e0 at 14% | hairlines: footer rule, CV frame | `--color-text` at reduced alpha |
+
+Gold stays off text in light mode. A word that needs to read as accent uses `--link-bronze`, which resolves to gold in dark mode, where gold passes.
+
+## Type
+
+| Token | Value | Role | Source |
+|---|---|---|---|
+| `--font-serif` | Source Serif 4, then the metric-matched Georgia fallback | the name, body, item titles, quotes | Adobe Fonts kit jxt2fnp; kept by Albert on 30 Nov 2026 |
+| `--font-sans` | Inter, then system sans | page titles, section headings, labels, nav, dates, footer | Google Fonts; kept by Albert on 30 Nov 2026 |
+| `--text-xs` | 0.72rem | the one label size | the `.back-link` and `.portal-label` size before 16 Dec 2026 |
+| `--text-sm` | 0.85rem | small text, meta lines | existing step |
+| `--text-base` | 1rem | base step | existing step |
+| `--text-lg` | 1.15rem | quotes | the `.fancy-quote` size |
+| `--text-xl` | 1.35rem | in-page section headings | existing step, used by `#doc h2` |
+
+The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 1600 px to 480 px), so every rem value scales with it.
+
+## Space, radius and column
+
+| Token | Value | Role |
+|---|---|---|
+| `--space-1`, `--space-2`, `--space-4` | 1rem, 2rem, 4rem | within a group, between blocks, before a labelled section and the footer |
+| `--radius-sm` | 4px | inline marks, the focus ring, small controls, the CV frame |
+| `--radius` | 8px | the film, iframes, figures, the theme toggle, framed blocks |
+| `--radius-round` | 50% | the portrait, dots, round buttons |
+| `--col` | 42rem, 52rem from 1400 px, 60rem from 1600 px, 70rem from 1920 px | text column |
+| `--label-space` | 9rem | left margin that holds the hanging section labels above 1200 px |
+| `--gutter` | 1.5rem | page side margin at 1200 px and below |
+| `--measure` | 34em | reading line: Source Serif 4 averages 0.444em per character on the essay text, so 34em holds about 76 characters |
+
+The radius scale comes from the review of 16 Dec 2026, which counted 14 distinct radii and kept the three in use on the film, the toggle and the portrait.
+
+## Devices kept on purpose
+
+- The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint WebGL2 gate that hides it where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.
+- The gold-ringed round portrait. The ring is the one gold mark at the top of the page.
+- The quote rule: a gold left rule beside the Wigner quote and the aging motto.
+- The hanging section labels in the left margin above 1200 px, and the month labels on Talks, which carry dates.
+- The introduction film under the lab announcement: click to play, the Muybridge poster, the 中文字幕 switch that keeps the playback position, and the Sources link.
+- Light mode by default with the toggle.
+
+## Checker exceptions
+
+These lines excuse findings of `check_web_style.py`; each names its source.
+
+- allow: warm-paper -- cream ground #faf8f5 kept by Albert, 30 Nov 2026 「文字版可以继承上个版本但是polish一点」
+- allow: default-font -- Inter for labels and headings kept by Albert, 30 Nov 2026 「文字版可以继承上个版本但是polish一点」

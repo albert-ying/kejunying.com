@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
     {{- partial "head.html" . -}}
-    <body>
+    {{- /* A class per page for page-scoped rules: the section, or the bundle name for root pages (research, talks, cv). */ -}}
+    {{- $page := .Section }}
+    {{- if .IsHome }}{{ $page = "home" }}{{ else if not $page }}{{ with .File }}{{ $page = .ContentBaseName }}{{ else }}{{ $page = $.Kind }}{{ end }}{{ end }}
+    <body class="page-{{ $page | urlize }}">
         <script>try{if(localStorage.getItem('darkMode')==='true')document.body.classList.add('dark-mode')}catch(e){}</script>
         <a href="#content" class="skip-link">Skip to content</a>
         {{- partial "header.html" . -}}

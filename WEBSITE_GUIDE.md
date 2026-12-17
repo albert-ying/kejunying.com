@@ -40,20 +40,13 @@ kejunying.com/
 ### `assets/custom_style.css`
 Primary stylesheet containing:
 - CSS custom properties (colors, fonts, spacing)
-- Typography system using Inter font
+- Typography: Source Serif 4 for reading, Inter for labels and headings
 - Publications carousel styles
 - Sidenote/section label styles
 - Dark mode support
 - Responsive breakpoints
 
-**CSS Variables** (defined at `:root`):
-```css
---font-sans: 'Inter', -apple-system, ...
---color-gold: #c9a959
---color-bronze: #8b7355
---color-text: #3a3a3a
---text-xs through --text-3xl: Font sizes
-```
+**Tokens**: the `:root` block at the top of the stylesheet is the site's one record of colour, type, space, radius and column. `body.dark-mode` redefines the colour tokens only. `DESIGN.md` at the repo root lists every token with its source.
 
 ### `static/animations.js`
 JavaScript functionality:
@@ -166,8 +159,7 @@ Edit `content/talks/index.md`:
 - **Accent Blue**: #51a1c4 (for AdaptAge)
 
 ### Typography
-- **Body**: Inter, system fonts fallback
-- **Serif** (quotes): source-serif-4
+- **Body**: Source Serif 4; labels and headings: Inter
 - **Weights**: 400 (normal), 500 (medium), 600 (semibold), 700 (bold)
 - **Letter spacing**: -0.02em for headings
 
