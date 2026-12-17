@@ -1,6 +1,6 @@
 ---
 title: Research
-description: Research
+description: Selected publications and software by Kejun Ying in AI for biology and aging.
 engine: knitr
 hidetopnav: true
 ---

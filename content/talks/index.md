@@ -1,6 +1,6 @@
 ---
 title: Talks
-description: Talks
+description: Talks by Kejun Ying, listed by year, with video where a recording exists.
 engine: knitr
 hidetopnav: true
 ---

@@ -1,6 +1,6 @@
 ---
 title: Contact & About
-description: Contact information and biography
+description: Biography and contact details of Kejun Ying.
 hidetopnav: true
 ---
 

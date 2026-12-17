@@ -1,6 +1,6 @@
 ---
 title: Poetry
-description: Poetry
+description: Poems in Chinese by Kejun Ying.
 hidetopnav: true
 ---
 

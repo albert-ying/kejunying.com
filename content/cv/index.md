@@ -1,6 +1,6 @@
 ---
 title: Curriculum Vitae
-description: Curriculum Vitae
+description: Curriculum vitae of Kejun Ying, with a PDF to download.
 hidetopnav: true
 ---
 

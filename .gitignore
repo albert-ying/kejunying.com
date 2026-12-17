@@ -16,3 +16,6 @@ content/cv/Ying_cv_.qmd
 content/cv/*cv_cn*
 content/cv/peer-reviewed.bib
 public/cv/latex-nihbiosketch/
+
+# Hugo's processed-image cache; CI builds it fresh
+/resources/
