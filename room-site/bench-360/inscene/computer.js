@@ -204,7 +204,7 @@ const u=new URL(browser.url),frame=frameAllowed(u)&&!browser.card;return '<div i
   // The shader dims these glyphs as the interactive phosphor fades in.
   if(forceSummary26c||!visible&&room.state.view==='home'){
    // round44-tenure: the role takes two rows set close together, at the 60 px the one-row role had.
-   const rows=['Kejun Albert Ying 应可钧','Incoming tenure-track','assistant professor','AI for biology and aging','Lab opens January 2027'];
+   const rows=['Kejun Albert Ying 应可钧','Incoming tenure-track','assistant professor','AI for biology and aging','Lab opens March 2027'];
    c.fillStyle='#719d85';
    const sx=.82, width=856;
    let size=60;
