@@ -2,6 +2,6 @@
 <h1 class="page-title">{{ .Title }}</h1>
 {{ range .Pages.ByPublishDate.Reverse }}
     <div class="sidenote">{{ if .Date }}{{ .Date.Format "Jan 2006" }}{{ else }}no date{{ end }}</div>
-    <h3 class="list"><a class="title" href="{{ .Permalink }}">{{ .Title | markdownify }}</a></h3>
+    <h2 class="list"><a class="title" href="{{ .Permalink }}">{{ .Title | markdownify }}</a></h2>
 {{ end }}
 {{ end }}

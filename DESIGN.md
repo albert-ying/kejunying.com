@@ -44,7 +44,7 @@ Two faces and no others. Inter is requested at 500, 600 and 700; Source Serif 4 
 
 One label style, in `.menu-item`, `.room-link`, `.sidenote`, `.intro-film figcaption`, `.back-link`, `.footer-link` and the "Earlier news" control (`.news-older > summary`): Inter 600 at `--text-xs` with a 12px floor for phones, 0.08em tracking, upper case. Nothing else is set in capitals: journal names, tags, dates and the copyright read as written.
 
-The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.84%, ascent-override 102.74%, descent-override 32.33% and line-gap-override 0%. The values come from measuring both faces on the essay text (average advance 0.444em, Hxg ascent and descent at 1000px), so the page keeps its line breaks when the kit arrives: the throttled layout shift on Research fell from 0.106 to 0.
+The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.3%, ascent-override 102.74%, descent-override 32.33% and line-gap-override 0% for weights up to 500, and local Georgia Bold at size-adjust 87.8% with the same overrides for 600 and above (Georgia Bold runs 13.9% wider than Source Serif 4 Bold on the home and About bold runs). The values come from measuring both faces on the essay, About and home text (nowrap widths within 0.3%; Hxg ascent and descent at 1000px), so the page keeps its line breaks when the kit arrives: the throttled layout shift (Slow 4G, 390 px) is 0 on Research and About and 0.0025 on the essay. On home one line break in the 22-line introduction still moves, for a shift of 0.061.
 
 ## Space, radius and column
 
@@ -92,7 +92,7 @@ The footer is one row on every page: Email, Lab, then the profiles in `config.to
 
 ## Reading pages
 
-Paragraphs and headings use the reading measure. Figures and tables keep the full column. The essay description precedes a muted date and read time on one line.
+Paragraphs and headings use the reading measure. Figures and tables keep the full column. The essay description precedes a muted byline of author, date and read time on one line.
 
 Blog figures reserve their image dimensions and use responsive WebP derivatives. The first figure loads eagerly. Original URLs remain available. The lossless variants in `assets/blog-lossless` come from the corresponding originals in `static/blog`, resized with ImageMagick at 1000 and 2000 pixels capped at the source width, with `-strip -define webp:lossless=true -quality 90`. The 2× crops showed compression around fine lines, text and coloured marks in those images.
 
@@ -109,6 +109,10 @@ Blog tags link to their post lists. The Tags index pairs names with post counts.
 ## Link previews
 
 A shared link shows one 1200x630 JPEG under 150 KB. The site card (`static/images/share-card.jpg`) is the home hero in miniature: the round portrait with its gold-to-bronze ring above the name in Source Serif 4 Bold, on the cream ground, stacked so that a square crop still holds the whole face. The portrait is the hero's own crop of `content/about/avatar.jpg`. Each essay's card (`static/blog/<slug>/share.jpg`, set as its `thumbnail`) is the essay's opening figure, fitted whole with its edge colour stretched into the margin, so no figure is cut. Pages without a thumbnail take the site card. The home description is Albert's two sentences from About; every other page states what it holds in one plain sentence.
+
+## Lists, tables and bylines
+
+Lists in essays and the film credits use the browser's own disc and number markers in `--color-text-muted`, hanging outside the text, so a wrapped line starts under the words. Talks keep one gap between talks (1.25 `--space-1`) and half of it between a talk and its own player. Every Markdown table sits in a `.table-scroll` box that scrolls sideways on a phone and takes keyboard focus. An essay byline is one line: the author as written in the post, the date and the reading time, all at the byline's size. On touch screens the back link and the masthead name are 44px tall and tags and the film links at least 24px.
 
 ## Devices kept on purpose
 

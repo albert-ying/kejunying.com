@@ -1,5 +1,5 @@
 <a class="talk-player {{ .class }}" href="{{ .url }}" data-embed="{{ .embed }}" aria-label="Play: {{ .title }}">
-    <img src="{{ .poster }}" alt="" loading="lazy" width="{{ .width }}" height="{{ .height }}">
+    <img src="{{ .poster }}" alt="" loading="{{ .loading | default "lazy" }}" width="{{ .width }}" height="{{ .height }}">
     <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48">
         <circle cx="24" cy="24" r="24"/>
         <path d="m19 14 16 10-16 10z"/>

@@ -6,12 +6,12 @@ hidetopnav: true
 ---
 
 <figure class="intro-film">
-<video controls preload="none" playsinline poster="/film/intro-film-v10-poster.jpg?v=20261216" width="960" height="720">
+<video controls preload="none" playsinline aria-label="Introduction film" poster="/film/intro-film-v10-poster.jpg?v=20261216" width="960" height="720">
 <source src="/film/intro-film-v10.mp4?v=20261216" type="video/mp4">
 </video>
 <figcaption><a href="/film/intro-film-v10-zh.mp4?v=20261216" lang="zh-Hans" data-film-captions="English captions">中文字幕</a></figcaption>
 </figure>
-<script src="/film/intro-film-captions.js?v=20261216" defer></script>
+<script src="/film/intro-film-captions.js?v=20261217" defer></script>
 
 ## Sources
 

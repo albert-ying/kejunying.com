@@ -14,6 +14,10 @@
     var langs = [link.getAttribute('lang') || '', 'en'];
     var shown = 0;
     link.setAttribute('role', 'button');
+    // A button answers Space as well as Enter.
+    link.addEventListener('keydown', function (event) {
+      if (event.key === ' ') { event.preventDefault(); link.click(); }
+    });
     link.addEventListener('click', function (event) {
       event.preventDefault();
       var at = video.currentTime;

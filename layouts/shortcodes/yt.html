@@ -1,7 +1,10 @@
 {{- $id := .Get 0 -}}
+{{- /* The first poster on the page sits in the first screen, so it loads at once. */ -}}
+{{- $first := not (.Page.Store.Get "talkPosterSeen") -}}
+{{- .Page.Store.Set "talkPosterSeen" true -}}
 {{- partial "talk-player.html" (dict
     "class" "yt"
     "url" (printf "https://www.youtube.com/watch?v=%s" $id)
     "embed" (printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1" $id)
     "poster" (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id)
-    "width" 480 "height" 360 "title" (.Get 1)) -}}
+    "width" 480 "height" 360 "title" (.Get 1) "loading" (cond $first "eager" "lazy")) -}}

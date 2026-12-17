@@ -6,7 +6,7 @@
 {{ with .Params.description }}<p class="standfirst">{{ . | markdownify }}</p>{{ end }}
 <div id="doc" class="prose">
     {{ if and .Params.date (ne .Params.showdate false) }}
-    <p class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ math.Round (div (countwords .Content) 200.0) }} min read</p>
+    <p class="byline">{{ with .Params.author }}{{ . }} · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ math.Round (div (countwords .Content) 200.0) }} min read</p>
     {{ end }}
 
 {{ .Content }}

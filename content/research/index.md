@@ -6,6 +6,8 @@ hidetopnav: true
 ---
 
 
+Selection of publications. For a full list see my [Google Scholar profile](https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en)
+
 ## **Software**
 
 ### [AgingAgentBench](https://albert-ying.github.io/AgingAgentBench/)
@@ -26,7 +28,6 @@ An open-source library for biomarkers of aging. [GitHub](https://github.com/bio-
 ### [ClockBase](https://clockbase.org)
 A comprehensive database of biological age measurements across public molecular datasets. [GitHub](https://github.com/Gladyshev-Lab/clockbase)
 
-Selection of publications. For a full list see my [Google Scholar profile](https://scholar.google.com/citations?user=JS7AdkcAAAAJ&hl=en)
 
 ## **2026**
 

@@ -84,7 +84,18 @@ h1, h2, h3, h4, h5, h6 {
 @font-face {
   font-family: 'Source Serif Fallback';
   src: local('Georgia');
-  size-adjust: 100.84%;
+  size-adjust: 100.3%;
+  ascent-override: 102.74%;
+  descent-override: 32.33%;
+  line-gap-override: 0%;
+  font-weight: 100 500;
+}
+
+@font-face {
+  font-family: 'Source Serif Fallback';
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  font-weight: 600 900;
+  size-adjust: 87.8%;
   ascent-override: 102.74%;
   descent-override: 32.33%;
   line-gap-override: 0%;
@@ -1053,8 +1064,19 @@ main#content h3 {
 
 .page-talks #doc li {
   padding: 0;
-  margin: 0 0 calc(var(--space-1) / 4);
+  margin: 0;
   list-style: none;
+}
+
+/* One gap between talks, and half of it between a talk and the player that belongs to it,
+   so each poster reads with its own title and not with the next one. */
+.page-talks #doc > ul > li {
+  margin-bottom: calc(1.25 * var(--space-1));
+}
+
+.page-talks #doc > ul > li:has(+ li > .talk-player),
+.page-talks #doc > ul > li:has(+ li > .talk-embed) {
+  margin-bottom: calc(var(--space-1) / 2);
 }
 
 .page-talks #doc li > p {
@@ -1083,7 +1105,7 @@ main#content h3 {
   border: 0;
   border-radius: var(--radius);
   padding: 0;
-  margin: calc(var(--space-1) / 2) 0 var(--space-1);
+  margin: 0;
 }
 
 @media (max-width: 600px) {
@@ -1575,6 +1597,20 @@ body.dark-mode .blog-share-link:hover {
   margin: calc(var(--space-1) / 4) 0 calc(0.35 * var(--space-1));
 }
 
+/* The post titles on Blog and the tag pages are h2 under the page h1, set at the size they had as h3. */
+h2.blog-list-title,
+h2.list {
+  font-size: 1.17em;
+  line-height: 1.7;
+}
+
+@media all and (max-width: 1200px) {
+  h2.blog-list-title,
+  h2.list {
+    font-size: 1.2rem;
+  }
+}
+
 .blog-list-title a {
   opacity: 1;
   padding: 0;
@@ -1582,7 +1618,7 @@ body.dark-mode .blog-share-link:hover {
 
 /* Item titles (posts, tags) are set in the reading face, like the paper titles on Research */
 .blog-list-title,
-h3.list {
+.list {
   font-family: var(--font-serif);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -1592,12 +1628,12 @@ h3.list {
    Padding instead of margin keeps the first item from collapsing into the
    title's margin, so every date has the same offset. */
 @media all and (min-width: 1201px) {
-  main#content h3.list {
+  main#content .list {
     margin-top: 0;
     padding-top: 0.5rem;
   }
 
-  main#content > .sidenote:has(+ h3.list) {
+  main#content > .sidenote:has(+ .list) {
     margin-top: 1.06rem;
   }
 }
@@ -1912,14 +1948,8 @@ main#content .annotation {
   min-width: 0;
 }
 
-/* Wide data tables in posts scroll inside their own box on narrow screens */
-@media all and (max-width: 700px) {
-  #doc table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-}
+/* Wide data tables in posts scroll inside their own box on narrow screens: see .table-scroll,
+   the wrapper the table render hook puts around every table. */
 
 /* Phone: compact nav card */
 @media all and (max-width: 600px) {
@@ -2476,5 +2506,88 @@ body.dark-mode #doc .film-sources ul li:hover {
 @media print {
   .room-frame {
     display: none;
+  }
+}
+
+/* The date inside a byline keeps the byline's size; the phone label size is for dates that stand alone. */
+.byline time {
+  font-size: inherit;
+}
+
+/* ==================== READING LISTS ==================== */
+/* Lists in essays and the film credits use the browser's own markers, which hang outside the text,
+   so a wrapped line lines up with the words and not with the marker. The theme's floated
+   "-" and counter markers wrapped under the marker once the reading line narrowed. */
+.prose ul,
+.prose ol,
+#doc .film-sources ul {
+  padding-left: 1.4em;
+}
+
+.prose ul > li,
+#doc .film-sources ul > li {
+  list-style: disc outside;
+}
+
+.prose ol > li {
+  list-style: decimal outside;
+}
+
+.prose li::before,
+#doc .film-sources li::before {
+  content: none;
+}
+
+.prose li::marker,
+#doc .film-sources li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose li > p {
+  margin-left: 0;
+}
+
+/* Tables scroll inside their own box, which the keyboard can reach. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.5rem;
+}
+
+.table-scroll > table {
+  margin: 0;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--link-bronze);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Touch screens: small standalone links get a target of at least 24px, and the back link,
+   the masthead name and the room link stand at the 44px of the menu items. */
+@media (pointer: coarse) {
+  .back-link a,
+  a.masthead-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .blog-list-tag,
+  .blog-tag,
+  .intro-film figcaption a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+  }
+}
+
+@media print {
+  a,
+  a[href^="http"]::after {
+    overflow-wrap: anywhere;
   }
 }
