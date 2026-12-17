@@ -38,6 +38,12 @@ Gold stays off text in light mode. A word that needs to read as accent uses `--l
 
 The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 1600 px to 480 px), so every rem value scales with it.
 
+Two faces and no others. Inter is requested at 500, 600 and 700; Source Serif 4 comes from the Adobe kit at 400, 600 and 700 with italics. The code kit (uwd7war) loads only on pages with code. Text that needs a glyph neither face has (the Chinese name, Cyrillic in the film credits, an emoji) falls back to the system face for that glyph.
+
+One label style, in `.menu-item`, `.room-link`, `.sidenote`, `.intro-film figcaption`, `.back-link` and `.footer-link`: Inter 600 at `--text-xs` with a 12px floor for phones, 0.08em tracking, upper case. Nothing else is set in capitals: journal names, tags, dates and the copyright read as written.
+
+The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.84%, ascent-override 102.74%, descent-override 32.33% and line-gap-override 0%. The values come from measuring both faces on the essay text (average advance 0.444em, Hxg ascent and descent at 1000px), so the page keeps its line breaks when the kit arrives: the throttled layout shift on Research fell from 0.106 to 0.
+
 ## Space, radius and column
 
 | Token | Value | Role |

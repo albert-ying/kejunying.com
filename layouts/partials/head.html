@@ -18,18 +18,16 @@
     <!-- Preconnect to external domains for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://d1bxh8uas1mnw7.cloudfront.net" crossorigin>
     
     <!-- DNS prefetch for secondary resources -->
-    <link rel="dns-prefetch" href="https://fonts.cdnfonts.com">
     <link rel="dns-prefetch" href="https://use.typekit.net">
     
     <!-- Preload critical Inter font -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"></noscript>
 
     {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
     <meta name="description" content="{{ if .IsPage }}{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}{{ else }}{{ .Site.Params.description }}{{ end }}">
@@ -63,10 +61,6 @@
 
     <link rel="preload" href="https://use.typekit.net/jxt2fnp.css" as="style" onload="this.onload=null;this.rel='stylesheet'"> <!-- Source Serif 4-->
     <noscript><link rel="stylesheet" href="https://use.typekit.net/jxt2fnp.css"></noscript>
-    <link rel="preload" href="https://use.typekit.net/uwd7war.css" as="style" onload="this.onload=null;this.rel='stylesheet'"> <!-- Source Code -->
-    <noscript><link rel="stylesheet" href="https://use.typekit.net/uwd7war.css"></noscript>
-    <link rel="preload" href="https://fonts.cdnfonts.com/css/cooper-hewitt" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.cdnfonts.com/css/cooper-hewitt"></noscript>
 
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     {{ with .Site.Params.favicon }}

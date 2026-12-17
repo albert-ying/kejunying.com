@@ -70,6 +70,42 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
+/* Georgia scaled to Source Serif 4's advance and line metrics, so text set before the
+   Adobe kit arrives keeps its line breaks when the face swaps in (values in DESIGN.md). */
+@font-face {
+  font-family: 'Source Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 100.84%;
+  ascent-override: 102.74%;
+  descent-override: 32.33%;
+  line-gap-override: 0%;
+}
+
+/* The theme sets these in Cooper Hewitt, which the site no longer loads. */
+th,
+.os,
+a.internal {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* ==================== LABELS ==================== */
+/* One label style: the menu, the room link, section and month labels, the film
+   controls, the back link and the footer links. */
+.menu-item,
+.room-link,
+.sidenote,
+#doc .sidenote,
+.intro-film figcaption,
+.back-link,
+.footer-link {
+  font-family: var(--font-sans);
+  font-size: max(var(--text-xs), 12px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* ==================== FONT LOADING OPTIMIZATION ==================== */
 /* Ensure text remains visible during webfont load */
 html {
@@ -358,7 +394,7 @@ body.dark-mode .job-market-banner:hover {
 
 .job-market-banner .banner-title {
   font-family: var(--font-sans);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.9rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -530,11 +566,6 @@ body.dark-mode .aging-highlight {
 
 /* ==================== SECTION LABELS ==================== */
 .sidenote {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   margin-bottom: 0.75rem;
   margin-left: -6rem;
   line-height: 1.35;
@@ -698,8 +729,6 @@ body.dark-mode .recent:hover::before {
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   padding: 0.3rem 0.55rem;
   background: rgba(201, 169, 89, 0.1);
@@ -825,12 +854,7 @@ body.dark-mode .social-icons a:hover img.icon {
 .menu-item {
   display: flex;
   align-items: center;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   text-decoration: none;
   padding: 0.5rem var(--item-pad);
@@ -1374,7 +1398,7 @@ body.dark-mode blockquote:not(.fancy-quote) {
   border-radius: 0 0 var(--radius) var(--radius);
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   z-index: 10000;
@@ -1442,11 +1466,6 @@ strong, b {
 
 /* Month labels in talks page */
 .sidenote:not(:has(img)):not(:has(.altmetric-embed)) {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 
@@ -1607,8 +1626,6 @@ body.dark-mode .pub-figure {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--link-bronze);
   background: rgba(201, 169, 89, 0.15);
   padding: 0.25rem 0.75rem;
@@ -2259,8 +2276,6 @@ body.dark-mode #doc img {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--link-bronze);
   background: rgba(201, 169, 89, 0.1);
   padding: 0.3rem 0.7rem;
@@ -2299,8 +2314,6 @@ body.dark-mode .blog-tag:hover {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   opacity: 1;
 }
@@ -2355,8 +2368,6 @@ body.dark-mode .blog-share-link:hover {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   opacity: 1;
 }
@@ -2371,6 +2382,14 @@ body.dark-mode .blog-share-link:hover {
 
 .blog-list-title {
   margin-bottom: 0.35rem;
+}
+
+/* Item titles (posts, tags) are set in the reading face, like the paper titles on Research */
+.blog-list-title,
+h3.list {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .blog-list-description {
@@ -2390,10 +2409,8 @@ body.dark-mode .blog-share-link:hover {
 
 .blog-list-tag {
   font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   opacity: 1;
 }
@@ -2516,11 +2533,6 @@ a.masthead-name:hover {
 
 /* ==================== ENTER THE ROOM ==================== */
 .room-link {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--link-bronze);
   text-decoration: none;
   white-space: nowrap;
@@ -2654,11 +2666,6 @@ a.masthead-name:hover {
 /* Blog post: back link in the text flow */
 .back-link {
   margin: 0 0 1.25rem 0;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .back-link a {
@@ -2692,8 +2699,11 @@ main#content .poem-container {
 }
 
 main#content .ai-note {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--link-bronze);
-  font-weight: 711; /* Cooper Hewitt Bold as served by cdnfonts (faces numbered 701-714) */
 }
 
 /* No theme link marker after the Altmetric donuts */
@@ -2776,11 +2786,6 @@ main#content .annotation {
 }
 
 .footer-link {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   text-decoration: none;
   padding: 0.25rem 0.5rem;
@@ -3214,11 +3219,6 @@ html.room-open body {
   display: flex;
   justify-content: space-between;
   margin: 0.6rem 0 0;
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .intro-film figcaption a {
   color: var(--link-bronze);

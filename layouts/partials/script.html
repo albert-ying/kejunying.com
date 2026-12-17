@@ -1,7 +1,8 @@
 {{- /* Overrides themes/typography/layouts/partials/script.html: load the code and math libraries only on pages that use them. */ -}}
 {{- $raw := .RawContent -}}
 {{- if or .Params.code (in $raw "```") (in $raw "<pre") }}
-<!-- Syntax highlighting -->
+<!-- Syntax highlighting, and Source Code Pro (Adobe kit uwd7war) for code -->
+<link rel="stylesheet" href="https://use.typekit.net/uwd7war.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/styles/{{ .Site.Params.highlightstyle | default "foundation" }}.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js"></script>
 <script>
