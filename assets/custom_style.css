@@ -1101,7 +1101,7 @@ main#content h3 {
   }
 }
 
-.talk-player {
+#doc .talk-player {
   position: relative;
   overflow: hidden;
   background: var(--color-rule);
