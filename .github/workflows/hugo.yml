@@ -37,6 +37,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history, so enableGitInfo gives each page the date of its own last commit.
+          fetch-depth: 0
       - name: Install Hugo extended
         run: |
           tarball="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"

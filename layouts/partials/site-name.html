@@ -1,0 +1,8 @@
+{{- /* The site name with its Chinese part tagged zh-Hans, so screen readers switch voice for it.
+       site.Title stays plain for <title> and the meta tags. */ -}}
+{{- $zh := site.Params.titleZh -}}
+{{- if and $zh (hasPrefix site.Title $zh) -}}
+<span lang="zh-Hans">{{ $zh }}</span>{{ strings.TrimPrefix $zh site.Title }}
+{{- else -}}
+{{ site.Title }}
+{{- end -}}

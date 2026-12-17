@@ -6,7 +6,7 @@
         <a href="/about/" class="avatar-container" aria-label="Learn more about me">
             <img src="{{ "images/avatar-280.jpg" | relURL }}" alt="Kejun Albert Ying" loading="eager" fetchpriority="high" decoding="async" width="140" height="140">
         </a>
-        <h1 class="title">{{ .Title | markdownify }}</h1>
+        <h1 class="title">{{ partial "site-name.html" . }}</h1>
     </div>
 
     <a class="room-portal" href="/room/" data-frames="/images/room-portal-01.webp /images/room-portal-02.webp /images/room-portal-03.webp /images/room-portal-04.webp /images/room-portal-05.webp">

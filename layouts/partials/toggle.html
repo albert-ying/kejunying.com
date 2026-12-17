@@ -1,5 +1,5 @@
 <div class="theme-toggle-wrapper">
-  <button class="theme-toggle" aria-label="Switch between Dark and Light mode" title="Toggle theme (Ctrl+Shift+D)">
+  <button class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Toggle theme (Ctrl+Shift+D)">
     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -28,6 +28,17 @@
       try { localStorage.setItem('darkMode', isDark ? 'true' : 'false'); } catch (e) {}
     }
 
+    // The pressed state and the browser bar follow the mode; the bar takes the page ground (--color-bg).
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync(isDark) {
+      toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      if (meta) {
+        var ground = getComputedStyle(body).getPropertyValue('--color-bg').trim();
+        meta.content = ground || (isDark ? '#141414' : '#faf8f5');
+      }
+    }
+    sync(body.classList.contains('dark-mode'));
+
     // aria-live region for screen reader announcements
     var srAnnounce = document.createElement('div');
     srAnnounce.setAttribute('aria-live', 'polite');
@@ -45,6 +56,7 @@
       body.classList.toggle('dark-mode');
       var isDark = body.classList.contains('dark-mode');
       save(isDark);
+      sync(isDark);
       announceThemeChange(isDark);
     });
 

@@ -16,7 +16,7 @@
 {{ else }}
 <header id="nav-border" class="container site-header">
     <div class="masthead">
-        <a class="masthead-name" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+        <a class="masthead-name" href="{{ "" | relURL }}">{{ partial "site-name.html" . }}</a>
         {{ partial "toggle.html" . }}
     </div>
     <nav class="nav-outer" aria-label="Main">

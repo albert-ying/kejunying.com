@@ -80,7 +80,7 @@ The ground is the flat cream token with no grain. The feTurbulence grain it repl
 - The quote rule: a gold left rule beside the Wigner quote and the aging motto.
 - The hanging section labels in the left margin above 1200 px, and the month labels on Talks, which carry dates.
 - The introduction film under the lab announcement: click to play, the Muybridge poster, the 中文字幕 switch that keeps the playback position, and the Sources link.
-- Light mode by default with the toggle.
+- Light mode by default with the toggle. The browser bar takes the page ground (`--color-bg`) and follows the toggle; the toggle reports its state with aria-pressed.
 
 ## Checker exceptions
 

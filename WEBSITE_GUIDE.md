@@ -54,7 +54,7 @@ JavaScript functionality:
 - Back-to-top button
 
 ### `layouts/partials/header.html`
-The main navigation on every page, before `<main>`: on the home page the menu row ended by the theme toggle; on inner pages the name, the toggle, the menu and "Enter the room". The menu order comes from the `[menu]` weights in `config.toml`.
+The main navigation on every page, before `<main>`: on the home page the menu row ended by the theme toggle; on inner pages the name, the toggle, the menu and "Enter the room". The menu order comes from the `[menu]` weights in `config.toml`. The name, here and in the home hero, renders through `layouts/partials/site-name.html`, which tags the Chinese part (`titleZh` in `config.toml`) as `zh-Hans`; keep `titleZh` equal to the start of `title`.
 
 ### `layouts/index.html`
 Homepage template containing:
