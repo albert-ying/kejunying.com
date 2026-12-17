@@ -6,8 +6,17 @@
 {{- with $image -}}
     {{- $width := math.Min 1000 .Width | int -}}
     {{- $wideWidth := math.Min 2000 .Width | int -}}
-    {{- $image1x := .Resize (printf "%dx webp q85" $width) -}}
-    {{- $image2x := .Resize (printf "%dx webp q85" $wideWidth) -}}
+    {{- $dir := path.Dir (strings.TrimPrefix "/blog/" $destination) -}}
+    {{- $stem := strings.TrimSuffix (path.Ext $destination) (path.Base $destination) -}}
+    {{- $lossless := printf "blog-lossless/%s/%s" $dir $stem -}}
+    {{- $image1x := resources.Get (printf "%s-%d.webp" $lossless $width) -}}
+    {{- $image2x := resources.Get (printf "%s-%d.webp" $lossless $wideWidth) -}}
+    {{- if not $image1x -}}
+        {{- $image1x = .Resize (printf "%dx webp q85" $width) -}}
+    {{- end -}}
+    {{- if not $image2x -}}
+        {{- $image2x = .Resize (printf "%dx webp q85" $wideWidth) -}}
+    {{- end -}}
     <img src="{{ $image1x.RelPermalink }}"
          srcset="{{ $image1x.RelPermalink }} {{ $width }}w{{ if gt $wideWidth $width }}, {{ $image2x.RelPermalink }} {{ $wideWidth }}w{{ end }}"
          sizes="(max-width: 800px) 100vw, 1000px"

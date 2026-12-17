@@ -94,7 +94,7 @@ The footer is one row on every page: Email, Lab, then the profiles in `config.to
 
 Paragraphs and headings use the reading measure. Figures and tables keep the full column. The essay description precedes a muted date and read time on one line.
 
-Blog figures reserve their image dimensions and use responsive WebP derivatives. The first figure loads eagerly. Original URLs remain available.
+Blog figures reserve their image dimensions and use responsive WebP derivatives. The first figure loads eagerly. Original URLs remain available. The lossless variants in `assets/blog-lossless` come from the corresponding originals in `static/blog`, resized with ImageMagick at 1000 and 2000 pixels capped at the source width, with `-strip -define webp:lossless=true -quality 90`. The 2× crops showed compression around fine lines, text and coloured marks in those images.
 
 Research uses unframed Altmetric badges and leaves out hidden badges. At tablet and phone widths the badges float beside the paper and the month labels sit in the list without frames.
 
