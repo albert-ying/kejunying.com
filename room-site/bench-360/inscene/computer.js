@@ -203,16 +203,17 @@ const u=new URL(browser.url),frame=frameAllowed(u)&&!browser.card;return '<div i
   function paintRest(forceSummary26c=false,entryShade=null){if(!restReady&&entryShade===null)return;if(!api.texture||!forceSummary26c&&visible)return;const v=api.texture(),c=v.ctx;c.fillStyle=BG;c.fillRect(0,0,W,H);c.fillStyle=INK;
   // The shader dims these glyphs as the interactive phosphor fades in.
   if(forceSummary26c||!visible&&room.state.view==='home'){
-   const rows=['Kejun Albert Ying 应可钧','Incoming assistant professor','AI for biology and aging','Lab opens January 2027'];
+   // round44-tenure: the role takes two rows set close together, at the 60 px the one-row role had.
+   const rows=['Kejun Albert Ying 应可钧','Incoming tenure-track','assistant professor','AI for biology and aging','Lab opens January 2027'];
    c.fillStyle='#719d85';
    const sx=.82, width=856;
-   let size=72;
+   let size=60;
    const heading=85;
    c.font='400 '+heading+'px Menlo';
    const headingScale=Math.min(sx,width/c.measureText(rows[0]).width);
    c.save();c.scale(headingScale,1);c.fillText(rows[0],68/headingScale,160);c.restore();
    while((c.font=size+'px Menlo',Math.max(...rows.slice(1).map(row=>c.measureText(row).width*sx)))>width)size-=2;
-   c.save();c.scale(sx,1);c.font=size+'px Menlo';rows.slice(1).forEach((row,i)=>c.fillText(row,68/sx,[260,362,464][i]));c.restore();
+   c.save();c.scale(sx,1);c.font=size+'px Menlo';rows.slice(1).forEach((row,i)=>c.fillText(row,68/sx,[260,336,438,540][i]));c.restore();
    idleNews={headline:rows,fontSize:size,headingSize:heading,headingScale,horizontalScale:sx,width,noScrolling:true};
    if(cursor)c.fillRect(928,607,14,45);
   }
