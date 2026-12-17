@@ -10,7 +10,6 @@ hidetopnav: true
 #content {
     width: 100%;
     max-width: 100%;
-    padding-bottom: 4rem;
 }
 
 /* Poetry container */
@@ -58,12 +57,8 @@ body.dark-mode .poem-container {
 
 .poem-container .meta {
     font-size: 0.8rem;
-    color: #8b7355;
+    color: var(--link-bronze);
     margin-top: 1rem;
-}
-
-body.dark-mode .poem-container .meta {
-    color: #a09080;
 }
 
 /* Annotation */

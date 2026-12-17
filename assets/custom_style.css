@@ -194,11 +194,6 @@ body>* {
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* Slightly bolder text in dark mode for better readability */
-body.dark-mode > * {
-  font-weight: 520;
-}
-
 @media all and (max-width: 1200px) {
   body {
     min-width: auto;
@@ -369,6 +364,12 @@ blockquote,
   font-size: 1rem;
   line-height: 1.7;
   color: var(--color-text);
+}
+
+/* A quote inside a page body keeps the paragraph rhythm around it; the two home
+   quotes are placed by their sections. */
+blockquote:not(.fancy-quote):not(.wigner-quote) {
+  margin: var(--space-1) 0;
 }
 
 .fancy-quote::before,
@@ -1216,6 +1217,7 @@ strong, b {
   font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem);
   letter-spacing: -0.01em;
   line-height: 1.15;
+  text-wrap: balance;
   font-variant-caps: normal;
   text-transform: none;
   text-shadow: none;
@@ -1648,7 +1650,7 @@ body > * {
   position: relative;
   width: auto;
   max-width: 100%;
-  padding: 2rem 0 4rem 0;
+  padding: 2rem 0 0 0;
 }
 
 #nav-border {
