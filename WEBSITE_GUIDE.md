@@ -50,11 +50,8 @@ Primary stylesheet containing:
 
 ### `static/animations.js`
 JavaScript functionality:
-- Particle canvas background
-- Cursor glow effect
 - Publications carousel
-- Scroll-triggered animations
-- Page transitions
+- Back-to-top button
 
 ### `layouts/partials/header.html`
 The main navigation on every page, before `<main>`: on the home page the menu row ended by the theme toggle; on inner pages the name, the toggle, the menu and "Enter the room". The menu order comes from the `[menu]` weights in `config.toml`.
@@ -208,7 +205,7 @@ Sidenotes move inline on mobile (< 1200px).
 3. Check for Hugo build errors in terminal
 
 ### Fonts Not Loading
-- Inter is loaded from Google Fonts via `@import`
+- Inter is preloaded from Google Fonts in `layouts/partials/head.html`; Source Serif 4 comes from the Adobe Fonts kit jxt2fnp
 - Fallback to system fonts if blocked
 
 ### CV Not Updating

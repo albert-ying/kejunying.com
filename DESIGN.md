@@ -67,6 +67,12 @@ Every inner page has one `h1`, `.page-title`: Inter 700 at clamp(1.9rem, 1.4rem 
 
 One menu on every page, in the order Research, Talks, Blog, CV, Contact, Poetry; inner pages start it with Home and end it with "Enter the room". Items are labels in `--color-text-muted` with no icons and no box. The open page takes `--color-text` and a 2px `--link-bronze` underline, so it is the darkest item; Home also covers the film page and Blog the tag pages. Hover changes the colour to `--link-bronze` and nothing else. On touch screens every item and the theme toggle are at least 44px tall.
 
+## Motion and surface
+
+Hover changes colour and nothing else: no lift, scale, shadow, glow, blur or sweep, and only where a pointer can hover, so a tap on a phone leaves no state behind. The portrait's ring takes `--link-bronze` on hover. The back-to-top button is a flat circle in the ground colour with a bronze chevron and a hairline ring. The theme toggle keeps its sun and moon swap. With reduced motion the swap, the carousel and the portal stand still.
+
+The ground is the flat cream token with no grain. The feTurbulence grain it replaced measured a standard deviation of 0.5 grey levels in light mode and 0.8 in dark at 2x; side by side at 1440 px the page reads the same without it, and the dark ground stays at #141414 instead of being lifted about three levels.
+
 ## Devices kept on purpose
 
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint WebGL2 gate that hides it where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.
