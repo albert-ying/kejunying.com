@@ -56,9 +56,11 @@ JavaScript functionality:
 - Scroll-triggered animations
 - Page transitions
 
+### `layouts/partials/header.html`
+The main navigation on every page, before `<main>`: on the home page the menu row ended by the theme toggle; on inner pages the name, the toggle, the menu and "Enter the room". The menu order comes from the `[menu]` weights in `config.toml`.
+
 ### `layouts/index.html`
 Homepage template containing:
-- Navigation menu
 - Hero section with avatar
 - Job market banner
 - Introduction text

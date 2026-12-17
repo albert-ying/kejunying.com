@@ -809,11 +809,15 @@ body.dark-mode .social-icons a:hover img.icon {
 }
 
 /* ==================== NAVIGATION ==================== */
+/* One menu on every page. Items are labels in the muted ink; the open page takes the
+   text ink and a bronze underline. Item padding is the tap area, so the row is pulled
+   left by the same amount to set the first word on the column edge. */
 .menu-container {
+  --item-pad: 0.65rem;
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 1rem;
+  gap: 0 0.3rem;
   padding: 0.5rem 0;
   margin-bottom: 1rem;
 }
@@ -821,64 +825,121 @@ body.dark-mode .social-icons a:hover img.icon {
 .menu-item {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #444;
+  color: var(--color-text-muted);
   text-decoration: none;
-  padding: 0.5rem 0.85rem;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.menu-icon {
-  width: 18px;
-  height: 18px;
-  opacity: 0.7;
-  transition: all 0.3s ease;
-}
-
-body.dark-mode .menu-item {
-  color: #c5c0b8;
+  padding: 0.5rem var(--item-pad);
+  transition: color var(--transition-fast);
 }
 
 .menu-item:hover {
-  color: #8b7355;
-  background: rgba(201, 169, 89, 0.12);
-  border-color: rgba(201, 169, 89, 0.25);
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 4px 12px rgba(201, 169, 89, 0.15);
+  color: var(--link-bronze);
 }
 
-.menu-item:hover .menu-icon {
-  opacity: 1;
-  transform: scale(1.1);
-}
-
-body.dark-mode .menu-item:hover {
-  color: #c9a959;
-  background: rgba(201, 169, 89, 0.18);
-  border-color: rgba(201, 169, 89, 0.3);
-  box-shadow: 0 4px 12px rgba(201, 169, 89, 0.2);
-}
-
-/* Active/current page indicator */
 .menu-item[aria-current="page"] {
+  color: var(--color-text);
+  text-decoration: underline 2px var(--link-bronze);
+  text-underline-offset: 0.35em;
+}
+
+/* Home: the menu keeps the place it had at the top of the content column. */
+.home-header {
+  padding-top: 2rem;
+}
+
+.page-home #content {
+  padding-top: 0;
+}
+
+@media all and (min-width: 1201px) {
+  .home-menu {
+    margin-left: calc(-1 * var(--item-pad));
+  }
+}
+
+/* Theme toggle: the sun and moon swap in place. */
+.theme-toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode .theme-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle:hover {
+  background: rgba(201, 169, 89, 0.12);
+  border-color: rgba(201, 169, 89, 0.3);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(201, 169, 89, 0.2);
+}
+
+body.dark-mode .theme-toggle:hover {
+  box-shadow: 0 0 15px rgba(201, 169, 89, 0.3);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle svg {
+  position: absolute;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle .sun-icon {
   color: #8b7355;
-  background: rgba(201, 169, 89, 0.15);
-}
-
-.menu-item[aria-current="page"] .menu-icon {
   opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
-body.dark-mode .menu-item[aria-current="page"] {
+.theme-toggle .moon-icon {
   color: #c9a959;
-  background: rgba(201, 169, 89, 0.2);
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+body.dark-mode .theme-toggle .sun-icon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+body.dark-mode .theme-toggle .moon-icon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (pointer: coarse) {
+  .menu-container .menu-item {
+    min-height: 44px;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 /* Contact page icons */
@@ -950,52 +1011,6 @@ h4 {
 th {
   font-variant-caps: petite-caps;
   font-variant-numeric: oldstyle-nums;
-}
-
-/* ==================== ARTICLE NAVIGATION ==================== */
-.article-nav-inner {
-  position: absolute;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  align-content: center;
-  align-items: center;
-  gap: 0.6rem;
-  opacity: 0.95;
-  left: 2rem;
-  top: 1rem;
-  width: auto;
-  border-bottom: none;
-  background: rgba(250, 248, 245, 0.95);
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-body.dark-mode .article-nav-inner {
-  background: rgba(26, 26, 26, 0.95);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-/* Menu items in article nav */
-.article-nav-inner .menu-item {
-  padding: 0.35rem 0.65rem;
-  font-size: 0.75rem;
-  border: none;
-  background: transparent;
-}
-
-.article-nav-inner .menu-icon {
-  width: 16px;
-  height: 16px;
-}
-
-.article-nav-inner .menu-item:hover {
-  background: rgba(201, 169, 89, 0.12);
-  transform: none;
-  box-shadow: none;
 }
 
 h2.article-title {
@@ -1129,20 +1144,9 @@ p a:after, .intro-text a:after {
   }
   
   .menu-container {
-    gap: 0.5rem;
+    --item-pad: 0.5rem;
     flex-wrap: wrap;
     justify-content: center;
-  }
-  
-  .menu-item {
-    font-size: 0.65rem;
-    padding: 0.35rem 0.5rem;
-    gap: 0.25rem;
-  }
-  
-  .menu-icon {
-    width: 14px;
-    height: 14px;
   }
 }
 
@@ -1162,8 +1166,7 @@ h1, h2, h3, p, a, .sidenote, .recent .date {
 
 .job-market-banner,
 .recent,
-img.icon,
-.theme-toggle {
+img.icon {
   transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
@@ -2545,10 +2548,6 @@ body > * {
     float: none;
     text-align: right;
   }
-
-  .home-menu-label {
-    margin-top: 1.25rem;
-  }
 }
 
 @media all and (max-width: 1200px) {
@@ -2592,16 +2591,13 @@ a.masthead-name:hover {
   background: none;
 }
 
-.site-header .article-nav-inner {
-  position: relative;
-  left: auto;
-  top: auto;
-  width: auto;
-  margin: 0;
+.site-nav {
   justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: nowrap;
   gap: 0.5rem;
+  margin: 0 0 1rem 0;
+  padding: 0;
 }
 
 /* Menu items wrap inside their own group, so "Enter the room" keeps the first row */
@@ -2609,14 +2605,26 @@ a.masthead-name:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.15rem 0.3rem;
+  gap: 0 0.3rem;
   flex: 1 1 auto;
   min-width: 0;
+  margin-left: calc(-1 * var(--item-pad));
 }
 
 /* Home page: the theme toggle ends the menu row. */
 .home-menu .theme-toggle-wrapper {
   margin-left: auto;
+}
+
+/* Tablet: the toggle follows the items in one centred row instead of dropping to a row of its own. */
+@media all and (max-width: 900px) {
+  .home-menu {
+    justify-content: center;
+  }
+
+  .home-menu .theme-toggle-wrapper {
+    margin-left: 0;
+  }
 }
 
 /* ==================== ENTER THE ROOM ==================== */
@@ -2656,6 +2664,7 @@ a.masthead-name:hover {
 /* Last item of the inner-page nav card, pushed to the right end */
 .menu-item.room-link {
   margin-left: auto;
+  margin-right: calc(-1 * var(--item-pad));
   flex: 0 0 auto;
   color: var(--link-bronze);
 }
@@ -2840,26 +2849,20 @@ main#content .annotation {
     font-size: 1.05rem;
   }
 
-  .site-header .article-nav-inner {
+  /* The items and the room link share rows; the link ends the last one. */
+  .site-nav {
     flex-wrap: wrap;
-    gap: 0.15rem 0.25rem;
-    padding: 0.45rem 0.5rem;
+    gap: 0;
+    margin-left: calc(-1 * var(--item-pad));
+    margin-right: calc(-1 * var(--item-pad));
   }
 
   .site-header .nav-items {
-    flex-basis: 100%;
-    gap: 0.15rem 0.25rem;
+    display: contents;
   }
 
-  .site-header .article-nav-inner .menu-item {
-    font-size: 0.68rem;
-    padding: 0.3rem 0.45rem;
-    gap: 0.25rem;
-  }
-
-  .site-header .article-nav-inner .menu-icon {
-    width: 13px;
-    height: 13px;
+  .menu-item.room-link {
+    margin-right: 0;
   }
 }
 

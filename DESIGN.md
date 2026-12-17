@@ -53,6 +53,10 @@ The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 
 
 The radius scale comes from the review of 16 Dec 2026, which counted 14 distinct radii and kept the three in use on the film, the toggle and the portrait.
 
+## Navigation
+
+One menu on every page, in the order Research, Talks, Blog, CV, Contact, Poetry; inner pages start it with Home and end it with "Enter the room". Items are labels in `--color-text-muted` with no icons and no box. The open page takes `--color-text` and a 2px `--link-bronze` underline, so it is the darkest item; Home also covers the film page and Blog the tag pages. Hover changes the colour to `--link-bronze` and nothing else. On touch screens every item and the theme toggle are at least 44px tall.
+
 ## Devices kept on purpose
 
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint WebGL2 gate that hides it where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.

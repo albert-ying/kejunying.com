@@ -1,25 +1,5 @@
 {{ define "main" }}
 
-<!-- Navigation Menu -->
-<div class="sidenote home-menu-label">pages</div>
-
-<nav class="menu-container home-menu" aria-label="Main">
-    {{ range .Site.Menus.main }}
-    {{- if ne .Name "Home" -}}
-    <a class="menu-item" href="{{ .URL }}">
-        {{ if eq .Name "Talks" }}<img src="/images/icon-talks.svg" class="menu-icon" alt="">{{ end }}
-        {{ if eq .Name "Blog" }}<img src="/images/icon-blog.svg" class="menu-icon" alt="">{{ end }}
-        {{ if eq .Name "Research" }}<img src="/images/icon-research.svg" class="menu-icon" alt="">{{ end }}
-        {{ if eq .Name "CV" }}<img src="/images/icon-cv.svg" class="menu-icon" alt="">{{ end }}
-        {{ if or (eq .Name "Contact") (eq .Name "About") }}<img src="/images/icon-contact.svg" class="menu-icon" alt="">{{ end }}
-        {{ if eq .Name "Poetry" }}<img src="/images/icon-poetry.svg" class="menu-icon" alt="">{{ end }}
-        <span>{{ .Name | markdownify }}</span>
-    </a>
-    {{ end }}
-    {{ end }}
-    {{ partial "toggle.html" . }}
-</nav>
-
 <!-- Hero Section -->
 <div class="hero-section has-portal">
     <div class="hero-id">
