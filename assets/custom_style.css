@@ -2120,6 +2120,20 @@ h3.list {
   letter-spacing: -0.01em;
 }
 
+/* Tag lists: the hanging date of each item sits on the baseline of its title.
+   Padding instead of margin keeps the first item from collapsing into the
+   title's margin, so every date has the same offset. */
+@media all and (min-width: 1201px) {
+  main#content h3.list {
+    margin-top: 0;
+    padding-top: 0.5rem;
+  }
+
+  main#content > .sidenote:has(+ h3.list) {
+    margin-top: 1.06rem;
+  }
+}
+
 .blog-list-description {
   font-family: var(--font-serif);
   font-size: var(--text-sm);
@@ -2221,6 +2235,14 @@ a.masthead-name {
 a.masthead-name:hover {
   color: var(--link-bronze);
   background: none;
+}
+
+/* With the zh-Hans tag the serif fallback for the Chinese name becomes Songti,
+   whose bold is far lighter than Source Serif 4 Bold; keep the sans CJK face
+   the name has always rendered in. */
+.title [lang|="zh"],
+a.masthead-name [lang|="zh"] {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 }
 
 .site-nav {
@@ -2430,6 +2452,13 @@ main#content .poem-container {
     align-self: stretch;
     max-height: none;
   }
+}
+
+/* The section-heading rule drops the gold bar from #doc h2, but in a vertical
+   poem the bar is what sets the title apart from the first line of verse. */
+main#content .poem-container h2 {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--color-gold);
 }
 
 main#content .ai-note {

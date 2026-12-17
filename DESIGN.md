@@ -38,7 +38,7 @@ Gold stays off text in light mode. A word that needs to read as accent uses `--l
 
 The root size steps down with the window (22, 21, 20, 19, 18, 17 and 16 px from 1600 px to 480 px), so every rem value scales with it.
 
-Two faces and no others. Inter is requested at 500, 600 and 700; Source Serif 4 comes from the Adobe kit at 400, 600 and 700 with italics. The code kit (uwd7war) loads only on pages with code. Text that needs a glyph neither face has (the Chinese name, Cyrillic in the film credits, an emoji) falls back to the system face for that glyph.
+Two faces and no others. Inter is requested at 500, 600 and 700; Source Serif 4 comes from the Adobe kit at 400, 600 and 700 with italics. The code kit (uwd7war) loads only on pages with code. Text that needs a glyph neither face has (Cyrillic in the film credits, an emoji) falls back to the system face for that glyph. The Chinese part of the name is tagged zh-Hans and set in PingFang SC (then Hiragino Sans GB, Noto Sans CJK SC, Microsoft YaHei), the sans CJK face it has always rendered in; without that rule the tag would switch it to Songti, whose bold is far lighter than Source Serif 4 Bold.
 
 One label style, in `.menu-item`, `.room-link`, `.sidenote`, `.intro-film figcaption`, `.back-link` and `.footer-link`: Inter 600 at `--text-xs` with a 12px floor for phones, 0.08em tracking, upper case. Nothing else is set in capitals: journal names, tags, dates and the copyright read as written.
 
@@ -61,7 +61,7 @@ The radius scale comes from the review of 16 Dec 2026, which counted 14 distinct
 
 ## Titles and headings
 
-Every inner page has one `h1`, `.page-title`: Inter 700 at clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem) in `--color-text`, the same face, size and place on all nine pages. In-page section headings, years included, are `h2`: Inter 600 at `--text-xl` with no rule, bar or tint. On Research the paper titles are serif `h3` and the author lines muted serif `h4`. Headings do not react to the pointer. The home page keeps the name as its `h1`.
+Every inner page has one `h1`, `.page-title`: Inter 700 at clamp(1.9rem, 1.4rem + 1.6vw, 2.25rem) in `--color-text`, the same face, size and place on all nine pages. In-page section headings, years included, are `h2`: Inter 600 at `--text-xl` with no rule, bar or tint. The one exception is the vertical poem title on Poetry, which keeps its 3px `--color-gold` rule because in vertical type the rule is what sets the title apart from the first line of verse. On Research the paper titles are serif `h3` and the author lines muted serif `h4`. Headings do not react to the pointer. The home page keeps the name as its `h1`.
 
 ## Navigation
 
@@ -78,7 +78,7 @@ The ground is the flat cream token with no grain. The feTurbulence grain it repl
 - The room portal arch beside the name, with "Enter the room": its five-frame cross-fade, the ring, the glow and the hover lift, the pre-paint gate (layouts/partials/room-gate.html) that hides it, and every "Enter the room" link, where the room cannot run, and its reduced-motion handling. The glow and the lift are the site's only glow and hover motion.
 - The gold-ringed round portrait. The ring is the one gold mark at the top of the page.
 - The quote rule: a gold left rule beside the Wigner quote and the aging motto.
-- The hanging section labels in the left margin above 1200 px, and the month labels on Talks, which carry dates.
+- The hanging section labels in the left margin above 1200 px, and the month labels on Talks, which carry dates. On tag lists each hanging date sits on the baseline of its title.
 - The introduction film under the lab announcement: click to play, the Muybridge poster, the 中文字幕 switch that keeps the playback position, and the Sources link.
 - Light mode by default with the toggle. The browser bar takes the page ground (`--color-bg`) and follows the toggle; the toggle reports its state with aria-pressed.
 
