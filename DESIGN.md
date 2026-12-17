@@ -51,6 +51,7 @@ The fallback face 'Source Serif Fallback' is local Georgia with size-adjust 100.
 | Token | Value | Role |
 |---|---|---|
 | `--space-1`, `--space-2`, `--space-4` | 1rem, 2rem, 4rem | within a group, between blocks, before a labelled section and the footer |
+| `--target-size` | 44px | touch target already used for navigation and footer links, also used by the CV download |
 | `--radius-sm` | 4px | inline marks, the focus ring, small controls, the CV frame |
 | `--radius` | 8px | the film, iframes, figures, the theme toggle, framed blocks |
 | `--radius-round` | 50% | the portrait, dots, round buttons |
@@ -100,6 +101,8 @@ Research uses unframed Altmetric badges and leaves out hidden badges. At tablet 
 The Talks posters open players in place on activation. The YouTube posters fill the frame, and the square Spotify poster fits inside it so its artwork is visible. The fallback links lead to the same videos and episode.
 
 About pairs contact labels with their values in a definition list and stacks each pair on phones.
+
+The CV shows a framed PDF on desktop. The existing download link becomes the main control on phones and touch devices.
 
 ## Devices kept on purpose
 

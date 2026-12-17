@@ -4,6 +4,7 @@ format:
   quarto-cv-pdf:
     keep_tex: true
 author: Kejun "Albert" Ying, Ph.D.
+author-meta: "Kejun Albert Ying, Ph.D."
 date: last-modified
 address: "290 Jane Stanford Way, Stanford, CA 94305"
 email: keying@stanford.edu | kying0@uw.edu
