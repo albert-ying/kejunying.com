@@ -3,26 +3,33 @@
     <!-- Old room addresses (/?view=..., /?computer=...) now open the room at /room/ -->
     <script>if(/[?&](view|computer|room|slide|item|url|page|note)=/.test(location.search))location.replace('/room/'+location.search+location.hash)</script>
     {{- end }}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JS9KDF64CR"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google tag (gtag.js). The queue starts now; the library (185 KB) loads once the page
+         has loaded and the browser is idle, so it never competes with the first paint. -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-
         gtag('config', 'G-JS9KDF64CR');
+        addEventListener('load', function () {
+            var add = function () {
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JS9KDF64CR';
+                document.head.appendChild(s);
+            };
+            if ('requestIdleCallback' in window) requestIdleCallback(add, { timeout: 4000 });
+            else setTimeout(add, 1500);
+        }, { once: true });
     </script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     {{ partial "room-gate.html" . }}
-    
+
     <!-- Preconnect to external domains for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-    <link rel="preconnect" href="https://www.googletagmanager.com">
-    <link rel="preconnect" href="https://d1bxh8uas1mnw7.cloudfront.net" crossorigin>
-    
+
     <!-- DNS prefetch for secondary resources -->
     <link rel="dns-prefetch" href="https://use.typekit.net">
     
@@ -78,6 +85,7 @@
     <script defer src="{{ .Site.Params.umamilink }}" data-website-id="{{ .Site.Params.umamiid }}"></script>
     {{- $raw := .RawContent }}
     {{- if in $raw "altmetric-embed" }}
+    <link rel="preconnect" href="https://d1bxh8uas1mnw7.cloudfront.net">
     <script defer type='text/javascript' src='https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js'></script>
     {{- end }}
     {{- if findRE `class="[^"]*\bheti\b` $raw 1 }}

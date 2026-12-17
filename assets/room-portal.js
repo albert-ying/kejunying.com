@@ -653,6 +653,7 @@
       const img = view.cloneNode();
       img.classList.remove('is-shown');
       img.removeAttribute('style');
+      img.removeAttribute('fetchpriority'); // only the first frame is the page's largest paint
       img.src = src;
       img.setAttribute('aria-hidden', 'true');
       before.after(img);

@@ -31,6 +31,9 @@
         }
       });
       source.setAttribute('src', files[shown]);
+      // The player starts with preload="none"; once the film has been started, the other file must load
+      // at once so it can resume at the same moment.
+      if (at > 0 || playing) video.preload = 'auto';
       video.load();
     });
   });
